@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account — ExamEdge</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-card" style="max-width:460px;">
+    <div class="auth-logo">
+     <div class="auth-logo-icon">
+  <img src="/static/images/logo.png" alt="ExamEdge Logo">
+</div>
+      <h1 style="background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Create account</h1>
+      <p>Start your preparation with ExamEdge</p>
+    </div>
+
+    <div id="err"  class="alert alert-error   hidden"></div>
+    <div id="succ" class="alert alert-success  hidden"></div>
+
+    <div class="form-group">
+      <label class="form-label">Full name</label>
+      <input type="text" id="name" class="form-input" placeholder="Indhu S" autofocus>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email address</label>
+      <input type="email" id="email" class="form-input" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" id="password" class="form-input" placeholder="Minimum 6 characters">
+      <div class="text-xs text-muted">Use at least 6 characters</div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Target exam</label>
+      <div class="exam-grid">
+        <div class="exam-option selected" onclick="selectExam('GATE', this)">
+          <div class="exam-name">GATE</div>
+          <div class="exam-desc">CS / IT</div>
+        </div>
+        <div class="exam-option" onclick="selectExam('CAT', this)">
+          <div class="exam-name">CAT</div>
+          <div class="exam-desc">MBA Entrance</div>
+        </div>
+      </div>
+      <input type="hidden" id="target_exam" value="GATE">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Exam date (optional — helps build your timeline)</label>
+      <input type="date" id="exam_date" class="form-input">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Daily study hours available</label>
+      <select id="study_hours" class="form-select">
+        <option value="1">1 hour</option>
+        <option value="2" selected>2 hours</option>
+        <option value="3">3 hours</option>
+        <option value="4">4+ hours</option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary btn-full btn-lg" id="btn" onclick="doRegister()">Create account</button>
+
+    <div class="auth-footer">
+      Already have an account? <a href="/auth/login">Sign in</a>
+    </div>
+  </div>
+</div>
+<script>
+  if (localStorage.getItem('token')) window.location.href = '/dashboard';
+
+  function selectExam(exam, el) {
+    document.querySelectorAll('.exam-option').forEach(e => e.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('target_exam').value = exam;
+  }
+
+  async function doRegister() {
+    const name        = document.getElementById('name').value.trim();
+    const email       = document.getElementById('email').value.trim().toLowerCase();
+    const password    = document.getElementById('password').value;
+    const target_exam = document.getElementById('target_exam').value;
+    const exam_date   = document.getElementById('exam_date').value;
+    const study_hours = parseInt(document.getElementById('study_hours').value);
+    const btn  = document.getElementById('btn');
+    const err  = document.getElementById('err');
+    const succ = document.getElementById('succ');
+
+    err.classList.add('hidden'); succ.classList.add('hidden');
+    if (!name || !email || !password) {
+      err.textContent = 'Name, email and password are required.';
+      err.classList.remove('hidden'); return;
+    }
+    if (password.length < 6) {
+      err.textContent = 'Password must be at least 6 characters.';
+      err.classList.remove('hidden'); return;
+    }
+
+    btn.textContent = 'Creating account...'; btn.disabled = true;
+
+    const res  = await fetch('/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, password, target_exam, exam_date, study_hours })
+    });
+    const data = await res.json();
+
+    if (res.ok) {
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('user', JSON.stringify(data.user));
+      succ.textContent = 'Account created! Taking you to the diagnostic test...';
+      succ.classList.remove('hidden');
+      setTimeout(() => window.location.href = '/diagnostic', 1200);
+    } else {
+      err.textContent = data.error || 'Registration failed';
+      err.classList.remove('hidden');
+      btn.textContent = 'Create account'; btn.disabled = false;
+    }
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') doRegister(); });
+</script>
+</body>
+</html>

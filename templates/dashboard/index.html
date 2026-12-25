@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="page-header ph-row">
+  <div>
+    <h1 id="greeting" style="font-size: 28px; background: linear-gradient(135deg, var(--t1), var(--t2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Good morning</h1>
+    <p id="dash-sub" style="font-size: 15px;">Here's your preparation snapshot</p>
+  </div>
+  <a href="/diagnostic" class="btn btn-primary" style="padding: 12px 24px;">
+    <span style="font-size: 18px;">⚡</span> Take Diagnostic Test
+  </a>
+</div>
+
+<div class="stats-grid mb-6">
+  <div class="stat-card">
+    <div class="stat-icon purple">◎</div>
+    <div class="stat-info">
+      <div class="label">Level</div>
+      <div class="value" id="d-level">—</div>
+      <div class="sub" id="d-exam">Loading...</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon blue">✎</div>
+    <div class="stat-info">
+      <div class="label">Attempted</div>
+      <div class="value" id="d-attempted">0</div>
+      <div class="sub">questions total</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon green">✓</div>
+    <div class="stat-info">
+      <div class="label">Accuracy</div>
+      <div class="value" id="d-accuracy">—</div>
+      <div class="sub">overall</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon yellow">⚡</div>
+    <div class="stat-info">
+      <div class="label">Streak</div>
+      <div class="value" id="d-streak">0</div>
+      <div class="sub">days active</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2 mb-6">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title" style="display:flex;align-items:center;gap:8px;"><span class="stat-icon red" style="width:24px;height:24px;font-size:12px;border-radius:4px;">▼</span> Weak topics</span>
+      <a href="/analytics" class="btn btn-sm btn-ghost">See all →</a>
+    </div>
+    <div id="weak-list">
+      <div class="empty-state" style="padding:24px;">
+        <p>Take a diagnostic test to see your weak areas.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title" style="display:flex;align-items:center;gap:8px;"><span class="stat-icon blue" style="width:24px;height:24px;font-size:12px;border-radius:4px;">✦</span> Quick actions</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <a href="/practice?adaptive=1" class="btn btn-primary btn-full" style="padding:16px 8px;flex-direction:column;gap:6px;">
+        <span style="font-size:20px;">🧠</span>
+        <span style="font-size:12px;">Adaptive Practice</span>
+      </a>
+      <a href="/study-plan" class="btn btn-outline btn-full" style="padding:16px 8px;flex-direction:column;gap:6px;">
+        <span style="font-size:20px;">📅</span>
+        <span style="font-size:12px;">Study Plan</span>
+      </a>
+      <a href="/analytics?explain=1" class="btn btn-outline btn-full" style="padding:16px 8px;flex-direction:column;gap:6px;">
+        <span style="font-size:20px;">💡</span>
+        <span style="font-size:12px;">AI Explanation</span>
+      </a>
+      <a href="/chatbot" class="btn btn-outline btn-full" style="padding:16px 8px;flex-direction:column;gap:6px;">
+        <span style="font-size:20px;">🤖</span>
+        <span style="font-size:12px;">AI Mentor</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <span class="card-title">Progress over time</span>
+  </div>
+  <div id="no-chart" class="empty-state">
+    <div class="empty-icon">📈</div>
+    <h3>No data yet</h3>
+    <p>Your accuracy trend will appear here after you attempt questions.</p>
+    <a href="/diagnostic" class="btn btn-primary">Start diagnostic</a>
+  </div>
+  <canvas id="chart" style="display:none;max-height:220px;"></canvas>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+(function greet() {
+  const h = new Date().getHours();
+  const g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  const user = getCurrentUser();
+  const name = user.name ? ', ' + user.name.split(' ')[0] : '';
+  document.getElementById('greeting').textContent = g + name;
+})();
+
+async function loadDash() {
+  const user = getCurrentUser();
+  if (user.level)       document.getElementById('d-level').textContent    = user.level;
+  if (user.target_exam) document.getElementById('d-exam').textContent     = user.target_exam + ' Preparation';
+  if (user.streak_days) document.getElementById('d-streak').textContent   = user.streak_days;
+
+  const res = await API.get('/api/analytics/');
+  if (!res || !res.ok) return;
+  const d = res.data;
+
+  document.getElementById('d-level').textContent    = d.level;
+  document.getElementById('d-attempted').textContent = d.total_attempted;
+  document.getElementById('d-accuracy').textContent  = d.accuracy + '%';
+  document.getElementById('d-streak').textContent    = d.streak_days || 0;
+  document.getElementById('d-exam').textContent      = (getCurrentUser().target_exam || '') + ' Preparation';
+
+  // Weak topics
+  const wl = document.getElementById('weak-list');
+  if (d.weak_topics && d.weak_topics.length > 0) {
+    wl.innerHTML = d.weak_topics.slice(0, 5).map(t => {
+      const c = t.score < 50 ? 'var(--red)' : t.score < 70 ? 'var(--yellow)' : 'var(--green)';
+      return `<div style="margin-bottom:12px;">
+        <div class="flex justify-between" style="margin-bottom:5px;">
+          <span style="font-size:13px;font-weight:500;">${t.topic}</span>
+          <span style="font-size:13px;font-weight:700;color:${c};font-family:var(--mono);">${t.score}%</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" style="width:${t.score}%;background:${c};"></div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // Chart
+  const history = d.progress_history || [];
+  if (history.length >= 2) {
+    document.getElementById('no-chart').style.display = 'none';
+    const canvas = document.getElementById('chart');
+    canvas.style.display = 'block';
+    
+    // Support new CSS variables dynamically or fallback to values
+    const rootStyles = getComputedStyle(document.documentElement);
+    const cBlue = rootStyles.getPropertyValue('--blue').trim() || '#6366f1';
+    const cT3 = rootStyles.getPropertyValue('--t3').trim() || '#475569';
+    const cBorder = rootStyles.getPropertyValue('--border').trim() || 'rgba(255,255,255,0.08)';
+    
+    new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: history.map((_, i) => 'S' + (i + 1)),
+        datasets: [{
+          data: history.map(p => p.accuracy),
+          borderColor: cBlue,
+          backgroundColor: 'rgba(99,102,241,0.1)',
+          borderWidth: 3,
+          tension: 0.4, fill: true, pointRadius: 4,
+          pointBackgroundColor: cBlue,
+          pointBorderColor: '#fff',
+          pointBorderWidth: 2,
+          pointHoverRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: cT3, font: { size: 12, family: "'Plus Jakarta Sans', sans-serif" } }, grid: { color: cBorder } },
+          y: { ticks: { color: cT3, font: { size: 12, family: "'Plus Jakarta Sans', sans-serif" } }, grid: { color: cBorder }, min: 0, max: 100 }
+        }
+      }
+    });
+  }
+}
+
+loadDash();
+</script>
+{% endblock %}

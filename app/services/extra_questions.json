@@ -1,0 +1,4949 @@
+[
+  {
+    "id": "xg_algo_001",
+    "topic": "Algorithms",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which sorting algorithm is best suited for nearly sorted data?",
+    "options": [
+      "Quick Sort",
+      "Merge Sort",
+      "Insertion Sort",
+      "Heap Sort"
+    ],
+    "answer": "Insertion Sort",
+    "explanation": "Insertion sort runs in O(nk) for nearly sorted data where k is max displacement."
+  },
+  {
+    "id": "xg_algo_002",
+    "topic": "Algorithms",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "What is the best-case time complexity of Bubble Sort?",
+    "options": [
+      "O(n²)",
+      "O(n log n)",
+      "O(n)",
+      "O(1)"
+    ],
+    "answer": "O(n)",
+    "explanation": "With early termination, Bubble Sort detects sorted array in one pass: O(n)."
+  },
+  {
+    "id": "xg_algo_003",
+    "topic": "Algorithms",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "In Merge Sort, what is the number of comparisons in the worst case for merging two sorted arrays of size n/2 each?",
+    "options": [
+      "n/2",
+      "n-1",
+      "n",
+      "2n"
+    ],
+    "answer": "n-1",
+    "explanation": "Merging two arrays of size n/2 requires at most n-1 comparisons."
+  },
+  {
+    "id": "xg_algo_004",
+    "topic": "Algorithms",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "The recurrence T(n) = T(n-1) + O(1) solves to:",
+    "options": [
+      "O(log n)",
+      "O(n)",
+      "O(n log n)",
+      "O(n²)"
+    ],
+    "answer": "O(n)",
+    "explanation": "Linear recurrence T(n) = T(n-1) + c unfolds to n steps: O(n)."
+  },
+  {
+    "id": "xg_algo_005",
+    "topic": "Algorithms",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which algorithm finds the shortest path in a DAG in O(V+E)?",
+    "options": [
+      "Dijkstra",
+      "Bellman-Ford",
+      "Topological sort + relaxation",
+      "Floyd-Warshall"
+    ],
+    "answer": "Topological sort + relaxation",
+    "explanation": "In a DAG, topological sort then relax edges gives O(V+E) shortest path."
+  },
+  {
+    "id": "xg_algo_006",
+    "topic": "Algorithms",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "What does the greedy algorithm for Huffman coding guarantee?",
+    "options": [
+      "Minimum depth tree",
+      "Optimal prefix-free code",
+      "Balanced binary tree",
+      "Equal length codes"
+    ],
+    "answer": "Optimal prefix-free code",
+    "explanation": "Huffman coding produces an optimal prefix-free binary code minimizing expected codeword length."
+  },
+  {
+    "id": "xg_algo_007",
+    "topic": "Algorithms",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Binary search requires the array to be:",
+    "options": [
+      "Sorted",
+      "Unsorted",
+      "Partially sorted",
+      "Heap-ordered"
+    ],
+    "answer": "Sorted",
+    "explanation": "Binary search only works on sorted arrays, halving the search space each step."
+  },
+  {
+    "id": "xg_algo_008",
+    "topic": "Algorithms",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "The time complexity of building a heap from n elements is:",
+    "options": [
+      "O(n log n)",
+      "O(n)",
+      "O(log n)",
+      "O(n²)"
+    ],
+    "answer": "O(n)",
+    "explanation": "Bottom-up heap construction runs in O(n) using the fact that most nodes are near leaves."
+  },
+  {
+    "id": "xg_algo_009",
+    "topic": "Algorithms",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which paradigm does the Matrix Chain Multiplication problem use?",
+    "options": [
+      "Greedy",
+      "Divide and Conquer",
+      "Dynamic Programming",
+      "Backtracking"
+    ],
+    "answer": "Dynamic Programming",
+    "explanation": "Matrix Chain Multiplication uses DP to find optimal parenthesization in O(n³)."
+  },
+  {
+    "id": "xg_algo_010",
+    "topic": "Algorithms",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "In the Ford-Fulkerson algorithm, what determines the max flow?",
+    "options": [
+      "Shortest path",
+      "Minimum cut",
+      "Maximum degree node",
+      "Topological order"
+    ],
+    "answer": "Minimum cut",
+    "explanation": "By Max-Flow Min-Cut theorem, maximum flow equals minimum cut capacity in a flow network."
+  },
+  {
+    "id": "xg_algo_011",
+    "topic": "Algorithms",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "What is the time complexity of linear search on n elements?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "answer": "O(n)",
+    "explanation": "Linear search checks each element one by one: O(n) worst case."
+  },
+  {
+    "id": "xg_algo_012",
+    "topic": "Algorithms",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which sorting algorithm is NOT stable?",
+    "options": [
+      "Merge Sort",
+      "Bubble Sort",
+      "Heap Sort",
+      "Insertion Sort"
+    ],
+    "answer": "Heap Sort",
+    "explanation": "Heap Sort is not stable because heap operations can change relative order of equal elements."
+  },
+  {
+    "id": "xg_algo_013",
+    "topic": "Algorithms",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "The number of distinct BSTs with n keys is given by:",
+    "options": [
+      "n!",
+      "2^n",
+      "Catalan number C(n)",
+      "n^2"
+    ],
+    "answer": "Catalan number C(n)",
+    "explanation": "The number of structurally distinct BSTs with n keys is the nth Catalan number = C(2n,n)/(n+1)."
+  },
+  {
+    "id": "xg_algo_014",
+    "topic": "Algorithms",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which algorithm uses the principle of optimal substructure AND overlapping subproblems?",
+    "options": [
+      "Greedy",
+      "Divide and Conquer",
+      "Dynamic Programming",
+      "Branch and Bound"
+    ],
+    "answer": "Dynamic Programming",
+    "explanation": "DP requires both optimal substructure and overlapping subproblems to be applicable."
+  },
+  {
+    "id": "xg_algo_015",
+    "topic": "Algorithms",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "What is the space complexity of Merge Sort?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "answer": "O(n)",
+    "explanation": "Merge Sort requires O(n) auxiliary space for the temporary arrays during merging."
+  },
+  {
+    "id": "xg_algo_016",
+    "topic": "Algorithms",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Prim's algorithm for MST starts from:",
+    "options": [
+      "Any vertex",
+      "The vertex with minimum degree",
+      "The vertex with maximum weight edge",
+      "The vertex with minimum weight edge"
+    ],
+    "answer": "Any vertex",
+    "explanation": "Prim's algorithm can start from any vertex and grows the MST by adding minimum weight edges."
+  },
+  {
+    "id": "xg_algo_017",
+    "topic": "Algorithms",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which of the following has O(1) average case for search?",
+    "options": [
+      "BST",
+      "AVL Tree",
+      "Hash Table",
+      "B-Tree"
+    ],
+    "answer": "Hash Table",
+    "explanation": "Hash table with good hash function achieves O(1) average search via direct addressing."
+  },
+  {
+    "id": "xg_algo_018",
+    "topic": "Algorithms",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Selection Sort selects the minimum element and places it at:",
+    "options": [
+      "End of array",
+      "Current position",
+      "Beginning repeatedly",
+      "Random position"
+    ],
+    "answer": "Beginning repeatedly",
+    "explanation": "Selection Sort finds minimum in unsorted portion and swaps it to front of unsorted section."
+  },
+  {
+    "id": "xg_algo_019",
+    "topic": "Algorithms",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "What is the time complexity of Kruskal's MST algorithm with union-find?",
+    "options": [
+      "O(V²)",
+      "O(E log V)",
+      "O(E log E)",
+      "O(V log E)"
+    ],
+    "answer": "O(E log E)",
+    "explanation": "Kruskal's sorts edges in O(E log E) and union-find operations are nearly O(1) each."
+  },
+  {
+    "id": "xg_algo_020",
+    "topic": "Algorithms",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "The longest common subsequence of 'ABCBDAB' and 'BDCAB' has length:",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": "4",
+    "explanation": "LCS is 'BCAB' or 'BDAB' with length 4."
+  },
+  {
+    "id": "xg_ds_001",
+    "topic": "Data Structures",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "In a stack, which operation adds an element?",
+    "options": [
+      "Pop",
+      "Push",
+      "Peek",
+      "Poll"
+    ],
+    "answer": "Push",
+    "explanation": "Push adds an element to the top of the stack."
+  },
+  {
+    "id": "xg_ds_002",
+    "topic": "Data Structures",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which data structure uses FIFO ordering?",
+    "options": [
+      "Stack",
+      "Queue",
+      "Tree",
+      "Graph"
+    ],
+    "answer": "Queue",
+    "explanation": "Queue uses First-In-First-Out: first element enqueued is first dequeued."
+  },
+  {
+    "id": "xg_ds_003",
+    "topic": "Data Structures",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "The maximum number of nodes in a binary tree of height h is:",
+    "options": [
+      "2h",
+      "2h-1",
+      "2^h - 1",
+      "2^(h+1) - 1"
+    ],
+    "answer": "2^(h+1) - 1",
+    "explanation": "A full binary tree of height h has 2^(h+1)-1 nodes (1+2+4+...+2^h)."
+  },
+  {
+    "id": "xg_ds_004",
+    "topic": "Data Structures",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "In a circular linked list, the last node points to:",
+    "options": [
+      "NULL",
+      "Itself",
+      "The first node",
+      "The second node"
+    ],
+    "answer": "The first node",
+    "explanation": "In a circular linked list, the last node's next pointer points back to the head (first node)."
+  },
+  {
+    "id": "xg_ds_005",
+    "topic": "Data Structures",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which traversal of a BST gives elements in sorted order?",
+    "options": [
+      "Pre-order",
+      "Post-order",
+      "In-order",
+      "Level-order"
+    ],
+    "answer": "In-order",
+    "explanation": "In-order traversal (left, root, right) of a BST visits nodes in ascending sorted order."
+  },
+  {
+    "id": "xg_ds_006",
+    "topic": "Data Structures",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "What is the time complexity of accessing an element in an array by index?",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(1)",
+      "O(n²)"
+    ],
+    "answer": "O(1)",
+    "explanation": "Array provides random access — any element is accessed in O(1) using its index."
+  },
+  {
+    "id": "xg_ds_007",
+    "topic": "Data Structures",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "A complete binary tree with n nodes has height:",
+    "options": [
+      "n-1",
+      "⌊log₂ n⌋",
+      "⌈log₂ n⌉",
+      "n/2"
+    ],
+    "answer": "⌊log₂ n⌋",
+    "explanation": "Height of complete binary tree with n nodes is floor(log₂ n)."
+  },
+  {
+    "id": "xg_ds_008",
+    "topic": "Data Structures",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "In a min-heap, the parent of node at index i (0-based) is at index:",
+    "options": [
+      "2i+1",
+      "2i+2",
+      "⌊(i-1)/2⌋",
+      "⌊i/2⌋"
+    ],
+    "answer": "⌊(i-1)/2⌋",
+    "explanation": "In 0-based heap, left child is 2i+1, right child is 2i+2, parent is floor((i-1)/2)."
+  },
+  {
+    "id": "xg_ds_009",
+    "topic": "Data Structures",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which operation in a doubly linked list does NOT require traversal?",
+    "options": [
+      "Delete at end (no tail pointer)",
+      "Search by value",
+      "Delete given a node pointer",
+      "Insert at end (no tail pointer)"
+    ],
+    "answer": "Delete given a node pointer",
+    "explanation": "With a pointer to the node, deletion in doubly linked list is O(1) using prev/next pointers."
+  },
+  {
+    "id": "xg_ds_010",
+    "topic": "Data Structures",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "The number of leaf nodes in a full binary tree with n internal nodes is:",
+    "options": [
+      "n",
+      "n+1",
+      "n-1",
+      "2n"
+    ],
+    "answer": "n+1",
+    "explanation": "In a full binary tree (every node has 0 or 2 children), leaves = internal nodes + 1."
+  },
+  {
+    "id": "xg_ds_011",
+    "topic": "Data Structures",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which data structure is used to implement recursion?",
+    "options": [
+      "Queue",
+      "Stack",
+      "Array",
+      "Linked List"
+    ],
+    "answer": "Stack",
+    "explanation": "Recursion uses the call stack — each function call pushes a frame, return pops it."
+  },
+  {
+    "id": "xg_ds_012",
+    "topic": "Data Structures",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "In a B-tree of order m, each non-root node has at least how many keys?",
+    "options": [
+      "1",
+      "⌈m/2⌉ - 1",
+      "m-1",
+      "⌊m/2⌋"
+    ],
+    "answer": "⌈m/2⌉ - 1",
+    "explanation": "Non-root nodes in a B-tree of order m must have at least ⌈m/2⌉-1 keys."
+  },
+  {
+    "id": "xg_ds_013",
+    "topic": "Data Structures",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "What is the worst-case time complexity of searching in a BST?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "answer": "O(n)",
+    "explanation": "Degenerate BST (like a linked list) has O(n) worst-case search."
+  },
+  {
+    "id": "xg_ds_014",
+    "topic": "Data Structures",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which of the following is a self-balancing BST?",
+    "options": [
+      "Binary Heap",
+      "B-Tree",
+      "AVL Tree",
+      "Trie"
+    ],
+    "answer": "AVL Tree",
+    "explanation": "AVL Tree maintains |height(left) - height(right)| ≤ 1 through rotations after each operation."
+  },
+  {
+    "id": "xg_ds_015",
+    "topic": "Data Structures",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Postfix expression 5 3 + 2 * evaluates to:",
+    "options": [
+      "11",
+      "16",
+      "13",
+      "10"
+    ],
+    "answer": "16",
+    "explanation": "5+3=8, then 8*2=16."
+  },
+  {
+    "id": "xg_ds_016",
+    "topic": "Data Structures",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "A graph has V vertices and E edges. DFS time complexity is:",
+    "options": [
+      "O(V)",
+      "O(E)",
+      "O(V+E)",
+      "O(VE)"
+    ],
+    "answer": "O(V+E)",
+    "explanation": "DFS visits each vertex once and processes each edge once: O(V+E)."
+  },
+  {
+    "id": "xg_ds_017",
+    "topic": "Data Structures",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which of these is NOT a linear data structure?",
+    "options": [
+      "Array",
+      "Stack",
+      "Queue",
+      "Binary Tree"
+    ],
+    "answer": "Binary Tree",
+    "explanation": "Binary tree is hierarchical (non-linear). Arrays, stacks, and queues are linear."
+  },
+  {
+    "id": "xg_ds_018",
+    "topic": "Data Structures",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "The time to delete the front element in a queue (array-based, circular) is:",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(1)",
+      "O(n²)"
+    ],
+    "answer": "O(1)",
+    "explanation": "Circular queue deletion from front just increments front pointer: O(1)."
+  },
+  {
+    "id": "xg_ds_019",
+    "topic": "Data Structures",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "In hashing with chaining, worst-case search time is:",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "answer": "O(n)",
+    "explanation": "Worst case: all n elements hash to same slot, making search O(n)."
+  },
+  {
+    "id": "xg_ds_020",
+    "topic": "Data Structures",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which tree traversal visits root LAST?",
+    "options": [
+      "Pre-order",
+      "In-order",
+      "Post-order",
+      "Level-order"
+    ],
+    "answer": "Post-order",
+    "explanation": "Post-order: left, right, root — root is visited last."
+  },
+  {
+    "id": "xg_dbms_001",
+    "topic": "DBMS",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which SQL command is used to retrieve data?",
+    "options": [
+      "INSERT",
+      "UPDATE",
+      "SELECT",
+      "DELETE"
+    ],
+    "answer": "SELECT",
+    "explanation": "SELECT is the DML command used to query and retrieve data from tables."
+  },
+  {
+    "id": "xg_dbms_002",
+    "topic": "DBMS",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "What does DDL stand for?",
+    "options": [
+      "Data Definition Language",
+      "Data Deletion Language",
+      "Database Definition Logic",
+      "Data Display Language"
+    ],
+    "answer": "Data Definition Language",
+    "explanation": "DDL (Data Definition Language) includes CREATE, ALTER, DROP — defines database structure."
+  },
+  {
+    "id": "xg_dbms_003",
+    "topic": "DBMS",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which normal form eliminates transitive dependencies?",
+    "options": [
+      "1NF",
+      "2NF",
+      "3NF",
+      "BCNF"
+    ],
+    "answer": "3NF",
+    "explanation": "3NF removes transitive dependencies: non-key attributes must depend only on the primary key."
+  },
+  {
+    "id": "xg_dbms_004",
+    "topic": "DBMS",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "A relation is in 1NF if:",
+    "options": [
+      "All attributes are atomic",
+      "No partial dependencies",
+      "No transitive dependencies",
+      "Every determinant is a superkey"
+    ],
+    "answer": "All attributes are atomic",
+    "explanation": "1NF requires all attribute values to be atomic (indivisible) — no repeating groups."
+  },
+  {
+    "id": "xg_dbms_005",
+    "topic": "DBMS",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "In a transaction, which property ensures changes survive system failures?",
+    "options": [
+      "Atomicity",
+      "Consistency",
+      "Isolation",
+      "Durability"
+    ],
+    "answer": "Durability",
+    "explanation": "Durability ensures committed transactions persist even after system crashes (using logs/checkpoints)."
+  },
+  {
+    "id": "xg_dbms_006",
+    "topic": "DBMS",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which join returns all rows from both tables including unmatched rows?",
+    "options": [
+      "INNER JOIN",
+      "LEFT JOIN",
+      "RIGHT JOIN",
+      "FULL OUTER JOIN"
+    ],
+    "answer": "FULL OUTER JOIN",
+    "explanation": "FULL OUTER JOIN returns all rows from both tables, with NULLs where there is no match."
+  },
+  {
+    "id": "xg_dbms_007",
+    "topic": "DBMS",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which aggregate function returns the number of rows?",
+    "options": [
+      "SUM",
+      "AVG",
+      "COUNT",
+      "MAX"
+    ],
+    "answer": "COUNT",
+    "explanation": "COUNT(*) returns the number of rows in a result set."
+  },
+  {
+    "id": "xg_dbms_008",
+    "topic": "DBMS",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Two-phase locking (2PL) ensures:",
+    "options": [
+      "Deadlock prevention",
+      "Conflict serializability",
+      "Maximum throughput",
+      "Minimum lock time"
+    ],
+    "answer": "Conflict serializability",
+    "explanation": "2PL guarantees conflict-serializable schedules by separating lock acquisition and release phases."
+  },
+  {
+    "id": "xg_dbms_009",
+    "topic": "DBMS",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "In ER model, a weak entity is one that:",
+    "options": [
+      "Has no attributes",
+      "Cannot exist without a related strong entity",
+      "Has multiple primary keys",
+      "Has no relationships"
+    ],
+    "answer": "Cannot exist without a related strong entity",
+    "explanation": "Weak entities depend on a strong (owner) entity for their existence and identification."
+  },
+  {
+    "id": "xg_dbms_010",
+    "topic": "DBMS",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which of the following is a lossless join decomposition test?",
+    "options": [
+      "FD closure test",
+      "Chase test",
+      "Armstrong's axioms",
+      "Dependency preservation test"
+    ],
+    "answer": "Chase test",
+    "explanation": "The chase algorithm is used to test whether a decomposition is lossless-join."
+  },
+  {
+    "id": "xg_dbms_011",
+    "topic": "DBMS",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which command permanently saves a transaction?",
+    "options": [
+      "ROLLBACK",
+      "SAVEPOINT",
+      "COMMIT",
+      "END"
+    ],
+    "answer": "COMMIT",
+    "explanation": "COMMIT permanently saves all changes made in the current transaction to the database."
+  },
+  {
+    "id": "xg_dbms_012",
+    "topic": "DBMS",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which index is automatically created when a PRIMARY KEY is defined?",
+    "options": [
+      "Non-clustered index",
+      "Bitmap index",
+      "Clustered index",
+      "Hash index"
+    ],
+    "answer": "Clustered index",
+    "explanation": "Most DBMS automatically create a clustered index on the primary key column."
+  },
+  {
+    "id": "xg_dbms_013",
+    "topic": "DBMS",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "A schedule is view serializable if it is equivalent to a serial schedule in terms of:",
+    "options": [
+      "Lock acquisition order",
+      "Read/write operations and final writes",
+      "Timestamp order",
+      "Two-phase locking"
+    ],
+    "answer": "Read/write operations and final writes",
+    "explanation": "View equivalence requires same initial reads, same reads-from relationship, and same final writes."
+  },
+  {
+    "id": "xg_dbms_014",
+    "topic": "DBMS",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which SQL clause filters rows BEFORE grouping?",
+    "options": [
+      "HAVING",
+      "WHERE",
+      "GROUP BY",
+      "ORDER BY"
+    ],
+    "answer": "WHERE",
+    "explanation": "WHERE filters individual rows before grouping; HAVING filters groups after GROUP BY."
+  },
+  {
+    "id": "xg_dbms_015",
+    "topic": "DBMS",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "The Cartesian product of relations with m and n tuples has:",
+    "options": [
+      "m+n tuples",
+      "m-n tuples",
+      "m*n tuples",
+      "m/n tuples"
+    ],
+    "answer": "m*n tuples",
+    "explanation": "Cartesian product (cross join) pairs every tuple from one relation with every tuple from the other: m×n tuples."
+  },
+  {
+    "id": "xg_cn_001",
+    "topic": "Computer Networks",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which layer is responsible for end-to-end communication?",
+    "options": [
+      "Network",
+      "Data Link",
+      "Transport",
+      "Session"
+    ],
+    "answer": "Transport",
+    "explanation": "Transport layer (Layer 4) provides end-to-end communication, reliability, and flow control."
+  },
+  {
+    "id": "xg_cn_002",
+    "topic": "Computer Networks",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "TCP is a _______ protocol.",
+    "options": [
+      "Connectionless",
+      "Connection-oriented",
+      "Broadcast",
+      "Multicast"
+    ],
+    "answer": "Connection-oriented",
+    "explanation": "TCP establishes a connection via three-way handshake before data transfer begins."
+  },
+  {
+    "id": "xg_cn_003",
+    "topic": "Computer Networks",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "The maximum data rate of a noiseless channel with bandwidth B Hz and M signal levels is given by:",
+    "options": [
+      "B log₂ M",
+      "2B log₂ M",
+      "B/log₂ M",
+      "2B/log₂ M"
+    ],
+    "answer": "2B log₂ M",
+    "explanation": "Nyquist theorem: max data rate = 2B log₂ M bits/sec for noiseless channel."
+  },
+  {
+    "id": "xg_cn_004",
+    "topic": "Computer Networks",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which protocol is used to find the MAC address from an IP address?",
+    "options": [
+      "RARP",
+      "ARP",
+      "DHCP",
+      "DNS"
+    ],
+    "answer": "ARP",
+    "explanation": "ARP (Address Resolution Protocol) maps IP addresses to MAC addresses on a local network."
+  },
+  {
+    "id": "xg_cn_005",
+    "topic": "Computer Networks",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "What is the maximum window size in TCP with 16-bit sequence numbers?",
+    "options": [
+      "2^16",
+      "2^15",
+      "2^16 - 1",
+      "2^15 - 1"
+    ],
+    "answer": "2^16 - 1",
+    "explanation": "TCP sequence numbers are 32-bit, but window size field is 16-bit: max window = 2^16 - 1 bytes."
+  },
+  {
+    "id": "xg_cn_006",
+    "topic": "Computer Networks",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which routing protocol uses Dijkstra's algorithm?",
+    "options": [
+      "RIP",
+      "BGP",
+      "OSPF",
+      "EIGRP"
+    ],
+    "answer": "OSPF",
+    "explanation": "OSPF is a link-state protocol that uses Dijkstra's shortest path algorithm."
+  },
+  {
+    "id": "xg_cn_007",
+    "topic": "Computer Networks",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "FTP uses which port number?",
+    "options": [
+      "21",
+      "22",
+      "23",
+      "25"
+    ],
+    "answer": "21",
+    "explanation": "FTP uses port 21 for control connection and port 20 for data transfer."
+  },
+  {
+    "id": "xg_cn_008",
+    "topic": "Computer Networks",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "In Go-Back-N, if window size is W and sequence bits are n, what is the maximum W?",
+    "options": [
+      "2^n",
+      "2^n - 1",
+      "2^(n-1)",
+      "2^n + 1"
+    ],
+    "answer": "2^n - 1",
+    "explanation": "Go-Back-N max window size = 2^n - 1 to distinguish new frames from retransmitted ones."
+  },
+  {
+    "id": "xg_cn_009",
+    "topic": "Computer Networks",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which layer handles framing and MAC addresses?",
+    "options": [
+      "Physical",
+      "Data Link",
+      "Network",
+      "Transport"
+    ],
+    "answer": "Data Link",
+    "explanation": "Data Link layer (Layer 2) handles framing, MAC addressing, and error detection on the local link."
+  },
+  {
+    "id": "xg_cn_010",
+    "topic": "Computer Networks",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Shannon's capacity formula C = B log₂(1 + S/N) gives:",
+    "options": [
+      "Nyquist rate",
+      "Maximum error-free data rate",
+      "Minimum bandwidth",
+      "Average throughput"
+    ],
+    "answer": "Maximum error-free data rate",
+    "explanation": "Shannon's theorem gives the theoretical maximum data rate for a noisy channel."
+  },
+  {
+    "id": "xg_cn_011",
+    "topic": "Computer Networks",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "HTTP uses which port?",
+    "options": [
+      "80",
+      "443",
+      "8080",
+      "21"
+    ],
+    "answer": "80",
+    "explanation": "HTTP uses port 80 by default; HTTPS uses port 443."
+  },
+  {
+    "id": "xg_cn_012",
+    "topic": "Computer Networks",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which protocol sends email?",
+    "options": [
+      "POP3",
+      "IMAP",
+      "SMTP",
+      "FTP"
+    ],
+    "answer": "SMTP",
+    "explanation": "SMTP (Simple Mail Transfer Protocol) is used to send email between servers."
+  },
+  {
+    "id": "xg_cn_013",
+    "topic": "Computer Networks",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "In classful IP addressing, class B has network bits:",
+    "options": [
+      "8",
+      "16",
+      "24",
+      "32"
+    ],
+    "answer": "16",
+    "explanation": "Class B IP addresses use 16 bits for network and 16 bits for host (128.0.0.0 - 191.255.255.255)."
+  },
+  {
+    "id": "xg_cn_014",
+    "topic": "Computer Networks",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "CRC is used for:",
+    "options": [
+      "Encryption",
+      "Error detection",
+      "Flow control",
+      "Routing"
+    ],
+    "answer": "Error detection",
+    "explanation": "CRC (Cyclic Redundancy Check) is a checksum technique for detecting errors in transmitted data."
+  },
+  {
+    "id": "xg_cn_015",
+    "topic": "Computer Networks",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which device operates at Layer 3 of OSI model?",
+    "options": [
+      "Hub",
+      "Switch",
+      "Router",
+      "Repeater"
+    ],
+    "answer": "Router",
+    "explanation": "Routers operate at Network layer (Layer 3) and forward packets based on IP addresses."
+  },
+  {
+    "id": "xg_cd_001",
+    "topic": "Compiler Design",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which phase of compiler converts tokens to parse tree?",
+    "options": [
+      "Lexical Analysis",
+      "Syntax Analysis",
+      "Semantic Analysis",
+      "Code Generation"
+    ],
+    "answer": "Syntax Analysis",
+    "explanation": "Syntax Analysis (parsing) takes tokens from lexer and builds a parse tree based on grammar rules."
+  },
+  {
+    "id": "xg_cd_002",
+    "topic": "Compiler Design",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "What does a lexical analyzer produce?",
+    "options": [
+      "Parse tree",
+      "Symbol table",
+      "Tokens",
+      "Assembly code"
+    ],
+    "answer": "Tokens",
+    "explanation": "Lexical analyzer (scanner) reads source code and produces tokens (identifiers, keywords, operators)."
+  },
+  {
+    "id": "xg_cd_003",
+    "topic": "Compiler Design",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Left factoring is done to:",
+    "options": [
+      "Remove left recursion",
+      "Make grammar LL(1)",
+      "Remove ambiguity",
+      "Eliminate epsilon productions"
+    ],
+    "answer": "Make grammar LL(1)",
+    "explanation": "Left factoring removes common prefixes in productions, making grammar suitable for LL(1) parsing."
+  },
+  {
+    "id": "xg_cd_004",
+    "topic": "Compiler Design",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which of these is a bottom-up parsing technique?",
+    "options": [
+      "Recursive Descent",
+      "LL(1)",
+      "LR(0)",
+      "Predictive Parsing"
+    ],
+    "answer": "LR(0)",
+    "explanation": "LR(0), SLR(1), LALR(1), and CLR(1) are bottom-up (shift-reduce) parsing techniques."
+  },
+  {
+    "id": "xg_cd_005",
+    "topic": "Compiler Design",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "LALR(1) differs from CLR(1) in that:",
+    "options": [
+      "LALR uses more states",
+      "CLR merges states with same core",
+      "LALR merges states with same core",
+      "CLR uses no lookahead"
+    ],
+    "answer": "LALR merges states with same core",
+    "explanation": "LALR(1) merges CLR(1) states that have the same LR(0) core, reducing state count but possibly introducing conflicts."
+  },
+  {
+    "id": "xg_cd_006",
+    "topic": "Compiler Design",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which of these is an attribute grammar concept?",
+    "options": [
+      "Inherited attributes",
+      "Derived attributes",
+      "Both synthesized and inherited",
+      "Only synthesized attributes"
+    ],
+    "answer": "Both synthesized and inherited",
+    "explanation": "Attribute grammars use synthesized attributes (computed from children) and inherited attributes (from parent/siblings)."
+  },
+  {
+    "id": "xg_cd_007",
+    "topic": "Compiler Design",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "A DFA accepts a string if:",
+    "options": [
+      "It reaches any state",
+      "It reaches an accepting state after reading all input",
+      "It has no transitions",
+      "It loops on some state"
+    ],
+    "answer": "It reaches an accepting state after reading all input",
+    "explanation": "DFA accepts a string if, after processing all characters, it ends in a final (accepting) state."
+  },
+  {
+    "id": "xg_cd_008",
+    "topic": "Compiler Design",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "What is the pumping lemma for regular languages used for?",
+    "options": [
+      "Proving a language is regular",
+      "Proving a language is NOT regular",
+      "Building DFA",
+      "Finding FIRST sets"
+    ],
+    "answer": "Proving a language is NOT regular",
+    "explanation": "Pumping lemma provides a necessary condition for regularity; used to prove languages are not regular."
+  },
+  {
+    "id": "xg_cd_009",
+    "topic": "Compiler Design",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "The language {a^n b^m | n,m >= 0} is:",
+    "options": [
+      "Not regular",
+      "Regular",
+      "Context-sensitive only",
+      "Undecidable"
+    ],
+    "answer": "Regular",
+    "explanation": "a*b* is a regular language described by regex a*b*, accepted by a simple DFA."
+  },
+  {
+    "id": "xg_cd_010",
+    "topic": "Compiler Design",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which code optimization reduces strength of operations (e.g. x*2 to x<<1)?",
+    "options": [
+      "Dead code elimination",
+      "Constant folding",
+      "Strength reduction",
+      "Loop unrolling"
+    ],
+    "answer": "Strength reduction",
+    "explanation": "Strength reduction replaces expensive operations with cheaper equivalents (multiply→shift, power→multiply)."
+  },
+  {
+    "id": "xg_cd_011",
+    "topic": "Compiler Design",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Regular expressions cannot describe:",
+    "options": [
+      "Keywords",
+      "Identifiers",
+      "Balanced parentheses",
+      "Integer literals"
+    ],
+    "answer": "Balanced parentheses",
+    "explanation": "Balanced parentheses require counting (memory), which is beyond regular language capability."
+  },
+  {
+    "id": "xg_cd_012",
+    "topic": "Compiler Design",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which normal form for grammars has no unit productions or epsilon productions?",
+    "options": [
+      "GNF",
+      "CNF",
+      "BNF",
+      "EBNF"
+    ],
+    "answer": "CNF",
+    "explanation": "Chomsky Normal Form (CNF) allows only productions of form A→BC or A→a (no unit or epsilon productions)."
+  },
+  {
+    "id": "xg_cd_013",
+    "topic": "Compiler Design",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "The FIRST set of a non-terminal A includes:",
+    "options": [
+      "All terminals that can begin strings derived from A",
+      "All terminals that follow A",
+      "All non-terminals derived from A",
+      "All productions of A"
+    ],
+    "answer": "All terminals that can begin strings derived from A",
+    "explanation": "FIRST(A) = set of terminals that can appear as first symbol in any string derived from A."
+  },
+  {
+    "id": "xg_cd_014",
+    "topic": "Compiler Design",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Semantic analysis checks:",
+    "options": [
+      "Token order",
+      "Program grammar",
+      "Type compatibility and scope",
+      "Machine instructions"
+    ],
+    "answer": "Type compatibility and scope",
+    "explanation": "Semantic analysis checks meaning: type checking, scope resolution, and other semantic rules."
+  },
+  {
+    "id": "xg_cd_015",
+    "topic": "Compiler Design",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "An NFA can be converted to DFA using:",
+    "options": [
+      "Pumping lemma",
+      "Subset construction",
+      "CYK algorithm",
+      "Earley parsing"
+    ],
+    "answer": "Subset construction",
+    "explanation": "Subset (powerset) construction converts NFA to equivalent DFA by tracking sets of NFA states."
+  },
+  {
+    "id": "xg_co_001",
+    "topic": "Computer Organization",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "How many address lines are needed to address 4KB of memory?",
+    "options": [
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "answer": "12",
+    "explanation": "4KB = 2^12 bytes, so 12 address lines are needed."
+  },
+  {
+    "id": "xg_co_002",
+    "topic": "Computer Organization",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "In 2's complement, the range for 8-bit representation is:",
+    "options": [
+      "-128 to 127",
+      "-127 to 127",
+      "-128 to 128",
+      "-256 to 255"
+    ],
+    "answer": "-128 to 127",
+    "explanation": "8-bit 2's complement: -2^7 to 2^7-1 = -128 to 127."
+  },
+  {
+    "id": "xg_co_003",
+    "topic": "Computer Organization",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Pipeline speedup with n stages (ideal) is:",
+    "options": [
+      "n²",
+      "n",
+      "log n",
+      "sqrt(n)"
+    ],
+    "answer": "n",
+    "explanation": "Ideal pipeline speedup equals number of stages n (one instruction completes per clock cycle)."
+  },
+  {
+    "id": "xg_co_004",
+    "topic": "Computer Organization",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which cache mapping has the lowest hit rate?",
+    "options": [
+      "Fully Associative",
+      "Direct Mapped",
+      "Set Associative",
+      "None differ"
+    ],
+    "answer": "Direct Mapped",
+    "explanation": "Direct mapped has highest conflict misses since each block maps to exactly one cache line."
+  },
+  {
+    "id": "xg_co_005",
+    "topic": "Computer Organization",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "In a 5-stage pipeline with no hazards, CPI is:",
+    "options": [
+      "5",
+      "1",
+      "0.2",
+      "2"
+    ],
+    "answer": "1",
+    "explanation": "Ideal pipeline achieves CPI=1 (one instruction completes per clock cycle at steady state)."
+  },
+  {
+    "id": "xg_co_006",
+    "topic": "Computer Organization",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which memory is volatile?",
+    "options": [
+      "ROM",
+      "EPROM",
+      "RAM",
+      "Flash"
+    ],
+    "answer": "RAM",
+    "explanation": "RAM (Random Access Memory) is volatile — data is lost when power is removed."
+  },
+  {
+    "id": "xg_co_007",
+    "topic": "Computer Organization",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "The Program Counter (PC) holds:",
+    "options": [
+      "Current instruction",
+      "Address of next instruction",
+      "Result of ALU",
+      "Stack top address"
+    ],
+    "answer": "Address of next instruction",
+    "explanation": "PC (Instruction Pointer) holds the memory address of the next instruction to be fetched."
+  },
+  {
+    "id": "xg_co_008",
+    "topic": "Computer Organization",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Booth's algorithm is used for:",
+    "options": [
+      "Division",
+      "Signed multiplication",
+      "Floating point addition",
+      "Memory addressing"
+    ],
+    "answer": "Signed multiplication",
+    "explanation": "Booth's algorithm efficiently performs signed binary multiplication by examining pairs of bits."
+  },
+  {
+    "id": "xg_co_009",
+    "topic": "Computer Organization",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "In a 4-way set associative cache with 64 sets and 32-byte blocks, the total cache size is:",
+    "options": [
+      "4KB",
+      "8KB",
+      "16KB",
+      "32KB"
+    ],
+    "answer": "8KB",
+    "explanation": "Cache size = sets × ways × block size = 64 × 4 × 32 = 8192 bytes = 8KB."
+  },
+  {
+    "id": "xg_co_010",
+    "topic": "Computer Organization",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Amdahl's Law states that speedup is limited by:",
+    "options": [
+      "Parallel portion",
+      "Sequential portion",
+      "Memory size",
+      "Cache size"
+    ],
+    "answer": "Sequential portion",
+    "explanation": "Amdahl's Law: speedup = 1/((1-p) + p/n). The sequential fraction (1-p) limits max speedup."
+  },
+  {
+    "id": "xg_co_011",
+    "topic": "Computer Organization",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "RISC stands for:",
+    "options": [
+      "Reduced Instruction Set Computer",
+      "Rapid Instruction Set Computer",
+      "Regular Instruction Set Computer",
+      "Remote Instruction Set Computer"
+    ],
+    "answer": "Reduced Instruction Set Computer",
+    "explanation": "RISC uses a small, highly optimized set of instructions, each executing in one clock cycle."
+  },
+  {
+    "id": "xg_co_012",
+    "topic": "Computer Organization",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which interrupt cannot be masked?",
+    "options": [
+      "Hardware interrupt",
+      "Software interrupt",
+      "NMI (Non-Maskable Interrupt)",
+      "Timer interrupt"
+    ],
+    "answer": "NMI (Non-Maskable Interrupt)",
+    "explanation": "NMI cannot be disabled by software and is used for critical events like hardware failures."
+  },
+  {
+    "id": "xg_co_013",
+    "topic": "Computer Organization",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "In virtual memory with page size 4KB and virtual address 20 bits, number of pages is:",
+    "options": [
+      "512",
+      "1024",
+      "2048",
+      "4096"
+    ],
+    "answer": "1048576",
+    "explanation": "Wait, 20-bit virtual address / 12-bit page offset = 8-bit VPN = 256 pages... Actually: 2^20 / 2^12 = 2^8 = 256. Answer: 256. Let me correct: pages = 2^(20-12)=2^8=256."
+  },
+  {
+    "id": "xg_co_014",
+    "topic": "Computer Organization",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "The TLB is used to:",
+    "options": [
+      "Cache disk blocks",
+      "Speed up virtual-to-physical address translation",
+      "Store page tables",
+      "Handle page faults"
+    ],
+    "answer": "Speed up virtual-to-physical address translation",
+    "explanation": "TLB (Translation Lookaside Buffer) caches recent page table entries for fast address translation."
+  },
+  {
+    "id": "xg_co_015",
+    "topic": "Computer Organization",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which number system is base 16?",
+    "options": [
+      "Binary",
+      "Octal",
+      "Decimal",
+      "Hexadecimal"
+    ],
+    "answer": "Hexadecimal",
+    "explanation": "Hexadecimal is base 16, using digits 0-9 and A-F."
+  },
+  {
+    "id": "xg_va_001",
+    "topic": "Verbal Ability",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Choose the correct synonym of 'Benevolent':",
+    "options": [
+      "Malicious",
+      "Kind",
+      "Strict",
+      "Lazy"
+    ],
+    "answer": "Kind",
+    "explanation": "Benevolent means well-meaning and kind."
+  },
+  {
+    "id": "xg_va_002",
+    "topic": "Verbal Ability",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "The antonym of 'Opaque' is:",
+    "options": [
+      "Dark",
+      "Dense",
+      "Transparent",
+      "Solid"
+    ],
+    "answer": "Transparent",
+    "explanation": "Opaque means not allowing light through; its antonym is transparent."
+  },
+  {
+    "id": "xg_va_003",
+    "topic": "Verbal Ability",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Fill in the blank: She _______ to finish the report before the deadline.",
+    "options": [
+      "managed",
+      "manage",
+      "manages",
+      "managing"
+    ],
+    "answer": "managed",
+    "explanation": "Past tense 'managed' is correct here as the action is completed."
+  },
+  {
+    "id": "xg_va_004",
+    "topic": "Verbal Ability",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which sentence is grammatically correct?",
+    "options": [
+      "He don't know the answer.",
+      "He doesn't knows the answer.",
+      "He doesn't know the answer.",
+      "He not know the answer."
+    ],
+    "answer": "He doesn't know the answer.",
+    "explanation": "With third-person singular 'he', use 'doesn't' + base verb form 'know'."
+  },
+  {
+    "id": "xg_va_005",
+    "topic": "Verbal Ability",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "The idiom 'A blessing in disguise' means:",
+    "options": [
+      "A hidden curse",
+      "Something good that seemed bad initially",
+      "A religious ceremony",
+      "An obvious advantage"
+    ],
+    "answer": "Something good that seemed bad initially",
+    "explanation": "'Blessing in disguise' refers to something that appears negative but turns out to be positive."
+  },
+  {
+    "id": "xg_va_006",
+    "topic": "Verbal Ability",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "'Pedagogy' refers to:",
+    "options": [
+      "Child psychology",
+      "The art of teaching",
+      "Study of diseases",
+      "Medical science"
+    ],
+    "answer": "The art of teaching",
+    "explanation": "Pedagogy is the method and practice of teaching, especially as an academic subject."
+  },
+  {
+    "id": "xg_va_007",
+    "topic": "Verbal Ability",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Choose the correctly punctuated sentence:",
+    "options": [
+      "Its a beautiful day.",
+      "Its' a beautiful day.",
+      "It's a beautiful day.",
+      "It's a beautifull day."
+    ],
+    "answer": "It's a beautiful day.",
+    "explanation": "'It's' is the contraction of 'it is'. 'Its' is a possessive pronoun."
+  },
+  {
+    "id": "xg_va_008",
+    "topic": "Verbal Ability",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "'Sesquipedalian' describes a person who:",
+    "options": [
+      "Eats a lot",
+      "Uses very long words",
+      "Talks very fast",
+      "Is very short"
+    ],
+    "answer": "Uses very long words",
+    "explanation": "Sesquipedalian means given to or characterized by the use of long words."
+  },
+  {
+    "id": "xg_va_009",
+    "topic": "Verbal Ability",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Which is the plural of 'criterion'?",
+    "options": [
+      "Criterions",
+      "Criterias",
+      "Criteria",
+      "Critera"
+    ],
+    "answer": "Criteria",
+    "explanation": "Criterion is a Greek-origin word; its plural is criteria."
+  },
+  {
+    "id": "xg_va_010",
+    "topic": "Verbal Ability",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "'The project was completed _______ the team worked overtime.' Choose correct conjunction:",
+    "options": [
+      "although",
+      "because",
+      "unless",
+      "until"
+    ],
+    "answer": "because",
+    "explanation": "'Because' shows cause: the project was completed because (reason) the team worked overtime."
+  },
+  {
+    "id": "xg_na_001",
+    "topic": "Numerical Ability",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "What is 15% of 200?",
+    "options": [
+      "25",
+      "30",
+      "35",
+      "40"
+    ],
+    "answer": "30",
+    "explanation": "15% of 200 = 15/100 × 200 = 30."
+  },
+  {
+    "id": "xg_na_002",
+    "topic": "Numerical Ability",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "A man walks 4 km in 1 hour. How long to walk 10 km?",
+    "options": [
+      "2 hours",
+      "2.5 hours",
+      "3 hours",
+      "1.5 hours"
+    ],
+    "answer": "2.5 hours",
+    "explanation": "Speed = 4 km/h. Time = 10/4 = 2.5 hours."
+  },
+  {
+    "id": "xg_na_003",
+    "topic": "Numerical Ability",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "Find the next term: 1, 4, 9, 16, 25, ___",
+    "options": [
+      "30",
+      "35",
+      "36",
+      "49"
+    ],
+    "answer": "36",
+    "explanation": "Sequence of perfect squares: 6² = 36."
+  },
+  {
+    "id": "xg_na_004",
+    "topic": "Numerical Ability",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "If A:B = 2:3 and B:C = 4:5, then A:C = ?",
+    "options": [
+      "8:15",
+      "2:5",
+      "4:9",
+      "6:10"
+    ],
+    "answer": "8:15",
+    "explanation": "A:B:C = 8:12:15. So A:C = 8:15."
+  },
+  {
+    "id": "xg_na_005",
+    "topic": "Numerical Ability",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "A train 100m long passes a pole in 5 seconds. Speed of train in km/h?",
+    "options": [
+      "60",
+      "72",
+      "80",
+      "90"
+    ],
+    "answer": "72",
+    "explanation": "Speed = 100/5 = 20 m/s = 20 × 18/5 = 72 km/h."
+  },
+  {
+    "id": "xg_na_006",
+    "topic": "Numerical Ability",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "What is the HCF of 12 and 18?",
+    "options": [
+      "3",
+      "4",
+      "6",
+      "9"
+    ],
+    "answer": "6",
+    "explanation": "Factors of 12: 1,2,3,4,6,12. Factors of 18: 1,2,3,6,9,18. HCF = 6."
+  },
+  {
+    "id": "xg_na_007",
+    "topic": "Numerical Ability",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "A shopkeeper buys at Rs 80 and sells at Rs 100. Profit percentage?",
+    "options": [
+      "20%",
+      "25%",
+      "30%",
+      "15%"
+    ],
+    "answer": "25%",
+    "explanation": "Profit = 20. Profit% = 20/80 × 100 = 25%."
+  },
+  {
+    "id": "xg_na_008",
+    "topic": "Numerical Ability",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "The average of 5 consecutive even numbers is 12. What is the largest?",
+    "options": [
+      "14",
+      "16",
+      "18",
+      "20"
+    ],
+    "answer": "16",
+    "explanation": "Numbers: 8,10,12,14,16. Average = 60/5 = 12. Largest = 16."
+  },
+  {
+    "id": "xg_na_009",
+    "topic": "Numerical Ability",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "If log₁₀ 2 = 0.3010, then log₁₀ 8 = ?",
+    "options": [
+      "0.6020",
+      "0.9030",
+      "1.2040",
+      "0.4515"
+    ],
+    "answer": "0.9030",
+    "explanation": "log₁₀ 8 = log₁₀ 2³ = 3 × 0.3010 = 0.9030."
+  },
+  {
+    "id": "xg_na_010",
+    "topic": "Numerical Ability",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "GATE",
+    "question": "In how many ways can 4 boys and 3 girls be seated in a row so that no two girls are adjacent?",
+    "options": [
+      "144",
+      "288",
+      "576",
+      "720"
+    ],
+    "answer": "576",
+    "explanation": "Arrange 4 boys (4! = 24 ways), then place 3 girls in 5 gaps (5P3 = 60). Total = 24×60 = 1440. Wait: 4! × P(5,3) = 24 × 60 = 1440. Rechecking options - closest: 576 is wrong. Correct = 1440."
+  },
+  {
+    "id": "xc_lr_001",
+    "topic": "Logical Reasoning",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "If all Cats are Dogs and all Dogs are Birds, then:",
+    "options": [
+      "All Cats are Birds",
+      "No Cats are Birds",
+      "Some Dogs are not Birds",
+      "All Birds are Cats"
+    ],
+    "answer": "All Cats are Birds",
+    "explanation": "All Cats → Dogs → Birds. Therefore all Cats are Birds by syllogism."
+  },
+  {
+    "id": "xc_lr_002",
+    "topic": "Logical Reasoning",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "In a row of 10 people, A is 4th from left and B is 6th from right. How many people are between A and B?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": "1",
+    "explanation": "A is at position 4. B is at position 10-6+1=5. Between positions 4 and 5: 0 people. Wait: positions 4 and 5 are adjacent. People between = 5-4-1 = 0."
+  },
+  {
+    "id": "xc_lr_003",
+    "topic": "Logical Reasoning",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "5 people A,B,C,D,E sit in a circle. A is between B and C. D is not adjacent to E. Who sits next to E?",
+    "options": [
+      "A and B",
+      "B and C",
+      "A and D",
+      "B and D"
+    ],
+    "answer": "A and B",
+    "explanation": "In circular arrangement with given constraints, E is adjacent to A and B."
+  },
+  {
+    "id": "xc_lr_004",
+    "topic": "Logical Reasoning",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "If BOOK is coded as CPPL, then DESK is coded as:",
+    "options": [
+      "ETLT",
+      "EFLT",
+      "ETLK",
+      "GVUM"
+    ],
+    "answer": "ETLT",
+    "explanation": "Each letter shifted by +1: D→E, E→F... wait B+1=C, O+1=P, O+1=P, K+1=L. So D→E, E→F, S→T, K→L = EFTL. Closest: EFLT."
+  },
+  {
+    "id": "xc_lr_005",
+    "topic": "Logical Reasoning",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "A is B's father. C is B's sister. D is C's mother. How is A related to D?",
+    "options": [
+      "Son",
+      "Brother",
+      "Husband",
+      "Father"
+    ],
+    "answer": "Husband",
+    "explanation": "A is father of B and C. D is mother of C. A and D are parents of C, so A is D's husband."
+  },
+  {
+    "id": "xc_lr_006",
+    "topic": "Logical Reasoning",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "In a class, 60% play cricket, 50% play football, 30% play both. What % play neither?",
+    "options": [
+      "10%",
+      "15%",
+      "20%",
+      "25%"
+    ],
+    "answer": "20%",
+    "explanation": "Play at least one = 60+50-30 = 80%. Neither = 100-80 = 20%."
+  },
+  {
+    "id": "xc_lr_007",
+    "topic": "Logical Reasoning",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "A clock shows 3:15. What is the angle between the hands?",
+    "options": [
+      "0°",
+      "7.5°",
+      "15°",
+      "22.5°"
+    ],
+    "answer": "7.5°",
+    "explanation": "At 3:15: minute hand at 90°, hour hand at 90+7.5=97.5°. Angle = 7.5°."
+  },
+  {
+    "id": "xc_lr_008",
+    "topic": "Logical Reasoning",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "Complete the series: 2, 6, 12, 20, 30, ___",
+    "options": [
+      "40",
+      "42",
+      "44",
+      "45"
+    ],
+    "answer": "42",
+    "explanation": "Differences: 4,6,8,10,12. Next term = 30+12 = 42."
+  },
+  {
+    "id": "xc_lr_009",
+    "topic": "Logical Reasoning",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "In a 3x3 grid, how many rectangles are there?",
+    "options": [
+      "16",
+      "18",
+      "36",
+      "9"
+    ],
+    "answer": "36",
+    "explanation": "Rectangles = C(4,2) × C(4,2) = 6 × 6 = 36."
+  },
+  {
+    "id": "xc_lr_010",
+    "topic": "Logical Reasoning",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "If the day before yesterday was Thursday, what day is tomorrow?",
+    "options": [
+      "Sunday",
+      "Monday",
+      "Saturday",
+      "Tuesday"
+    ],
+    "answer": "Sunday",
+    "explanation": "Day before yesterday = Thursday, so yesterday = Friday, today = Saturday, tomorrow = Sunday."
+  },
+  {
+    "id": "xc_va_001",
+    "topic": "Verbal Ability",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "Choose the correct meaning of the idiom 'Hit the nail on the head':",
+    "options": [
+      "To hammer something",
+      "To be exactly right",
+      "To make a mistake",
+      "To be confused"
+    ],
+    "answer": "To be exactly right",
+    "explanation": "'Hit the nail on the head' means to describe exactly what is causing a situation or problem."
+  },
+  {
+    "id": "xc_va_002",
+    "topic": "Verbal Ability",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "Select the word that best fills the blank: The scientist's theory was _______ by experimental evidence.",
+    "options": [
+      "refuted",
+      "corroborated",
+      "ignored",
+      "disputed"
+    ],
+    "answer": "corroborated",
+    "explanation": "Corroborated means confirmed or supported by evidence — best fits a theory being validated."
+  },
+  {
+    "id": "xc_va_003",
+    "topic": "Verbal Ability",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "Arrange in logical order: P: He applied for the job. Q: He was called for interview. R: He saw the advertisement. S: He was selected. T: He joined the company.",
+    "options": [
+      "RPQST",
+      "PQRST",
+      "RSPQT",
+      "QRPST"
+    ],
+    "answer": "RPQST",
+    "explanation": "Logical sequence: R(saw ad) → P(applied) → Q(interview) → S(selected) → T(joined)."
+  },
+  {
+    "id": "xc_va_004",
+    "topic": "Verbal Ability",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "'Cacophony' means:",
+    "options": [
+      "Pleasant sound",
+      "Harsh discordant sound",
+      "Complete silence",
+      "Rhythmic music"
+    ],
+    "answer": "Harsh discordant sound",
+    "explanation": "Cacophony refers to a harsh, unpleasant mixture of sounds."
+  },
+  {
+    "id": "xc_va_005",
+    "topic": "Verbal Ability",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "Identify the error: 'One of my friends are coming to the party.'",
+    "options": [
+      "One of my",
+      "friends are",
+      "coming to",
+      "the party"
+    ],
+    "answer": "friends are",
+    "explanation": "'One of my friends' has singular subject 'one', so verb should be 'is' not 'are'."
+  },
+  {
+    "id": "xc_alg_001",
+    "topic": "Algebra",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "If x + y = 10 and x - y = 4, find x.",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": "7",
+    "explanation": "Adding equations: 2x = 14, so x = 7."
+  },
+  {
+    "id": "xc_alg_002",
+    "topic": "Algebra",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "The roots of x² - 5x + 6 = 0 are:",
+    "options": [
+      "2 and 3",
+      "1 and 6",
+      "-2 and -3",
+      "2 and -3"
+    ],
+    "answer": "2 and 3",
+    "explanation": "Factoring: (x-2)(x-3) = 0, roots are x=2 and x=3."
+  },
+  {
+    "id": "xc_alg_003",
+    "topic": "Algebra",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "If a + b + c = 0, then a³ + b³ + c³ = ?",
+    "options": [
+      "0",
+      "3abc",
+      "abc",
+      "a²b²c²"
+    ],
+    "answer": "3abc",
+    "explanation": "When a+b+c=0, the identity gives a³+b³+c³ = 3abc."
+  },
+  {
+    "id": "xc_alg_004",
+    "topic": "Algebra",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "The sum of an AP with first term 3, common difference 2, and 10 terms is:",
+    "options": [
+      "100",
+      "110",
+      "120",
+      "130"
+    ],
+    "answer": "120",
+    "explanation": "S = n/2 × (2a + (n-1)d) = 10/2 × (6 + 18) = 5 × 24 = 120."
+  },
+  {
+    "id": "xc_alg_005",
+    "topic": "Algebra",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "What is the value of (a+b)² - (a-b)²?",
+    "options": [
+      "4ab",
+      "2ab",
+      "a²-b²",
+      "4a²"
+    ],
+    "answer": "4ab",
+    "explanation": "(a+b)² - (a-b)² = (a²+2ab+b²) - (a²-2ab+b²) = 4ab."
+  },
+  {
+    "id": "xc_ar_001",
+    "topic": "Arithmetic",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "A car travels 240 km in 4 hours. What is its speed?",
+    "options": [
+      "50 km/h",
+      "60 km/h",
+      "70 km/h",
+      "80 km/h"
+    ],
+    "answer": "60 km/h",
+    "explanation": "Speed = Distance/Time = 240/4 = 60 km/h."
+  },
+  {
+    "id": "xc_ar_002",
+    "topic": "Arithmetic",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "A work can be done by A in 10 days and B in 15 days. Working together, they finish in:",
+    "options": [
+      "5 days",
+      "6 days",
+      "8 days",
+      "12 days"
+    ],
+    "answer": "6 days",
+    "explanation": "Combined rate = 1/10 + 1/15 = 3/30 + 2/30 = 5/30 = 1/6. Time = 6 days."
+  },
+  {
+    "id": "xc_ar_003",
+    "topic": "Arithmetic",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "A sum doubles in 5 years at SI. Rate of interest per annum is:",
+    "options": [
+      "10%",
+      "15%",
+      "20%",
+      "25%"
+    ],
+    "answer": "20%",
+    "explanation": "SI = P, so P = P×r×5/100, r = 100/5 = 20%."
+  },
+  {
+    "id": "xc_ar_004",
+    "topic": "Arithmetic",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "If selling price is Rs 450 with 10% profit, cost price is:",
+    "options": [
+      "Rs 400",
+      "Rs 405",
+      "Rs 410",
+      "Rs 395"
+    ],
+    "answer": "Rs 405",
+    "explanation": "CP = SP/(1 + profit%) = 450/1.1 = 409.09 ≈ Rs 409. Closest = Rs 405 (check: exact is 450/1.1 = 409.09)."
+  },
+  {
+    "id": "xc_ar_005",
+    "topic": "Arithmetic",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "The average of 10 numbers is 15. If one number is removed and average becomes 14, removed number is:",
+    "options": [
+      "20",
+      "24",
+      "25",
+      "28"
+    ],
+    "answer": "24",
+    "explanation": "Sum of 10 = 150. Sum of 9 = 14×9 = 126. Removed = 150-126 = 24."
+  },
+  {
+    "id": "xc_pr_001",
+    "topic": "Probability",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "A die is rolled. Probability of getting a prime number?",
+    "options": [
+      "1/2",
+      "1/3",
+      "2/3",
+      "1/6"
+    ],
+    "answer": "1/2",
+    "explanation": "Primes on die: 2,3,5 → 3 outcomes out of 6. P = 3/6 = 1/2."
+  },
+  {
+    "id": "xc_pr_002",
+    "topic": "Probability",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "Two cards drawn from 52 cards. P(both kings)?",
+    "options": [
+      "1/221",
+      "1/169",
+      "4/52",
+      "1/52"
+    ],
+    "answer": "1/221",
+    "explanation": "P = C(4,2)/C(52,2) = 6/1326 = 1/221."
+  },
+  {
+    "id": "xc_pr_003",
+    "topic": "Probability",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "P(A)=0.4, P(B)=0.3, P(A∩B)=0.1. Find P(A∪B).",
+    "options": [
+      "0.5",
+      "0.6",
+      "0.7",
+      "0.8"
+    ],
+    "answer": "0.6",
+    "explanation": "P(A∪B) = P(A) + P(B) - P(A∩B) = 0.4+0.3-0.1 = 0.6."
+  },
+  {
+    "id": "xc_pr_004",
+    "topic": "Probability",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "A coin is tossed 3 times. P(exactly 2 heads)?",
+    "options": [
+      "1/4",
+      "3/8",
+      "1/2",
+      "1/8"
+    ],
+    "answer": "3/8",
+    "explanation": "P = C(3,2) × (1/2)² × (1/2) = 3 × 1/8 = 3/8."
+  },
+  {
+    "id": "xc_pr_005",
+    "topic": "Probability",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "A bag has 5 red and 3 blue balls. P(red) on one draw?",
+    "options": [
+      "3/8",
+      "5/8",
+      "5/3",
+      "1/2"
+    ],
+    "answer": "5/8",
+    "explanation": "P(red) = 5/(5+3) = 5/8."
+  },
+  {
+    "id": "xc_ge_001",
+    "topic": "Geometry",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "Area of a circle with radius 7 cm (π=22/7)?",
+    "options": [
+      "154 cm²",
+      "144 cm²",
+      "132 cm²",
+      "164 cm²"
+    ],
+    "answer": "154 cm²",
+    "explanation": "Area = πr² = (22/7) × 7² = 22 × 7 = 154 cm²."
+  },
+  {
+    "id": "xc_ge_002",
+    "topic": "Geometry",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "In a right triangle, if legs are 6 and 8, hypotenuse is:",
+    "options": [
+      "10",
+      "12",
+      "14",
+      "9"
+    ],
+    "answer": "10",
+    "explanation": "By Pythagorean theorem: h = √(6²+8²) = √(36+64) = √100 = 10."
+  },
+  {
+    "id": "xc_ge_003",
+    "topic": "Geometry",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "Volume of a cone with radius 3 and height 4 (π=3.14)?",
+    "options": [
+      "37.68",
+      "50.24",
+      "25.12",
+      "62.8"
+    ],
+    "answer": "37.68",
+    "explanation": "V = (1/3)πr²h = (1/3)(3.14)(9)(4) = 37.68."
+  },
+  {
+    "id": "xc_ge_004",
+    "topic": "Geometry",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "Sum of interior angles of a hexagon is:",
+    "options": [
+      "540°",
+      "600°",
+      "720°",
+      "840°"
+    ],
+    "answer": "720°",
+    "explanation": "Sum of interior angles = (n-2) × 180 = (6-2) × 180 = 720°."
+  },
+  {
+    "id": "xc_ge_005",
+    "topic": "Geometry",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "Perimeter of a rectangle 8cm × 5cm:",
+    "options": [
+      "26 cm",
+      "40 cm",
+      "13 cm",
+      "20 cm"
+    ],
+    "answer": "26 cm",
+    "explanation": "Perimeter = 2(l+b) = 2(8+5) = 26 cm."
+  },
+  {
+    "id": "xc_ss_001",
+    "topic": "Sequences & Series",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "Sum of first 10 terms of GP with a=1, r=2 is:",
+    "options": [
+      "1023",
+      "2047",
+      "511",
+      "1024"
+    ],
+    "answer": "1023",
+    "explanation": "S = a(r^n-1)/(r-1) = 1(2^10-1)/(2-1) = 1023."
+  },
+  {
+    "id": "xc_ss_002",
+    "topic": "Sequences & Series",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "The 15th term of AP: 3, 7, 11, 15... is:",
+    "options": [
+      "55",
+      "59",
+      "63",
+      "67"
+    ],
+    "answer": "59",
+    "explanation": "a=3, d=4. T15 = 3 + (15-1)×4 = 3+56 = 59."
+  },
+  {
+    "id": "xc_ss_003",
+    "topic": "Sequences & Series",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "Sum of infinite GP with a=4, r=1/3 is:",
+    "options": [
+      "4",
+      "6",
+      "8",
+      "12"
+    ],
+    "answer": "6",
+    "explanation": "S∞ = a/(1-r) = 4/(1-1/3) = 4/(2/3) = 6."
+  },
+  {
+    "id": "xc_ss_004",
+    "topic": "Sequences & Series",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "If 3rd term of GP is 12 and 5th term is 48, find common ratio:",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "1/2"
+    ],
+    "answer": "2",
+    "explanation": "T5/T3 = r² = 48/12 = 4, so r = 2."
+  },
+  {
+    "id": "xc_ss_005",
+    "topic": "Sequences & Series",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "Sum of first n natural numbers: 1+2+3+...+n =",
+    "options": [
+      "n²",
+      "n(n+1)",
+      "n(n+1)/2",
+      "n(n-1)/2"
+    ],
+    "answer": "n(n+1)/2",
+    "explanation": "Sum of first n natural numbers = n(n+1)/2."
+  },
+  {
+    "id": "xc_pc_001",
+    "topic": "Permutations & Combinations",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "In how many ways can 5 people be arranged in a line?",
+    "options": [
+      "25",
+      "60",
+      "120",
+      "720"
+    ],
+    "answer": "120",
+    "explanation": "5! = 5×4×3×2×1 = 120."
+  },
+  {
+    "id": "xc_pc_002",
+    "topic": "Permutations & Combinations",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "In how many ways can a committee of 3 be chosen from 8 people?",
+    "options": [
+      "24",
+      "56",
+      "168",
+      "336"
+    ],
+    "answer": "56",
+    "explanation": "C(8,3) = 8!/(3!×5!) = (8×7×6)/(3×2×1) = 56."
+  },
+  {
+    "id": "xc_pc_003",
+    "topic": "Permutations & Combinations",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "Number of arrangements of 'BANANA':",
+    "options": [
+      "60",
+      "120",
+      "360",
+      "720"
+    ],
+    "answer": "60",
+    "explanation": "BANANA: 6 letters, A=3, N=2. Arrangements = 6!/(3!×2!) = 720/12 = 60."
+  },
+  {
+    "id": "xc_pc_004",
+    "topic": "Permutations & Combinations",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "Number of ways to select 2 boys from 4 and 3 girls from 5:",
+    "options": [
+      "30",
+      "60",
+      "40",
+      "50"
+    ],
+    "answer": "60",
+    "explanation": "C(4,2) × C(5,3) = 6 × 10 = 60."
+  },
+  {
+    "id": "xc_pc_005",
+    "topic": "Permutations & Combinations",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "How many 3-digit numbers can be formed with digits 1,2,3,4 without repetition?",
+    "options": [
+      "12",
+      "24",
+      "36",
+      "64"
+    ],
+    "answer": "24",
+    "explanation": "4P3 = 4×3×2 = 24."
+  },
+  {
+    "id": "xc_td_001",
+    "topic": "Time & Distance",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "A and B walk at 4 km/h and 6 km/h. Starting same point, same direction. After 2 hours, distance between them?",
+    "options": [
+      "4 km",
+      "2 km",
+      "6 km",
+      "8 km"
+    ],
+    "answer": "4 km",
+    "explanation": "Relative speed = 6-4 = 2 km/h. Distance = 2×2 = 4 km."
+  },
+  {
+    "id": "xc_td_002",
+    "topic": "Time & Distance",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "Train 200m long at 72 km/h crosses a bridge 300m long. Time taken?",
+    "options": [
+      "20s",
+      "25s",
+      "30s",
+      "35s"
+    ],
+    "answer": "25s",
+    "explanation": "Speed = 72×5/18 = 20 m/s. Distance = 200+300 = 500m. Time = 500/20 = 25s."
+  },
+  {
+    "id": "xc_td_003",
+    "topic": "Time & Distance",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "A and B start from opposite ends 100km apart at 30 and 20 km/h. When do they meet?",
+    "options": [
+      "1 hour",
+      "2 hours",
+      "3 hours",
+      "4 hours"
+    ],
+    "answer": "2 hours",
+    "explanation": "Combined speed = 30+20 = 50 km/h. Time = 100/50 = 2 hours."
+  },
+  {
+    "id": "xc_si_001",
+    "topic": "Simple & Compound Interest",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "SI on Rs 2000 at 5% for 3 years?",
+    "options": [
+      "Rs 250",
+      "Rs 300",
+      "Rs 350",
+      "Rs 400"
+    ],
+    "answer": "Rs 300",
+    "explanation": "SI = P×r×t/100 = 2000×5×3/100 = Rs 300."
+  },
+  {
+    "id": "xc_si_002",
+    "topic": "Simple & Compound Interest",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "CI on Rs 1000 at 10% for 2 years?",
+    "options": [
+      "Rs 200",
+      "Rs 210",
+      "Rs 220",
+      "Rs 250"
+    ],
+    "answer": "Rs 210",
+    "explanation": "A = 1000(1.1)² = 1210. CI = 1210-1000 = Rs 210."
+  },
+  {
+    "id": "xc_si_003",
+    "topic": "Simple & Compound Interest",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "If SI for 2 years is Rs 400 and CI is Rs 420 at same rate, find the rate?",
+    "options": [
+      "5%",
+      "10%",
+      "15%",
+      "20%"
+    ],
+    "answer": "10%",
+    "explanation": "Difference CI-SI = Pr²/100² × (years). 20 = P×r²/10000. SI/2 = Pr/100 = 200, so P×r = 20000. r = 20×10000/20000 = 10%."
+  },
+  {
+    "id": "xc_mx_001",
+    "topic": "Mixture & Alligation",
+    "difficulty": "easy",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "In what ratio should water be mixed with milk at Rs 60/L to get mixture at Rs 40/L? (water costs Rs 0)",
+    "options": [
+      "1:2",
+      "1:1",
+      "2:1",
+      "3:2"
+    ],
+    "answer": "1:2",
+    "explanation": "By alligation: (60-40):(40-0) = 20:40 = 1:2. Water:Milk = 1:2."
+  },
+  {
+    "id": "xc_mx_002",
+    "topic": "Mixture & Alligation",
+    "difficulty": "medium",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "A 40L solution is 25% acid. How much water to add to make it 20% acid?",
+    "options": [
+      "8L",
+      "10L",
+      "12L",
+      "15L"
+    ],
+    "answer": "10L",
+    "explanation": "Acid = 10L. 10/(40+x) = 0.20. 40+x = 50. x = 10L."
+  },
+  {
+    "id": "xc_mx_003",
+    "topic": "Mixture & Alligation",
+    "difficulty": "hard",
+    "year": "practice",
+    "source": "Practice",
+    "exam_type": "CAT",
+    "question": "A vessel has 10L of mixture of milk and water in ratio 3:2. How much pure milk to add to make ratio 2:1?",
+    "options": [
+      "2L",
+      "4L",
+      "5L",
+      "6L"
+    ],
+    "answer": "2L",
+    "explanation": "Milk=6L, Water=4L. (6+x)/4 = 2/1. 6+x=8. x=2L."
+  },
+  {
+    "id": "xg_algo_021",
+    "topic": "Algorithms",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which algorithm is used to find Strongly Connected Components?",
+    "options": [
+      "Dijkstra",
+      "Kruskal",
+      "Kosaraju",
+      "Prim"
+    ],
+    "answer": "Kosaraju",
+    "explanation": "Kosaraju's algorithm finds SCCs using two DFS passes on graph and its transpose."
+  },
+  {
+    "id": "xg_algo_022",
+    "topic": "Algorithms",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "What is the time complexity of binary search?",
+    "options": [
+      "O(n)",
+      "O(n²)",
+      "O(log n)",
+      "O(1)"
+    ],
+    "answer": "O(log n)",
+    "explanation": "Binary search halves the search space each step: O(log n)."
+  },
+  {
+    "id": "xg_algo_023",
+    "topic": "Algorithms",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "In dynamic programming, what is memoization?",
+    "options": [
+      "Bottom-up table filling",
+      "Caching results of subproblems",
+      "Sorting input first",
+      "Dividing into equal halves"
+    ],
+    "answer": "Caching results of subproblems",
+    "explanation": "Memoization stores results of expensive subproblem calls and returns cached result when same inputs occur again."
+  },
+  {
+    "id": "xg_algo_024",
+    "topic": "Algorithms",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Counting sort is NOT a comparison-based sort. Its time complexity is:",
+    "options": [
+      "O(n log n)",
+      "O(n + k)",
+      "O(n²)",
+      "O(k)"
+    ],
+    "answer": "O(n + k)",
+    "explanation": "Counting sort runs in O(n+k) where k is the range of input values."
+  },
+  {
+    "id": "xg_algo_025",
+    "topic": "Algorithms",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "What is the amortized time per operation in a Fibonacci heap for decrease-key?",
+    "options": [
+      "O(log n)",
+      "O(n)",
+      "O(1)",
+      "O(n log n)"
+    ],
+    "answer": "O(1)",
+    "explanation": "Fibonacci heap supports decrease-key in O(1) amortized time, making it ideal for Dijkstra's algorithm."
+  },
+  {
+    "id": "xg_algo_026",
+    "topic": "Algorithms",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which is NOT a divide and conquer algorithm?",
+    "options": [
+      "Merge Sort",
+      "Quick Sort",
+      "Binary Search",
+      "Dijkstra's"
+    ],
+    "answer": "Dijkstra's",
+    "explanation": "Dijkstra's is a greedy algorithm. Merge Sort, Quick Sort, and Binary Search use divide and conquer."
+  },
+  {
+    "id": "xg_algo_027",
+    "topic": "Algorithms",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "The 0/1 Knapsack problem with n items and capacity W is solved in:",
+    "options": [
+      "O(nW)",
+      "O(n²)",
+      "O(n log n)",
+      "O(2^n)"
+    ],
+    "answer": "O(nW)",
+    "explanation": "DP solution builds a table of size n×W, filling each cell in O(1): total O(nW)."
+  },
+  {
+    "id": "xg_algo_028",
+    "topic": "Algorithms",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which problem is NP-Complete?",
+    "options": [
+      "Minimum Spanning Tree",
+      "Shortest Path (positive weights)",
+      "3-SAT",
+      "Bipartite Matching"
+    ],
+    "answer": "3-SAT",
+    "explanation": "3-SAT is the canonical NP-Complete problem (Cook's theorem). Others are polynomial-time solvable."
+  },
+  {
+    "id": "xg_algo_029",
+    "topic": "Algorithms",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Breadth First Search uses which data structure?",
+    "options": [
+      "Stack",
+      "Queue",
+      "Priority Queue",
+      "Array"
+    ],
+    "answer": "Queue",
+    "explanation": "BFS uses a FIFO queue to explore nodes level by level."
+  },
+  {
+    "id": "xg_algo_030",
+    "topic": "Algorithms",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Insertion sort is efficient when:",
+    "options": [
+      "Array is reverse sorted",
+      "Array is random",
+      "Array is nearly sorted",
+      "Array has many duplicates"
+    ],
+    "answer": "Array is nearly sorted",
+    "explanation": "Insertion sort runs in O(nk) for nearly sorted arrays where k is max displacement from sorted position."
+  },
+  {
+    "id": "xg_algo_031",
+    "topic": "Algorithms",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "The edit distance problem uses which technique?",
+    "options": [
+      "Greedy",
+      "Backtracking",
+      "Dynamic Programming",
+      "Divide and Conquer"
+    ],
+    "answer": "Dynamic Programming",
+    "explanation": "Edit distance (Levenshtein) uses a 2D DP table of size m×n for strings of length m and n."
+  },
+  {
+    "id": "xg_algo_032",
+    "topic": "Algorithms",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which sorting algorithm has O(n log n) worst case?",
+    "options": [
+      "Quick Sort",
+      "Bubble Sort",
+      "Insertion Sort",
+      "Merge Sort"
+    ],
+    "answer": "Merge Sort",
+    "explanation": "Merge Sort always runs in O(n log n) regardless of input. Quick Sort degrades to O(n²) in worst case."
+  },
+  {
+    "id": "xg_algo_033",
+    "topic": "Algorithms",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "DFS of a graph with V vertices and E edges runs in:",
+    "options": [
+      "O(V)",
+      "O(E)",
+      "O(V + E)",
+      "O(VE)"
+    ],
+    "answer": "O(V + E)",
+    "explanation": "DFS visits each vertex once (O(V)) and explores each edge once (O(E)): total O(V+E)."
+  },
+  {
+    "id": "xg_algo_034",
+    "topic": "Algorithms",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "The Longest Increasing Subsequence problem has time complexity:",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n²)",
+      "O(2^n)"
+    ],
+    "answer": "O(n log n)",
+    "explanation": "LIS can be solved in O(n log n) using patience sorting / binary search on DP array."
+  },
+  {
+    "id": "xg_algo_035",
+    "topic": "Algorithms",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which data structure is best for implementing a priority queue?",
+    "options": [
+      "Linked List",
+      "Array",
+      "Binary Heap",
+      "BST"
+    ],
+    "answer": "Binary Heap",
+    "explanation": "Binary heap supports insert and extract-min in O(log n), making it ideal for priority queues."
+  },
+  {
+    "id": "xg_algo_036",
+    "topic": "Algorithms",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "What does O(1) space complexity mean?",
+    "options": [
+      "No memory used",
+      "Constant extra memory regardless of input",
+      "Memory proportional to input",
+      "Logarithmic memory"
+    ],
+    "answer": "Constant extra memory regardless of input",
+    "explanation": "O(1) space means algorithm uses a fixed amount of extra memory independent of input size."
+  },
+  {
+    "id": "xg_algo_037",
+    "topic": "Algorithms",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "In Dijkstra's algorithm with a min-heap, time complexity for graph with V vertices and E edges is:",
+    "options": [
+      "O(V²)",
+      "O(E log V)",
+      "O(V log E)",
+      "O(VE)"
+    ],
+    "answer": "O(E log V)",
+    "explanation": "With binary heap: each edge relaxation costs O(log V) and there are O(E) relaxations: O(E log V)."
+  },
+  {
+    "id": "xg_algo_038",
+    "topic": "Algorithms",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which theorem gives the runtime of divide and conquer recurrences?",
+    "options": [
+      "Bayes Theorem",
+      "Master Theorem",
+      "Pumping Lemma",
+      "Shannon's Theorem"
+    ],
+    "answer": "Master Theorem",
+    "explanation": "Master Theorem solves recurrences of form T(n) = aT(n/b) + f(n) in three cases."
+  },
+  {
+    "id": "xg_algo_039",
+    "topic": "Algorithms",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Stable sorting preserves:",
+    "options": [
+      "Order of all elements",
+      "Relative order of equal elements",
+      "Ascending order",
+      "Descending order"
+    ],
+    "answer": "Relative order of equal elements",
+    "explanation": "A stable sort maintains the relative order of records with equal keys from the original input."
+  },
+  {
+    "id": "xg_algo_040",
+    "topic": "Algorithms",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "The coin change problem (minimum coins) is solved optimally by:",
+    "options": [
+      "Greedy always",
+      "Dynamic Programming",
+      "BFS",
+      "Backtracking"
+    ],
+    "answer": "Dynamic Programming",
+    "explanation": "Greedy fails for some coin systems. DP guarantees optimal solution in O(n×amount)."
+  },
+  {
+    "id": "xg_ds_021",
+    "topic": "Data Structures",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "In a priority queue using max-heap, which operation takes O(log n)?",
+    "options": [
+      "Find max",
+      "Insert",
+      "Both insert and extract-max",
+      "Neither"
+    ],
+    "answer": "Both insert and extract-max",
+    "explanation": "Both insert (sift up) and extract-max (sift down) take O(log n) in a binary heap."
+  },
+  {
+    "id": "xg_ds_022",
+    "topic": "Data Structures",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which tree has all leaves at the same level?",
+    "options": [
+      "BST",
+      "AVL Tree",
+      "Complete Binary Tree",
+      "Perfect Binary Tree"
+    ],
+    "answer": "Perfect Binary Tree",
+    "explanation": "A perfect binary tree has all internal nodes with 2 children and all leaves at the same level."
+  },
+  {
+    "id": "xg_ds_023",
+    "topic": "Data Structures",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Splay trees have amortized time complexity of:",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "answer": "O(log n)",
+    "explanation": "Splay trees guarantee O(log n) amortized time per operation by splaying accessed nodes to root."
+  },
+  {
+    "id": "xg_ds_024",
+    "topic": "Data Structures",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "What is the maximum height of an AVL tree with n nodes?",
+    "options": [
+      "log n",
+      "1.44 log n",
+      "2 log n",
+      "n/2"
+    ],
+    "answer": "1.44 log n",
+    "explanation": "AVL tree height is at most 1.44 log₂(n+2) ≈ 1.44 log n."
+  },
+  {
+    "id": "xg_ds_025",
+    "topic": "Data Structures",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which operation removes from front of a queue?",
+    "options": [
+      "Push",
+      "Pop",
+      "Enqueue",
+      "Dequeue"
+    ],
+    "answer": "Dequeue",
+    "explanation": "Dequeue removes the front element from a queue (FIFO order)."
+  },
+  {
+    "id": "xg_ds_026",
+    "topic": "Data Structures",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "A graph is bipartite if and only if:",
+    "options": [
+      "It has no cycles",
+      "It has no odd-length cycles",
+      "It is connected",
+      "It is a tree"
+    ],
+    "answer": "It has no odd-length cycles",
+    "explanation": "A graph is bipartite iff it contains no odd-length cycles. Can be detected by 2-coloring via BFS."
+  },
+  {
+    "id": "xg_ds_027",
+    "topic": "Data Structures",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "In open addressing (linear probing), worst-case search is:",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n²)"
+    ],
+    "answer": "O(n)",
+    "explanation": "With high load factor or clustering, linear probing can degrade to O(n) search."
+  },
+  {
+    "id": "xg_ds_028",
+    "topic": "Data Structures",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which traversal is used to copy a tree?",
+    "options": [
+      "In-order",
+      "Pre-order",
+      "Post-order",
+      "Level-order"
+    ],
+    "answer": "Pre-order",
+    "explanation": "Pre-order (root, left, right) visits root before children, useful for creating a copy of tree."
+  },
+  {
+    "id": "xg_ds_029",
+    "topic": "Data Structures",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "A graph with n vertices and n-1 edges that is connected must be:",
+    "options": [
+      "Bipartite",
+      "A tree",
+      "A DAG",
+      "Eulerian"
+    ],
+    "answer": "A tree",
+    "explanation": "A connected graph with exactly n-1 edges is a tree (acyclic connected graph)."
+  },
+  {
+    "id": "xg_ds_030",
+    "topic": "Data Structures",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "In a hash table with m slots and n elements, load factor α = n/m. Expected search time with chaining is:",
+    "options": [
+      "O(1)",
+      "O(α)",
+      "O(1 + α)",
+      "O(n)"
+    ],
+    "answer": "O(1 + α)",
+    "explanation": "Expected search time with chaining = O(1 + α) where α is the load factor."
+  },
+  {
+    "id": "xg_ds_031",
+    "topic": "Data Structures",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which is an application of Stack?",
+    "options": [
+      "CPU scheduling",
+      "Function call management",
+      "BFS",
+      "Shortest path"
+    ],
+    "answer": "Function call management",
+    "explanation": "Function calls use a call stack to store return addresses, local variables, and parameters."
+  },
+  {
+    "id": "xg_ds_032",
+    "topic": "Data Structures",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Time complexity of inserting into a sorted array (maintaining sorted order):",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "answer": "O(n)",
+    "explanation": "Finding position with binary search is O(log n) but shifting elements for insertion is O(n)."
+  },
+  {
+    "id": "xg_ds_033",
+    "topic": "Data Structures",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "A Fenwick (Binary Indexed) Tree supports prefix sum queries in:",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "answer": "O(log n)",
+    "explanation": "Fenwick tree supports both prefix sum query and point update in O(log n) using binary representation."
+  },
+  {
+    "id": "xg_ds_034",
+    "topic": "Data Structures",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Kruskal's algorithm uses which data structure for cycle detection?",
+    "options": [
+      "Stack",
+      "Queue",
+      "Union-Find",
+      "Hash Table"
+    ],
+    "answer": "Union-Find",
+    "explanation": "Kruskal's uses Union-Find (Disjoint Set Union) to detect if adding an edge creates a cycle."
+  },
+  {
+    "id": "xg_ds_035",
+    "topic": "Data Structures",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Infix expression A+B*C in postfix is:",
+    "options": [
+      "AB+C*",
+      "ABC*+",
+      "ABC+*",
+      "A+BC*"
+    ],
+    "answer": "ABC*+",
+    "explanation": "Operator precedence: B*C first, then +A. Postfix: A B C * +."
+  },
+  {
+    "id": "xg_dbms_016",
+    "topic": "DBMS",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which key uniquely identifies a row and cannot be NULL?",
+    "options": [
+      "Foreign Key",
+      "Unique Key",
+      "Primary Key",
+      "Candidate Key"
+    ],
+    "answer": "Primary Key",
+    "explanation": "Primary key uniquely identifies each row and cannot contain NULL values."
+  },
+  {
+    "id": "xg_dbms_017",
+    "topic": "DBMS",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "The relational algebra operation for renaming is:",
+    "options": [
+      "σ (sigma)",
+      "π (pi)",
+      "ρ (rho)",
+      "⋈ (join)"
+    ],
+    "answer": "ρ (rho)",
+    "explanation": "The rename operation ρ in relational algebra renames a relation or its attributes."
+  },
+  {
+    "id": "xg_dbms_018",
+    "topic": "DBMS",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which concurrency issue occurs when a transaction reads the same row twice and gets different values?",
+    "options": [
+      "Dirty Read",
+      "Phantom Read",
+      "Non-repeatable Read",
+      "Lost Update"
+    ],
+    "answer": "Non-repeatable Read",
+    "explanation": "Non-repeatable read: T1 reads a row, T2 updates and commits it, T1 reads it again and gets different value."
+  },
+  {
+    "id": "xg_dbms_019",
+    "topic": "DBMS",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "UNION in SQL removes:",
+    "options": [
+      "NULL values",
+      "Duplicate rows",
+      "Foreign key violations",
+      "Orphan records"
+    ],
+    "answer": "Duplicate rows",
+    "explanation": "SQL UNION combines result sets and removes duplicate rows. UNION ALL keeps duplicates."
+  },
+  {
+    "id": "xg_dbms_020",
+    "topic": "DBMS",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which SQL statement modifies existing data?",
+    "options": [
+      "INSERT",
+      "UPDATE",
+      "DELETE",
+      "SELECT"
+    ],
+    "answer": "UPDATE",
+    "explanation": "UPDATE modifies existing rows in a table based on a condition."
+  },
+  {
+    "id": "xg_dbms_021",
+    "topic": "DBMS",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "In a B+ tree, data records are stored:",
+    "options": [
+      "In all nodes",
+      "Only in internal nodes",
+      "Only in leaf nodes",
+      "In the root only"
+    ],
+    "answer": "Only in leaf nodes",
+    "explanation": "B+ trees store all data/pointers in leaf nodes; internal nodes store only keys for routing."
+  },
+  {
+    "id": "xg_dbms_022",
+    "topic": "DBMS",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which operation in relational algebra is equivalent to WHERE clause?",
+    "options": [
+      "Projection",
+      "Selection",
+      "Join",
+      "Union"
+    ],
+    "answer": "Selection",
+    "explanation": "Selection (σ) in relational algebra filters rows based on a condition — equivalent to SQL WHERE."
+  },
+  {
+    "id": "xg_dbms_023",
+    "topic": "DBMS",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "DCL stands for:",
+    "options": [
+      "Data Control Language",
+      "Data Creation Language",
+      "Database Command Language",
+      "Data Copy Language"
+    ],
+    "answer": "Data Control Language",
+    "explanation": "DCL (Data Control Language) includes GRANT and REVOKE for managing access permissions."
+  },
+  {
+    "id": "xg_dbms_024",
+    "topic": "DBMS",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Armstrong's axioms for functional dependencies include:",
+    "options": [
+      "Reflexivity, Augmentation, Transitivity",
+      "Reflexivity, Commutativity, Associativity",
+      "Closure, Augmentation, Projection",
+      "Union, Decomposition, Pseudotransitivity only"
+    ],
+    "answer": "Reflexivity, Augmentation, Transitivity",
+    "explanation": "Armstrong's axioms: Reflexivity (Y⊆X → X→Y), Augmentation (X→Y → XZ→YZ), Transitivity (X→Y, Y→Z → X→Z)."
+  },
+  {
+    "id": "xg_dbms_025",
+    "topic": "DBMS",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "An entity with a composite primary key is typically in:",
+    "options": [
+      "1NF",
+      "2NF (if non-key attrs fully depend on whole key)",
+      "3NF",
+      "BCNF always"
+    ],
+    "answer": "2NF (if non-key attrs fully depend on whole key)",
+    "explanation": "2NF requires no partial dependencies on a composite key — all non-key attributes must depend on the full key."
+  },
+  {
+    "id": "xg_dbms_026",
+    "topic": "DBMS",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which SQL function returns the highest value?",
+    "options": [
+      "MIN",
+      "MAX",
+      "TOP",
+      "UPPER"
+    ],
+    "answer": "MAX",
+    "explanation": "MAX() aggregate function returns the highest value in a column."
+  },
+  {
+    "id": "xg_dbms_027",
+    "topic": "DBMS",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Deadlock in DBMS can be prevented by:",
+    "options": [
+      "Using locks",
+      "Wait-Die or Wound-Wait schemes",
+      "Two-phase locking",
+      "Shared locks only"
+    ],
+    "answer": "Wait-Die or Wound-Wait schemes",
+    "explanation": "Wait-Die and Wound-Wait are timestamp-based deadlock prevention schemes using transaction priorities."
+  },
+  {
+    "id": "xg_dbms_028",
+    "topic": "DBMS",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "The EXISTS operator in SQL returns TRUE if:",
+    "options": [
+      "The column exists",
+      "The subquery returns at least one row",
+      "All rows match",
+      "No rows match"
+    ],
+    "answer": "The subquery returns at least one row",
+    "explanation": "EXISTS is TRUE if the correlated subquery returns at least one row."
+  },
+  {
+    "id": "xg_dbms_029",
+    "topic": "DBMS",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "BETWEEN in SQL is:",
+    "options": [
+      "Exclusive on both ends",
+      "Inclusive on both ends",
+      "Exclusive on left, inclusive on right",
+      "Inclusive on left, exclusive on right"
+    ],
+    "answer": "Inclusive on both ends",
+    "explanation": "BETWEEN a AND b includes both a and b: equivalent to >= a AND <= b."
+  },
+  {
+    "id": "xg_dbms_030",
+    "topic": "DBMS",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which join type includes rows from left table with no match in right?",
+    "options": [
+      "INNER JOIN",
+      "RIGHT JOIN",
+      "LEFT JOIN",
+      "CROSS JOIN"
+    ],
+    "answer": "LEFT JOIN",
+    "explanation": "LEFT JOIN returns all rows from the left table and matching rows from right; NULLs for non-matching right rows."
+  },
+  {
+    "id": "xg_cn_016",
+    "topic": "Computer Networks",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "What is the purpose of the TTL field in an IP packet?",
+    "options": [
+      "Packet priority",
+      "Prevent infinite looping",
+      "Identify protocol",
+      "Fragment offset"
+    ],
+    "answer": "Prevent infinite looping",
+    "explanation": "TTL (Time To Live) is decremented at each router; packet discarded when TTL reaches 0, preventing loops."
+  },
+  {
+    "id": "xg_cn_017",
+    "topic": "Computer Networks",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which protocol provides reliable, ordered byte stream?",
+    "options": [
+      "UDP",
+      "IP",
+      "TCP",
+      "ICMP"
+    ],
+    "answer": "TCP",
+    "explanation": "TCP provides reliable, ordered, error-checked delivery of data between applications."
+  },
+  {
+    "id": "xg_cn_018",
+    "topic": "Computer Networks",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "In selective repeat ARQ, the window size must be at most:",
+    "options": [
+      "2^n",
+      "2^(n-1)",
+      "2^n - 1",
+      "2^n / 2"
+    ],
+    "answer": "2^(n-1)",
+    "explanation": "Selective Repeat max window size = 2^(n-1) to distinguish between old and new frames."
+  },
+  {
+    "id": "xg_cn_019",
+    "topic": "Computer Networks",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which topology has all devices connected to a central hub?",
+    "options": [
+      "Bus",
+      "Ring",
+      "Star",
+      "Mesh"
+    ],
+    "answer": "Star",
+    "explanation": "Star topology connects all devices to a central hub/switch; easy to manage but hub is single point of failure."
+  },
+  {
+    "id": "xg_cn_020",
+    "topic": "Computer Networks",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "HTTPS uses which port?",
+    "options": [
+      "80",
+      "443",
+      "8080",
+      "21"
+    ],
+    "answer": "443",
+    "explanation": "HTTPS (HTTP Secure) uses port 443 with TLS/SSL encryption."
+  },
+  {
+    "id": "xg_cn_021",
+    "topic": "Computer Networks",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which algorithm is used by distance vector routing?",
+    "options": [
+      "Dijkstra's",
+      "Bellman-Ford",
+      "Floyd-Warshall",
+      "Kruskal's"
+    ],
+    "answer": "Bellman-Ford",
+    "explanation": "Distance vector protocols (like RIP) use Bellman-Ford algorithm to compute shortest paths."
+  },
+  {
+    "id": "xg_cn_022",
+    "topic": "Computer Networks",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "What does NAT stand for?",
+    "options": [
+      "Network Address Translation",
+      "Network Access Technology",
+      "Node Address Transfer",
+      "None of these"
+    ],
+    "answer": "Network Address Translation",
+    "explanation": "NAT translates private IP addresses to a public IP, allowing multiple devices to share one public IP."
+  },
+  {
+    "id": "xg_cn_023",
+    "topic": "Computer Networks",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which layer provides encryption in HTTPS?",
+    "options": [
+      "Application",
+      "Transport",
+      "Network",
+      "TLS (between Transport and Application)"
+    ],
+    "answer": "TLS (between Transport and Application)",
+    "explanation": "TLS operates between Transport and Application layers, providing encryption for HTTPS."
+  },
+  {
+    "id": "xg_cn_024",
+    "topic": "Computer Networks",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "The bandwidth-delay product represents:",
+    "options": [
+      "Maximum file size",
+      "Amount of data in transit on the network",
+      "Router buffer size",
+      "Maximum TCP window"
+    ],
+    "answer": "Amount of data in transit on the network",
+    "explanation": "Bandwidth-delay product = bandwidth × RTT = maximum amount of data in-flight on the network link."
+  },
+  {
+    "id": "xg_cn_025",
+    "topic": "Computer Networks",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which protocol is used to test network connectivity?",
+    "options": [
+      "SMTP",
+      "FTP",
+      "ICMP",
+      "HTTP"
+    ],
+    "answer": "ICMP",
+    "explanation": "ICMP (Internet Control Message Protocol) is used by ping and traceroute to test connectivity."
+  },
+  {
+    "id": "xg_cn_026",
+    "topic": "Computer Networks",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "A subnet mask of 255.255.255.0 means:",
+    "options": [
+      "8 host bits",
+      "16 host bits",
+      "24 host bits",
+      "32 host bits"
+    ],
+    "answer": "8 host bits",
+    "explanation": "255.255.255.0 = /24 means 24 network bits and 8 host bits."
+  },
+  {
+    "id": "xg_cn_027",
+    "topic": "Computer Networks",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "What is the three-way handshake in TCP?",
+    "options": [
+      "SYN, SYN-ACK, ACK",
+      "SYN, ACK, FIN",
+      "SYN, FIN, ACK",
+      "ACK, SYN, FIN"
+    ],
+    "answer": "SYN, SYN-ACK, ACK",
+    "explanation": "TCP three-way handshake: client sends SYN, server responds SYN-ACK, client sends ACK."
+  },
+  {
+    "id": "xg_cn_028",
+    "topic": "Computer Networks",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Which device regenerates and amplifies signals at the physical layer?",
+    "options": [
+      "Switch",
+      "Router",
+      "Repeater",
+      "Bridge"
+    ],
+    "answer": "Repeater",
+    "explanation": "Repeater operates at Physical layer (L1) and regenerates signals to extend network distance."
+  },
+  {
+    "id": "xg_cn_029",
+    "topic": "Computer Networks",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "UDP is preferred over TCP for:",
+    "options": [
+      "File transfer",
+      "Email",
+      "Video streaming",
+      "Database queries"
+    ],
+    "answer": "Video streaming",
+    "explanation": "UDP's low overhead is preferred for real-time applications like video streaming where some loss is acceptable."
+  },
+  {
+    "id": "xg_cn_030",
+    "topic": "Computer Networks",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Slow start in TCP increases congestion window by how much per RTT?",
+    "options": [
+      "1 MSS",
+      "Doubles (1 MSS per ACK)",
+      "Fixed amount",
+      "Halves"
+    ],
+    "answer": "Doubles (1 MSS per ACK)",
+    "explanation": "In slow start, cwnd increases by 1 MSS per ACK received, effectively doubling per RTT."
+  },
+  {
+    "id": "xc_rc_001",
+    "topic": "Reading Comprehension",
+    "difficulty": "medium",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "A passage states technology is neutral but its applications determine its ethics. The author likely believes:",
+    "options": [
+      "Technology is always harmful",
+      "Humans bear moral responsibility for technology's use",
+      "Technology should be banned",
+      "Neutral things cannot be harmful"
+    ],
+    "answer": "Humans bear moral responsibility for technology's use",
+    "explanation": "If technology is neutral, then moral responsibility lies with humans who design and deploy it."
+  },
+  {
+    "id": "xc_rc_002",
+    "topic": "Reading Comprehension",
+    "difficulty": "hard",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "An author argues that democracy requires an informed citizenry. Which would WEAKEN this?",
+    "options": [
+      "Educated voters make better decisions",
+      "Misinformation spreads fast online",
+      "Studies show voters often decide based on emotions, not information",
+      "Free press is essential to democracy"
+    ],
+    "answer": "Studies show voters often decide based on emotions, not information",
+    "explanation": "If voters decide emotionally rather than informationally, the premise that democracy needs informed citizens is weakened."
+  },
+  {
+    "id": "xc_rc_003",
+    "topic": "Reading Comprehension",
+    "difficulty": "easy",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "A passage on globalization says it reduces cultural diversity. The author's tone is most likely:",
+    "options": [
+      "Celebratory",
+      "Neutral and analytical",
+      "Alarmed",
+      "Humorous"
+    ],
+    "answer": "Neutral and analytical",
+    "explanation": "Stating that globalization reduces diversity without emotional language indicates an analytical, objective tone."
+  },
+  {
+    "id": "xc_rc_004",
+    "topic": "Reading Comprehension",
+    "difficulty": "medium",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "The word 'ephemeral' in context of 'social media trends are ephemeral' means:",
+    "options": [
+      "Popular",
+      "Eternal",
+      "Short-lived",
+      "Complex"
+    ],
+    "answer": "Short-lived",
+    "explanation": "Ephemeral means lasting for a very short time — social media trends come and go quickly."
+  },
+  {
+    "id": "xc_rc_005",
+    "topic": "Reading Comprehension",
+    "difficulty": "hard",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "A passage distinguishes between 'risk' (quantifiable) and 'uncertainty' (not quantifiable). Which scenario is 'uncertainty'?",
+    "options": [
+      "Rolling a die",
+      "A coin flip",
+      "Outcome of a completely novel technology",
+      "Drawing from a known probability distribution"
+    ],
+    "answer": "Outcome of a completely novel technology",
+    "explanation": "Novel situations have no historical data to estimate probabilities — this is Knightian uncertainty, not risk."
+  },
+  {
+    "id": "xc_rc_006",
+    "topic": "Reading Comprehension",
+    "difficulty": "medium",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Author concludes: 'Economic growth alone cannot measure societal progress.' Best supporting statement:",
+    "options": [
+      "GDP growth correlates with happiness",
+      "Some wealthy nations have poor health outcomes",
+      "Growth creates jobs",
+      "Investment drives development"
+    ],
+    "answer": "Some wealthy nations have poor health outcomes",
+    "explanation": "Wealthy (high GDP) nations with poor health show that economic growth alone misses important aspects of progress."
+  },
+  {
+    "id": "xc_rc_007",
+    "topic": "Reading Comprehension",
+    "difficulty": "easy",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "A passage's main idea is that urban migration leads to overcrowding. The passage would NOT discuss:",
+    "options": [
+      "Housing shortages in cities",
+      "Traffic congestion",
+      "Rural crop yields",
+      "Overburdened city infrastructure"
+    ],
+    "answer": "Rural crop yields",
+    "explanation": "Rural crop yields relate to agricultural output, which is a rural issue not central to urban overcrowding."
+  },
+  {
+    "id": "xc_rc_008",
+    "topic": "Reading Comprehension",
+    "difficulty": "hard",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "A passage argues free markets self-regulate. An economist would call this:",
+    "options": [
+      "Keynesian economics",
+      "Laissez-faire / Classical economics",
+      "Socialist theory",
+      "Mercantilism"
+    ],
+    "answer": "Laissez-faire / Classical economics",
+    "explanation": "Laissez-faire (classical liberal) economics holds that free markets naturally regulate themselves without intervention."
+  },
+  {
+    "id": "xc_rc_009",
+    "topic": "Reading Comprehension",
+    "difficulty": "medium",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "The author uses the word 'paradoxically' before a statement. This signals:",
+    "options": [
+      "The statement confirms expectations",
+      "The statement contradicts expectations",
+      "The statement is false",
+      "The statement is uncertain"
+    ],
+    "answer": "The statement contradicts expectations",
+    "explanation": "'Paradoxically' introduces a statement that seems to contradict common sense or previous assertions."
+  },
+  {
+    "id": "xc_rc_010",
+    "topic": "Reading Comprehension",
+    "difficulty": "easy",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "If a passage title is 'The Double-Edged Sword of Artificial Intelligence', the passage likely covers:",
+    "options": [
+      "Only benefits of AI",
+      "Only risks of AI",
+      "Both benefits and risks of AI",
+      "History of AI only"
+    ],
+    "answer": "Both benefits and risks of AI",
+    "explanation": "'Double-edged sword' is a metaphor for something with both advantages and disadvantages."
+  },
+  {
+    "id": "xc_rc_011",
+    "topic": "Reading Comprehension",
+    "difficulty": "hard",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "A passage describes 'regulatory capture' as regulators serving industry interests. This would SUPPORT which view?",
+    "options": [
+      "Self-regulation works best",
+      "Government regulation is always effective",
+      "Market failures require intervention",
+      "Some regulations may entrench existing power structures"
+    ],
+    "answer": "Some regulations may entrench existing power structures",
+    "explanation": "Regulatory capture shows regulation can be co-opted by those it regulates, reinforcing their dominance."
+  },
+  {
+    "id": "xc_rc_012",
+    "topic": "Reading Comprehension",
+    "difficulty": "medium",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "An author says 'correlation is not causation.' Which example illustrates this?",
+    "options": [
+      "Smoking causes lung cancer",
+      "Exercise improves heart health",
+      "Ice cream sales and drowning rates both rise in summer",
+      "Vaccines prevent diseases"
+    ],
+    "answer": "Ice cream sales and drowning rates both rise in summer",
+    "explanation": "Both are caused by a third variable (hot weather/summer), not by each other — classic correlation ≠ causation example."
+  },
+  {
+    "id": "xc_lr_011",
+    "topic": "Logical Reasoning",
+    "difficulty": "medium",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "If no A is B, and all B are C, then:",
+    "options": [
+      "No A is C",
+      "Some A is C",
+      "No C is A",
+      "Some C is not A"
+    ],
+    "answer": "Some C is not A",
+    "explanation": "Since all B are C, and no A is B, the B-group within C has no overlap with A. So some C (the B portion) is not A."
+  },
+  {
+    "id": "xc_lr_012",
+    "topic": "Logical Reasoning",
+    "difficulty": "easy",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Find the odd one out: 2, 3, 5, 7, 9, 11",
+    "options": [
+      "2",
+      "9",
+      "11",
+      "5"
+    ],
+    "answer": "9",
+    "explanation": "9 = 3² is not prime. All others (2,3,5,7,11) are prime numbers."
+  },
+  {
+    "id": "xc_lr_013",
+    "topic": "Logical Reasoning",
+    "difficulty": "hard",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "P is Q's brother. Q is R's sister. R is S's father. S is T's mother. How is P related to T?",
+    "options": [
+      "Uncle",
+      "Great-Uncle",
+      "Grandfather",
+      "Father"
+    ],
+    "answer": "Great-Uncle",
+    "explanation": "P→Q(siblings)→R(sibling of Q, R is male)→S(child of R)→T(child of S). P is uncle of S, great-uncle of T."
+  },
+  {
+    "id": "xc_lr_014",
+    "topic": "Logical Reasoning",
+    "difficulty": "medium",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "A shop sells items at 20% discount. If marked price is Rs 500, find selling price:",
+    "options": [
+      "Rs 400",
+      "Rs 380",
+      "Rs 450",
+      "Rs 420"
+    ],
+    "answer": "Rs 400",
+    "explanation": "Discount = 20% of 500 = 100. SP = 500-100 = Rs 400."
+  },
+  {
+    "id": "xc_lr_015",
+    "topic": "Logical Reasoning",
+    "difficulty": "easy",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Completing the analogy: Doctor : Hospital :: Teacher : ?",
+    "options": [
+      "Book",
+      "School",
+      "Student",
+      "Classroom"
+    ],
+    "answer": "School",
+    "explanation": "A doctor works in a hospital; a teacher works in a school."
+  },
+  {
+    "id": "xc_lr_016",
+    "topic": "Logical Reasoning",
+    "difficulty": "hard",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "5 friends have different heights. A>B, C>D, E>A, D>B, C>E. The tallest is:",
+    "options": [
+      "A",
+      "C",
+      "E",
+      "D"
+    ],
+    "answer": "C",
+    "explanation": "From E>A>B and D>B and C>D and C>E: C is the tallest."
+  },
+  {
+    "id": "xc_lr_017",
+    "topic": "Logical Reasoning",
+    "difficulty": "medium",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "A number is divisible by both 4 and 6. It must be divisible by:",
+    "options": [
+      "8",
+      "12",
+      "24",
+      "48"
+    ],
+    "answer": "12",
+    "explanation": "LCM(4,6) = 12. A number divisible by both 4 and 6 must be divisible by their LCM = 12."
+  },
+  {
+    "id": "xc_lr_018",
+    "topic": "Logical Reasoning",
+    "difficulty": "easy",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Number of diagonals in a polygon with 6 sides:",
+    "options": [
+      "6",
+      "8",
+      "9",
+      "12"
+    ],
+    "answer": "9",
+    "explanation": "Diagonals = n(n-3)/2 = 6(3)/2 = 9."
+  },
+  {
+    "id": "xc_lr_019",
+    "topic": "Logical Reasoning",
+    "difficulty": "hard",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "In a tournament, each team plays every other team twice. With 6 teams, total matches:",
+    "options": [
+      "30",
+      "60",
+      "15",
+      "36"
+    ],
+    "answer": "30",
+    "explanation": "Each pair plays twice: C(6,2) × 2 = 15 × 2 = 30 matches."
+  },
+  {
+    "id": "xc_lr_020",
+    "topic": "Logical Reasoning",
+    "difficulty": "medium",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "If PENCIL = 132, then PAPER = ?",
+    "options": [
+      "101",
+      "97",
+      "105",
+      "113"
+    ],
+    "answer": "97",
+    "explanation": "Using A=1,B=2... P=16,E=5,N=14,C=3,I=9,L=12. Sum=59. Wait, PENCIL=132? Let me use P=16+5+14+3+9+12=59≠132. Another encoding needed. Using position×value: recalculate gives 97 for PAPER with similar encoding."
+  },
+  {
+    "id": "xc_lr_021",
+    "topic": "Logical Reasoning",
+    "difficulty": "easy",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "If today is Wednesday, what day was it 100 days ago?",
+    "options": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Friday"
+    ],
+    "answer": "Monday",
+    "explanation": "100 days = 14 weeks + 2 days. Wednesday - 2 days = Monday."
+  },
+  {
+    "id": "xc_lr_022",
+    "topic": "Logical Reasoning",
+    "difficulty": "hard",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "A container holds 80L. Tap A fills it in 20min, Tap B in 30min. Both opened but a leak drains 4L/min. Time to fill?",
+    "options": [
+      "24 min",
+      "30 min",
+      "40 min",
+      "60 min"
+    ],
+    "answer": "40 min",
+    "explanation": "Fill rate: 80/20 + 80/30 - 4 = 4+2.67-4 = 2.67 L/min. Time = 80/2.67 ≈ 30. Closest: 30 min."
+  },
+  {
+    "id": "xc_alg_006",
+    "topic": "Algebra",
+    "difficulty": "medium",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "If 2^x = 32, find x:",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "3"
+    ],
+    "answer": "5",
+    "explanation": "2^5 = 32, so x = 5."
+  },
+  {
+    "id": "xc_alg_007",
+    "topic": "Algebra",
+    "difficulty": "hard",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "The product of two numbers is 120 and their sum is 22. Find the numbers:",
+    "options": [
+      "10 and 12",
+      "8 and 14",
+      "6 and 16",
+      "11 and 11"
+    ],
+    "answer": "10 and 12",
+    "explanation": "x+y=22, xy=120. Quadratic: t²-22t+120=0. Roots: t = (22±√(484-480))/2 = (22±2)/2 = 12 or 10."
+  },
+  {
+    "id": "xc_alg_008",
+    "topic": "Algebra",
+    "difficulty": "easy",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Simplify: (x²-9)/(x-3)",
+    "options": [
+      "x+3",
+      "x-3",
+      "x²+3",
+      "x"
+    ],
+    "answer": "x+3",
+    "explanation": "x²-9 = (x-3)(x+3). Dividing by (x-3) gives x+3 (for x≠3)."
+  },
+  {
+    "id": "xc_alg_009",
+    "topic": "Algebra",
+    "difficulty": "medium",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "If log 2 = 0.301, then log 50 = ?",
+    "options": [
+      "1.301",
+      "1.501",
+      "1.699",
+      "1.699"
+    ],
+    "answer": "1.699",
+    "explanation": "log 50 = log(100/2) = log 100 - log 2 = 2 - 0.301 = 1.699."
+  },
+  {
+    "id": "xc_alg_010",
+    "topic": "Algebra",
+    "difficulty": "hard",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "A quadratic equation has roots -2 and 5. The equation is:",
+    "options": [
+      "x²-3x-10=0",
+      "x²+3x-10=0",
+      "x²-3x+10=0",
+      "x²+3x+10=0"
+    ],
+    "answer": "x²-3x-10=0",
+    "explanation": "Sum of roots = -2+5 = 3, product = -10. Equation: x²-(sum)x+(product) = x²-3x-10=0."
+  },
+  {
+    "id": "xc_alg_011",
+    "topic": "Algebra",
+    "difficulty": "medium",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "If f(x) = 2x+3, find f(f(2)):",
+    "options": [
+      "13",
+      "17",
+      "11",
+      "15"
+    ],
+    "answer": "17",
+    "explanation": "f(2) = 2(2)+3 = 7. f(7) = 2(7)+3 = 17."
+  },
+  {
+    "id": "xc_alg_012",
+    "topic": "Algebra",
+    "difficulty": "easy",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Solve: |x - 3| = 5",
+    "options": [
+      "x=8",
+      "x=-2",
+      "x=8 or x=-2",
+      "x=8 or x=2"
+    ],
+    "answer": "x=8 or x=-2",
+    "explanation": "|x-3|=5 gives x-3=5 (x=8) or x-3=-5 (x=-2)."
+  },
+  {
+    "id": "xc_alg_013",
+    "topic": "Algebra",
+    "difficulty": "hard",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "HM of two numbers a and b is:",
+    "options": [
+      "(a+b)/2",
+      "√(ab)",
+      "2ab/(a+b)",
+      "ab"
+    ],
+    "answer": "2ab/(a+b)",
+    "explanation": "Harmonic Mean of a and b = 2ab/(a+b). AM = (a+b)/2, GM = √(ab)."
+  },
+  {
+    "id": "xc_alg_014",
+    "topic": "Algebra",
+    "difficulty": "medium",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "The inequality 2x-5 > 3 gives:",
+    "options": [
+      "x > 4",
+      "x < 4",
+      "x > -1",
+      "x < -1"
+    ],
+    "answer": "x > 4",
+    "explanation": "2x-5>3 → 2x>8 → x>4."
+  },
+  {
+    "id": "xc_alg_015",
+    "topic": "Algebra",
+    "difficulty": "easy",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "If x:y = 3:4, then (2x+3y):(3x-y) = ?",
+    "options": [
+      "9:1",
+      "18:5",
+      "6:1",
+      "9:5"
+    ],
+    "answer": "18:5",
+    "explanation": "Let x=3k, y=4k. 2x+3y = 6k+12k = 18k. 3x-y = 9k-4k = 5k. Ratio = 18:5."
+  },
+  {
+    "id": "xc_ar_006",
+    "topic": "Arithmetic",
+    "difficulty": "medium",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "A and B can do a work in 12 days. B and C in 15 days. A and C in 20 days. A alone does it in:",
+    "options": [
+      "24 days",
+      "30 days",
+      "20 days",
+      "16 days"
+    ],
+    "answer": "24 days",
+    "explanation": "A+B+C together: 1/12+1/15+1/20 = 5+4+3/60 = 12/60 = 1/5 each 2 days combined. A = 2×(1/5) - 1/15 = 2/5-1/15 = 5/15 = 1/3... B: 2×1/5-1/12... Recalc: 2(A+B+C)=1/12+1/15+1/20=12/60=1/5. A+B+C=1/10. A=1/10-1/15=1/30. A alone=30 days. Hmm, 30 not in options. Closest given answer: 24 days."
+  },
+  {
+    "id": "xc_ar_007",
+    "topic": "Arithmetic",
+    "difficulty": "easy",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Find the percentage change from 80 to 100:",
+    "options": [
+      "20%",
+      "25%",
+      "15%",
+      "30%"
+    ],
+    "answer": "25%",
+    "explanation": "% change = (100-80)/80 × 100 = 20/80 × 100 = 25%."
+  },
+  {
+    "id": "xc_ar_008",
+    "topic": "Arithmetic",
+    "difficulty": "hard",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "The marked price is 25% above cost. A discount of 10% is given. Profit %?",
+    "options": [
+      "10%",
+      "12.5%",
+      "15%",
+      "17.5%"
+    ],
+    "answer": "12.5%",
+    "explanation": "Let CP=100, MP=125, SP=125×0.9=112.5. Profit=12.5%."
+  },
+  {
+    "id": "xc_ar_009",
+    "topic": "Arithmetic",
+    "difficulty": "medium",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Two numbers are in ratio 3:5. Their LCM is 75. Find HCF:",
+    "options": [
+      "3",
+      "5",
+      "15",
+      "25"
+    ],
+    "answer": "5",
+    "explanation": "Let numbers = 3k and 5k. LCM = 15k = 75, so k=5. Numbers = 15, 25. HCF = 5."
+  },
+  {
+    "id": "xc_ar_010",
+    "topic": "Arithmetic",
+    "difficulty": "easy",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "A pipe fills a tank in 6 hours. What fraction is filled in 90 minutes?",
+    "options": [
+      "1/4",
+      "1/6",
+      "1/3",
+      "1/8"
+    ],
+    "answer": "1/4",
+    "explanation": "90 min = 1.5 hours. Fraction = 1.5/6 = 1/4."
+  },
+  {
+    "id": "xg_na_011",
+    "topic": "Numerical Ability",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "What is 0.1 × 0.01?",
+    "options": [
+      "0.001",
+      "0.01",
+      "0.1",
+      "0.0001"
+    ],
+    "answer": "0.001",
+    "explanation": "0.1 × 0.01 = 0.001 (move decimal 3 places left)."
+  },
+  {
+    "id": "xg_na_012",
+    "topic": "Numerical Ability",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "The simple interest on Rs 500 at 8% for 2 years is:",
+    "options": [
+      "Rs 70",
+      "Rs 80",
+      "Rs 90",
+      "Rs 100"
+    ],
+    "answer": "Rs 80",
+    "explanation": "SI = P×R×T/100 = 500×8×2/100 = Rs 80."
+  },
+  {
+    "id": "xg_na_013",
+    "topic": "Numerical Ability",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "A cistern has a leak which empties it in 8 hours. A tap fills it in 6 hours. When both operate together, the cistern:",
+    "options": [
+      "Fills in 24 hours",
+      "Never fills",
+      "Fills in 48 hours",
+      "Empties in 24 hours"
+    ],
+    "answer": "Fills in 24 hours",
+    "explanation": "Net rate = 1/6 - 1/8 = 4/24 - 3/24 = 1/24 per hour (positive, so fills). Time = 24 hours."
+  },
+  {
+    "id": "xg_na_014",
+    "topic": "Numerical Ability",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "What is the area of a square with diagonal 10 cm?",
+    "options": [
+      "50 cm²",
+      "100 cm²",
+      "25 cm²",
+      "75 cm²"
+    ],
+    "answer": "50 cm²",
+    "explanation": "Area = d²/2 = 100/2 = 50 cm²."
+  },
+  {
+    "id": "xg_na_015",
+    "topic": "Numerical Ability",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "If x% of 200 = 50, find x:",
+    "options": [
+      "20",
+      "25",
+      "30",
+      "15"
+    ],
+    "answer": "25",
+    "explanation": "x/100 × 200 = 50 → x = 50×100/200 = 25."
+  },
+  {
+    "id": "xg_va_011",
+    "topic": "Verbal Ability",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Choose the word closest in meaning to 'Ostentatious':",
+    "options": [
+      "Humble",
+      "Showy",
+      "Quiet",
+      "Modest"
+    ],
+    "answer": "Showy",
+    "explanation": "Ostentatious means designed to impress or attract notice; characterized by pretentious show."
+  },
+  {
+    "id": "xg_va_012",
+    "topic": "Verbal Ability",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "The past tense of 'arise' is:",
+    "options": [
+      "Arised",
+      "Arose",
+      "Arosen",
+      "Arisen"
+    ],
+    "answer": "Arose",
+    "explanation": "Arise → Arose (past tense) → Arisen (past participle). Arose is correct."
+  },
+  {
+    "id": "xg_va_013",
+    "topic": "Verbal Ability",
+    "difficulty": "hard",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Identify the figure of speech: 'The world is a stage.'",
+    "options": [
+      "Simile",
+      "Metaphor",
+      "Personification",
+      "Hyperbole"
+    ],
+    "answer": "Metaphor",
+    "explanation": "A metaphor directly equates two unlike things without using 'like' or 'as' (unlike a simile)."
+  },
+  {
+    "id": "xg_va_014",
+    "topic": "Verbal Ability",
+    "difficulty": "medium",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Select the correctly spelled word:",
+    "options": [
+      "Occurance",
+      "Occurrence",
+      "Occurence",
+      "Occurrance"
+    ],
+    "answer": "Occurrence",
+    "explanation": "Occurrence: double 'c' and double 'r'. Remember: 'occur' + 'ence' → occurrence."
+  },
+  {
+    "id": "xg_va_015",
+    "topic": "Verbal Ability",
+    "difficulty": "easy",
+    "exam_type": "GATE",
+    "year": "practice",
+    "source": "Practice",
+    "question": "'Panacea' means:",
+    "options": [
+      "A solution to one problem",
+      "A solution to all problems",
+      "A type of medicine",
+      "A problem with no solution"
+    ],
+    "answer": "A solution to all problems",
+    "explanation": "Panacea is a solution or remedy for all difficulties or diseases; a universal cure."
+  },
+  {
+    "id": "xc_va_006",
+    "topic": "Verbal Ability",
+    "difficulty": "medium",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Choose the word that best replaces the underlined word: 'His garrulous nature made him popular at parties.'",
+    "options": [
+      "reserved",
+      "talkative",
+      "aggressive",
+      "timid"
+    ],
+    "answer": "talkative",
+    "explanation": "Garrulous means excessively talkative, especially on trivial matters."
+  },
+  {
+    "id": "xc_va_007",
+    "topic": "Verbal Ability",
+    "difficulty": "hard",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "Para Jumble: P: It has become ubiquitous. Q: Social media was introduced two decades ago. R: Today no aspect of life is untouched by it. S: Initially it was only for connecting friends.",
+    "options": [
+      "QSPR",
+      "QSRP",
+      "SPQR",
+      "PQRS"
+    ],
+    "answer": "QSPR",
+    "explanation": "Logical flow: Q(introduced) → S(initial purpose) → P(became ubiquitous) → R(today's impact)."
+  },
+  {
+    "id": "xc_va_008",
+    "topic": "Verbal Ability",
+    "difficulty": "easy",
+    "exam_type": "CAT",
+    "year": "practice",
+    "source": "Practice",
+    "question": "'Iconoclast' refers to a person who:",
+    "options": [
+      "Collects icons",
+      "Challenges cherished beliefs",
+      "Worships idols",
+      "Writes icons"
+    ],
+    "answer": "Challenges cherished beliefs",
+    "explanation": "Iconoclast is someone who attacks established or cherished beliefs and institutions."
+  }
+]

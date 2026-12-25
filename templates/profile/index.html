@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1 style="background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Profile</h1>
+  <p>Your account and exam settings</p>
+</div>
+
+<div class="profile-header mb-6">
+  <div class="profile-avatar" id="prof-av">?</div>
+  <div>
+    <div class="profile-name" id="prof-name">—</div>
+    <div class="profile-email" id="prof-email">—</div>
+    <div style="margin-top:8px;display:flex;gap:8px;">
+      <span class="badge badge-blue" id="prof-exam">—</span>
+      <span class="badge badge-green" id="prof-level">—</span>
+    </div>
+  </div>
+</div>
+
+<div class="mb-6">
+  <div class="card">
+    <div class="card-header"><span class="card-title">Stats</span></div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="flex justify-between"><span class="text-muted">Questions attempted</span><strong id="st-att">—</strong></div>
+      <div class="flex justify-between"><span class="text-muted">Correct answers</span><strong id="st-corr">—</strong></div>
+      <div class="flex justify-between"><span class="text-muted">Overall accuracy</span><strong id="st-acc">—</strong></div>
+      <div class="flex justify-between"><span class="text-muted">Current streak</span><strong id="st-streak">—</strong></div>
+      <div class="flex justify-between"><span class="text-muted">Current level</span><strong id="st-level">—</strong></div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+async function loadProfile() {
+  const res = await API.get('/api/auth/me');
+  if (!res || !res.ok) return;
+  const u = res.data.user;
+
+  document.getElementById('prof-name').textContent  = u.name || '—';
+  document.getElementById('prof-email').textContent = u.email || '—';
+  document.getElementById('prof-exam').textContent  = u.target_exam || '—';
+  document.getElementById('prof-level').textContent = u.level || 'Beginner';
+  document.getElementById('prof-av').textContent    = (u.name || '?').charAt(0).toUpperCase();
+
+  document.getElementById('st-att').textContent    = u.total_attempted || 0;
+  document.getElementById('st-corr').textContent   = u.total_correct || 0;
+  document.getElementById('st-acc').textContent    = (u.accuracy != null) ? u.accuracy + '%' : '—';
+  document.getElementById('st-streak').textContent = (u.streak_days || 0) + ' days';
+  document.getElementById('st-level').textContent  = u.level || 'Beginner';
+}
+
+
+loadProfile();
+</script>
+{% endblock %}

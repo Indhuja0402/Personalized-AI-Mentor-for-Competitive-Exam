@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+{% block title %}Practice{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1 style="background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Practice</h1>
+  <p>Topic-wise or adaptive practice session</p>
+</div>
+
+<!-- Controls -->
+<div class="practice-controls mb-4">
+  <div class="form-group">
+    <label class="form-label">Mode</label>
+    <select class="form-select" id="mode-sel" onchange="onModeChange()">
+      <option value="topic">By topic</option>
+      <option value="adaptive">Adaptive (AI picks)</option>
+    </select>
+  </div>
+  <div class="form-group" id="topic-grp">
+    <label class="form-label">Topic</label>
+    <select class="form-select" id="topic-sel">
+      <option value="">All topics</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Questions</label>
+    <select class="form-select" id="count-sel">
+      <option value="5">5</option>
+      <option value="10" selected>10</option>
+      <option value="15">15</option>
+      <option value="20">20</option>
+    </select>
+  </div>
+  <div class="form-group" style="align-self:flex-end;min-width:auto;">
+    <button class="btn btn-primary" onclick="startPractice()">Start session</button>
+  </div>
+</div>
+
+<!-- Loading -->
+<div id="s-loading" class="card loading-wrap hidden">
+  <div class="spinner" style="width:32px;height:32px;"></div>
+  <p>Loading questions...</p>
+</div>
+
+<!-- Quiz -->
+<div id="s-quiz" class="hidden">
+  <div class="test-header" style="margin-bottom:14px;">
+    <div class="test-meta">
+      <div class="test-counter">Question <strong id="p-cur">1</strong> of <strong id="p-tot">10</strong></div>
+      <div class="badge" id="p-diff"></div>
+      <div class="badge badge-purple" id="p-topic-badge"></div>
+    </div>
+    <button class="btn btn-outline btn-sm" onclick="submitPractice()">Submit</button>
+  </div>
+
+  <div class="progress-bar-wrap mb-4" style="height:3px;">
+    <div class="progress-bar-fill" id="p-prog" style="width:0%;background:var(--blue);"></div>
+  </div>
+
+  <div class="question-card">
+    <p class="q-text" id="p-text"></p>
+    <div class="options-list" id="p-options"></div>
+    <div class="explanation-box" id="p-exp"></div>
+  </div>
+
+  <div class="q-nav-dots" id="p-nav" style="margin:12px 0;"></div>
+
+  <div class="test-actions">
+    <button class="btn btn-outline" id="pp-btn" onclick="goP(-1)" disabled>← Prev</button>
+    <button class="btn btn-outline btn-sm" id="show-exp-btn" style="display:none;" onclick="showExp()">Show explanation</button>
+    <button class="btn btn-primary" id="pn-btn" onclick="goP(1)">Next →</button>
+  </div>
+</div>
+
+<!-- Results -->
+<div id="s-results" class="hidden fade-in">
+  <div class="page-header">
+    <h1 style="background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Session complete</h1>
+  </div>
+  <div class="result-hero mb-6">
+    <div class="result-score-ring" id="p-ring">
+      <div class="result-score-num" id="p-pct">0%</div>
+      <div class="result-score-sub">accuracy</div>
+    </div>
+    <div class="result-level" id="p-level">—</div>
+    <div class="result-message" id="p-msg"></div>
+  </div>
+  <div class="card mb-4">
+    <div class="card-header"><span class="card-title">Question review</span></div>
+    <div id="p-review"></div>
+  </div>
+  <div class="flex gap-3">
+    <button class="btn btn-primary" onclick="startPractice()">Practice again</button>
+    <a href="/study-plan" class="btn btn-outline">Study plan</a>
+    <a href="/analytics"  class="btn btn-outline">See analytics</a>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+let qs = [], ans = {}, timeTaken = {}, startT = {}, pCur = 0;
+const letters = ['A','B','C','D'];
+
+async function init() {
+  const user = getCurrentUser();
+  const exam = user.target_exam || 'GATE';
+  // Build topic list from known topics (no need to fetch questions just for topics)
+  const GATE_TOPICS = ['Algorithms','Data Structures','DBMS','Computer Networks','Compiler Design','Computer Organization','Verbal Ability','Numerical Ability'];
+  const CAT_TOPICS  = ['Reading Comprehension','Logical Reasoning','Verbal Ability','Algebra','Arithmetic','Sequences & Series','Probability','Geometry','Permutations & Combinations','Mixture & Alligation','Time & Distance','Simple & Compound Interest'];
+  const topics = exam === 'GATE' ? GATE_TOPICS : CAT_TOPICS;
+  const sel = document.getElementById('topic-sel');
+  topics.forEach(t => {
+    const o = document.createElement('option');
+    o.value = t; o.textContent = t;
+    sel.appendChild(o);
+  });
+
+  // Check if coming from study plan with topic param
+  const params = new URLSearchParams(location.search);
+  if (params.get('topic')) {
+    sel.value = params.get('topic');
+  }
+  if (params.get('count')) {
+    document.getElementById('count-sel').value = params.get('count');
+  }
+  if (params.get('adaptive') === '1') {
+    document.getElementById('mode-sel').value = 'adaptive';
+    onModeChange();
+  }
+}
+
+function onModeChange() {
+  const mode = document.getElementById('mode-sel').value;
+}
+
+async function startPractice() {
+  const mode  = document.getElementById('mode-sel').value;
+  const topic = document.getElementById('topic-sel').value;
+  const count = document.getElementById('count-sel').value;
+
+  document.getElementById('s-results').classList.add('hidden');
+  document.getElementById('s-quiz').classList.add('hidden');
+  document.getElementById('s-loading').classList.remove('hidden');
+
+  let url = '/api/practice/questions?count=' + count;
+  if (mode === 'adaptive') url = '/api/practice/adaptive?count=' + count;
+  else if (topic) url += '&topic=' + encodeURIComponent(topic);
+
+  const res = await API.get(url);
+  document.getElementById('s-loading').classList.add('hidden');
+
+  if (!res || !res.ok || !res.data.questions?.length) {
+    showToast('No questions found', 'error'); return;
+  }
+
+  qs = res.data.questions;
+  ans = {}; timeTaken = {}; startT = {}; pCur = 0;
+
+  document.getElementById('p-tot').textContent = qs.length;
+  buildPNav();
+  document.getElementById('s-quiz').classList.remove('hidden');
+  renderP(0);
+}
+
+function buildPNav() {
+  document.getElementById('p-nav').innerHTML = qs.map((_, i) =>
+    `<div class="q-dot" id="pd-${i}" onclick="renderP(${i})">${i+1}</div>`
+  ).join('');
+}
+
+function renderP(idx) {
+  pCur = idx;
+  const q = qs[idx];
+  startT[idx] = Date.now();
+
+  document.getElementById('p-cur').textContent = idx + 1;
+  document.getElementById('p-prog').style.width = ((idx+1)/qs.length*100) + '%';
+
+  const diff = q.difficulty;
+  const de = document.getElementById('p-diff');
+  de.className = 'badge ' + (diff==='easy'?'badge-green':diff==='hard'?'badge-red':'badge-blue');
+  de.textContent = diff;
+  document.getElementById('p-topic-badge').textContent = q.topic;
+  document.getElementById('p-text').textContent = q.question;
+
+  const alreadyAnswered = !!ans[q.id];
+  document.getElementById('p-options').innerHTML = q.options.map((opt, i) => {
+    let cls = '';
+    if (alreadyAnswered) {
+      if (opt === q.answer) cls = 'correct';
+      else if (opt === ans[q.id]) cls = 'wrong';
+    } else if (ans[q.id] === opt) cls = 'selected';
+
+    return `<div class="option-item ${cls}" onclick="selectP(${idx},'${opt.replace(/'/g,"\\'")}',this)">
+      <div class="option-letter">${letters[i]}</div>
+      <span>${opt}</span>
+    </div>`;
+  }).join('');
+
+  // Explanation
+  const expBox = document.getElementById('p-exp');
+  const expBtn = document.getElementById('show-exp-btn');
+  expBox.style.display = 'none';
+  if (alreadyAnswered && q.explanation) {
+    expBtn.style.display = 'inline-flex';
+    expBox.textContent = '💡 ' + q.explanation;
+  } else {
+    expBtn.style.display = 'none';
+  }
+
+  document.querySelectorAll('.q-dot').forEach((d,i) => {
+    d.className = 'q-dot' + (i===idx?' current':ans[qs[i].id]?' answered':'');
+  });
+  document.getElementById('pp-btn').disabled = idx === 0;
+  document.getElementById('pn-btn').textContent = idx===qs.length-1 ? 'Finish' : 'Next →';
+}
+
+function selectP(idx, val, el) {
+  const q = qs[idx];
+  if (ans[q.id]) return; // already answered — lock selection
+  if (startT[idx]) timeTaken[q.id] = Math.round((Date.now()-startT[idx])/1000);
+
+  ans[q.id] = val;
+
+  // Highlight the selected option (correct/wrong shown after submit, not live)
+  document.querySelectorAll('.option-item').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  el.querySelector('.option-letter').style.background = 'var(--blue)';
+  el.querySelector('.option-letter').style.color = '#fff';
+  document.getElementById('pd-'+idx).classList.add('answered');
+}
+
+function showExp() {
+  const q = qs[pCur];
+  const box = document.getElementById('p-exp');
+  box.textContent = '💡 ' + q.explanation;
+  box.style.display = 'block';
+}
+
+function goP(dir) {
+  const next = pCur + dir;
+  if (next >= 0 && next < qs.length) renderP(next);
+  else if (next >= qs.length) submitPractice();
+}
+
+async function submitPractice() {
+  document.getElementById('s-quiz').classList.add('hidden');
+  document.getElementById('s-loading').classList.remove('hidden');
+
+  const res = await API.post('/api/practice/submit', { answers: ans, time_taken: timeTaken });
+  document.getElementById('s-loading').classList.add('hidden');
+
+  if (!res || !res.ok) { showToast('Submit failed', 'error'); return; }
+  const d = res.data;
+
+  document.getElementById('p-pct').textContent = d.accuracy + '%';
+  document.getElementById('p-level').textContent = d.new_level;
+  document.getElementById('p-msg').textContent = d.correct_answers + ' correct out of ' + d.total_questions;
+
+  const c = d.accuracy>=70?'var(--green)':d.accuracy>=40?'var(--blue)':'var(--red)';
+  document.getElementById('p-ring').style.borderColor = c;
+
+  // Review
+  const rev = document.getElementById('p-review');
+  rev.innerHTML = qs.map((q, i) => {
+    const detail = (d.answers_detail || {})[q.id] || {};
+    const correct = detail.is_correct;
+    const yourAns = detail.your_answer || ans[q.id] || '—';
+    const corrAns = detail.correct_answer || '(unknown)';
+    const icon = correct == null ? '–' : correct ? '✓' : '✗';
+    const color = correct == null ? 'var(--t3)' : correct ? 'var(--green)' : 'var(--red)';
+    return `<div style="padding:12px 0;border-bottom:1px solid var(--border);">
+      <div class="flex justify-between" style="margin-bottom:4px;">
+        <span style="font-size:13px;font-weight:500;">${i+1}. ${q.topic}</span>
+        <span style="color:${color};font-weight:700;">${icon}</span>
+      </div>
+      <div style="font-size:12px;color:var(--t2);line-height:1.5;">${q.question.slice(0,100)}${q.question.length>100?'...':''}</div>
+      ${!correct && corrAns !== '(unknown)' ? `<div style="font-size:12px;color:var(--t3);margin-top:4px;">Your answer: <span style="color:var(--red);">${yourAns}</span> &nbsp;·&nbsp; Correct: <span style="color:var(--green);">${corrAns}</span></div>` : ''}
+      ${!correct && detail.explanation ? `<div style="font-size:12px;color:var(--t3);margin-top:4px;">💡 ${detail.explanation}</div>` : ''}
+    </div>`;
+  }).join('');
+
+  document.getElementById('s-results').classList.remove('hidden');
+}
+
+init();
+</script>
+{% endblock %}

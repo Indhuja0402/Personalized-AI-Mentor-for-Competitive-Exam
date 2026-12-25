@@ -1,0 +1,342 @@
+{% extends "base.html" %}
+{% block title %}Diagnostic Test{% endblock %}
+{% block content %}
+
+<!-- LOADING -->
+<div id="s-loading">
+  <div class="page-header">
+    <h1 style="background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Diagnostic Test</h1>
+    <p>65 questions · Real exam questions · ~90 minutes</p>
+  </div>
+  <div class="card loading-wrap">
+    <div class="spinner" style="width:36px;height:36px;"></div>
+    <p>Loading your personalised question set...</p>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div id="s-intro" class="hidden">
+  <div class="page-header">
+    <h1 style="background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Diagnostic Test</h1>
+    <p>Assess your current level across all topics</p>
+  </div>
+  <div class="card" style="max-width:600px;">
+    <div style="margin-bottom:20px;">
+      <div class="flex gap-3 mb-4" style="flex-wrap:wrap;">
+        <div class="badge badge-blue">65 questions</div>
+        <div class="badge badge-yellow">~90 minutes</div>
+        <div class="badge badge-purple">Real exam questions</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:18px;">
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:12px;text-align:center;">
+          <div style="font-size:20px;font-weight:700;color:var(--green);">20</div>
+          <div style="font-size:11px;color:var(--t2);margin-top:2px;">Easy</div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:12px;text-align:center;">
+          <div style="font-size:20px;font-weight:700;color:var(--blue);">32</div>
+          <div style="font-size:11px;color:var(--t2);margin-top:2px;">Medium</div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--r);padding:12px;text-align:center;">
+          <div style="font-size:20px;font-weight:700;color:var(--red);">13</div>
+          <div style="font-size:11px;color:var(--t2);margin-top:2px;">Hard</div>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--t2);line-height:1.7;">
+        This test uses real GATE and CAT questions from 2020–2025.
+        Your results will classify your level (Beginner / Intermediate / Advanced)
+        and generate a personalised study plan.
+        <strong>This test is taken only once.</strong>
+      </p>
+    </div>
+    <button class="btn btn-primary btn-lg" onclick="startTest()">Begin test</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="s-quiz" class="hidden">
+  <div class="test-header">
+    <div class="test-meta">
+      <div class="test-counter">Question <strong id="q-cur">1</strong> of <strong id="q-tot">65</strong></div>
+      <div class="badge" id="q-diff"></div>
+      <div class="badge badge-purple" id="q-topic-badge"></div>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="timer-wrap" id="timer">⏱ 90:00</div>
+      <button class="btn btn-outline btn-sm" onclick="submitQuiz()">Submit</button>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap mb-4" style="height:3px;">
+    <div class="progress-bar-fill" id="q-prog" style="width:0%;background:var(--blue);"></div>
+  </div>
+
+  <div class="question-card">
+    <div class="q-meta">
+      <span class="text-xs text-muted" id="q-source"></span>
+    </div>
+    <p class="q-text" id="q-text"></p>
+    <div class="options-list" id="options"></div>
+  </div>
+
+  <div class="q-nav-dots" id="q-nav"></div>
+
+  <div class="test-actions mt-4">
+    <button class="btn btn-outline" id="prev-btn" onclick="goQ(-1)" disabled>← Previous</button>
+    <button class="btn btn-primary" id="next-btn" onclick="goQ(1)">Next →</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="s-results" class="hidden">
+  <div class="page-header">
+    <h1 style="background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Test Complete</h1>
+    <p>Your personalised study plan has been generated</p>
+  </div>
+
+  <div class="result-hero mb-6">
+    <div class="result-score-ring" id="score-ring">
+      <div class="result-score-num" id="res-pct">0%</div>
+      <div class="result-score-sub">accuracy</div>
+    </div>
+    <div class="result-level" id="res-level">—</div>
+    <div class="result-message" id="res-msg"></div>
+
+    <div class="diff-breakdown">
+      <div class="diff-item">
+        <div class="diff-pct" id="res-easy" style="color:var(--green);">—</div>
+        <div class="diff-label">Easy</div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-pct" id="res-med" style="color:var(--blue);">—</div>
+        <div class="diff-label">Medium</div>
+      </div>
+      <div class="diff-item">
+        <div class="diff-pct" id="res-hard" style="color:var(--red);">—</div>
+        <div class="diff-label">Hard</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2 mb-6">
+    <div class="card">
+      <div class="card-header"><span class="card-title">Topic scores</span></div>
+      <div id="topic-scores"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Areas needing work</span></div>
+      <div id="weak-topics"></div>
+    </div>
+  </div>
+
+  <div class="card mt-4">
+    <div class="card-header"><span class="card-title">Question Review</span></div>
+    <div id="diagnostic-review"></div>
+  </div>
+
+  <!-- Change 4: redirect to dashboard after diagnostic -->
+  <div class="flex gap-3 mt-4">
+    <a href="/dashboard"   class="btn btn-primary btn-lg">Go to Dashboard →</a>
+    <a href="/study-plan"  class="btn btn-outline">View study plan</a>
+    <a href="/mock-exam"   class="btn btn-outline">Start mock exam</a>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+let questions = [], answers = {}, timeTaken = {}, startTimes = {}, cur = 0, timerInterval;
+
+async function loadQ() {
+  // Change 4: if diagnostic already done, redirect to dashboard
+  const user = getCurrentUser();
+  if (user && user.diagnostic_done) {
+    window.location.href = '/dashboard';
+    return;
+  }
+
+  const res = await API.get('/api/diagnostic/questions');
+  if (!res || !res.ok) { showToast('Failed to load questions', 'error'); return; }
+  questions = res.data.questions;
+  document.getElementById('s-loading').classList.add('hidden');
+  document.getElementById('s-intro').classList.remove('hidden');
+}
+
+function startTest() {
+  document.getElementById('s-intro').classList.add('hidden');
+  document.getElementById('s-quiz').classList.remove('hidden');
+  document.getElementById('q-tot').textContent = questions.length;
+  buildNav();
+  renderQ(0);
+  startTimer(90 * 60);
+}
+
+function startTimer(secs) {
+  let remaining = secs;
+  timerInterval = setInterval(() => {
+    remaining--;
+    const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    const el = document.getElementById('timer');
+    el.textContent = `⏱ ${m}:${s}`;
+    if (remaining <= 600) el.classList.add('warning');
+    if (remaining <= 0) { clearInterval(timerInterval); submitQuiz(); }
+  }, 1000);
+}
+
+function buildNav() {
+  const nav = document.getElementById('q-nav');
+  nav.innerHTML = questions.map((_, i) =>
+    `<div class="q-dot" id="dot-${i}" onclick="renderQ(${i})">${i + 1}</div>`
+  ).join('');
+}
+
+function renderQ(idx) {
+  cur = idx;
+  const q = questions[idx];
+  startTimes[idx] = Date.now();
+
+  document.getElementById('q-cur').textContent  = idx + 1;
+  document.getElementById('q-prog').style.width = ((idx + 1) / questions.length * 100) + '%';
+
+  const diff   = q.difficulty;
+  const diffEl = document.getElementById('q-diff');
+  diffEl.className   = 'badge ' + (diff === 'easy' ? 'badge-green' : diff === 'hard' ? 'badge-red' : 'badge-blue');
+  diffEl.textContent = diff.charAt(0).toUpperCase() + diff.slice(1);
+  document.getElementById('q-topic-badge').textContent = q.topic;
+  document.getElementById('q-source').textContent      = q.source || '';
+  document.getElementById('q-text').textContent        = q.question;
+
+  const letters = ['A', 'B', 'C', 'D'];
+  document.getElementById('options').innerHTML = q.options.map((opt, i) => {
+    const sel = answers[q.id] === opt ? 'selected' : '';
+    return `<div class="option-item ${sel}" onclick="selectOption(${idx}, '${opt.replace(/'/g,"\\'")}', this)">
+      <div class="option-letter">${letters[i]}</div>
+      <span>${opt}</span>
+    </div>`;
+  }).join('');
+
+  document.querySelectorAll('.q-dot').forEach((d, i) => {
+    d.className = 'q-dot' + (i === idx ? ' current' : answers[questions[i].id] ? ' answered' : '');
+  });
+
+  document.getElementById('prev-btn').disabled    = idx === 0;
+  document.getElementById('next-btn').textContent = idx === questions.length - 1 ? 'Review' : 'Next →';
+}
+
+function selectOption(idx, val, el) {
+  const q = questions[idx];
+  if (startTimes[idx]) {
+    const elapsed = Math.round((Date.now() - startTimes[idx]) / 1000);
+    timeTaken[q.id] = (timeTaken[q.id] || 0) + elapsed;
+    startTimes[idx] = Date.now();
+  }
+  answers[q.id] = val;
+  document.querySelectorAll('.option-item').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  el.querySelector('.option-letter').style.background = 'var(--blue)';
+  el.querySelector('.option-letter').style.color      = '#fff';
+  document.getElementById('dot-' + idx).classList.add('answered');
+}
+
+function goQ(dir) {
+  const next = cur + dir;
+  if (next >= 0 && next < questions.length) renderQ(next);
+}
+
+async function submitQuiz() {
+  clearInterval(timerInterval);
+  const answered = Object.keys(answers).length;
+  if (answered < questions.length) {
+    if (!confirm(`You've answered ${answered} of ${questions.length} questions. Submit anyway?`)) return;
+  }
+
+  document.getElementById('s-quiz').classList.add('hidden');
+  document.getElementById('s-loading').classList.remove('hidden');
+  const loadP = document.querySelector('#s-loading p');
+  if (loadP) loadP.textContent = 'Analysing your results and building your study plan...';
+
+  const res = await API.post('/api/diagnostic/submit', { answers, time_taken: timeTaken });
+  document.getElementById('s-loading').classList.add('hidden');
+
+  if (!res || !res.ok) {
+    showToast('Submission failed', 'error');
+    document.getElementById('s-quiz').classList.remove('hidden');
+    return;
+  }
+
+  // Change 4: update local user cache with diagnostic_done = true
+  const user = getCurrentUser();
+  user.diagnostic_done = true;
+  localStorage.setItem('user', JSON.stringify(user));
+
+  showResults(res.data);
+}
+
+function showResults(d) {
+  document.getElementById('s-results').classList.remove('hidden');
+
+  document.getElementById('res-pct').textContent = d.accuracy + '%';
+  document.getElementById('res-msg').textContent = d.classification?.message || '';
+  const lv   = d.new_level || 'Unknown';
+  const lvEl = document.getElementById('res-level');
+  lvEl.textContent = lv;
+  lvEl.className   = 'result-level ' + (lv === 'Advanced' ? 'badge-green' : lv === 'Intermediate' ? 'badge-blue' : 'badge-purple');
+
+  const ring = document.getElementById('score-ring');
+  ring.style.borderColor = d.accuracy >= 70 ? 'var(--green)' : d.accuracy >= 40 ? 'var(--blue)' : 'var(--red)';
+
+  const da = d.diff_accuracy || {};
+  document.getElementById('res-easy').textContent = (da.easy   || 0) + '%';
+  document.getElementById('res-med').textContent  = (da.medium || 0) + '%';
+  document.getElementById('res-hard').textContent = (da.hard   || 0) + '%';
+
+  const ts = d.topic_scores || {};
+  document.getElementById('topic-scores').innerHTML = Object.entries(ts)
+    .sort((a, b) => b[1] - a[1])
+    .map(([t, s]) => {
+      const c = s < 50 ? 'var(--red)' : s < 70 ? 'var(--yellow)' : 'var(--green)';
+      return `<div class="topic-bar-row">
+        <span class="topic-bar-label">${t}</span>
+        <div class="topic-bar-wrap">
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" style="width:${s}%;background:${c};"></div>
+          </div>
+        </div>
+        <span class="topic-bar-pct" style="color:${c};">${s}%</span>
+      </div>`;
+    }).join('');
+
+  const wt = d.weak_topics || [];
+  document.getElementById('weak-topics').innerHTML = wt.length
+    ? wt.map(t => `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+        <span style="font-size:13px;font-weight:500;">${t.topic}</span>
+        <span style="font-size:13px;font-weight:700;color:var(--red);font-family:var(--mono);">${t.score}%</span>
+      </div>`).join('')
+    : '<p class="text-muted text-sm" style="padding:10px 0;">No weak topics found — great job!</p>';
+
+  const ad       = d.answers_detail || {};
+  const reviewEl = document.getElementById('diagnostic-review');
+  if (reviewEl) {
+    reviewEl.innerHTML = questions.map((q, i) => {
+      const det   = ad[String(q.id)] || {};
+      const ok    = det.is_correct;
+      const color = ok ? 'var(--green)' : 'var(--red)';
+      return `<div style="padding:12px 0;border-bottom:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+          <span style="font-size:13px;font-weight:500;">${i+1}. ${q.topic}</span>
+          <span style="color:${color};font-weight:700;">${ok ? '✓' : '✗'}</span>
+        </div>
+        <div style="font-size:12px;color:var(--t2);margin-bottom:4px;">${q.question.slice(0,120)}${q.question.length>120?'...':''}</div>
+        ${!ok ? `<div style="font-size:12px;">
+          Your answer: <span style="color:var(--red);">${det.your_answer||'—'}</span>
+          &nbsp;·&nbsp; Correct: <span style="color:var(--green);">${det.correct_answer||'—'}</span>
+        </div>` : ''}
+        ${!ok && det.explanation ? `<div style="font-size:12px;color:var(--t3);margin-top:4px;">💡 ${det.explanation}</div>` : ''}
+      </div>`;
+    }).join('');
+  }
+}
+
+loadQ();
+</script>
+{% endblock %}

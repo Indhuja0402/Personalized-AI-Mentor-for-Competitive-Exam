@@ -1,0 +1,204 @@
+"""
+AI Chatbot Service — powered by Gemini API
+============================================
+Uses Gemini for intelligent, context-aware responses.
+Falls back to rule-based answers if API is unavailable.
+"""
+
+import os
+import re
+import json
+
+GREETINGS = ['hello', 'hi', 'hey', 'good morning', 'good evening', 'namaste']
+FAREWELLS  = ['bye', 'goodbye', 'see you', 'thanks', 'thank you']
+
+
+# ─────────────────────────────────────────────
+# PUBLIC ENTRY POINT  (called by api_chatbot.py)
+# ─────────────────────────────────────────────
+
+def get_bot_response(message: str, user=None) -> str:
+    msg = message.lower().strip()
+
+    # Greetings
+    if any(g in msg for g in GREETINGS):
+        name = user.name.split()[0] if user else 'there'
+        exam = user.target_exam if user else 'GATE'
+        return f"Hello {name}! 👋 I'm your AI mentor for {exam} prep."
+
+    # Farewell
+    if any(f in msg for f in FAREWELLS):
+        return "Best of luck with your prep! 🎯"
+
+    # Try Gemini
+    api_key = os.getenv('GEMINI_API_KEY')
+    if api_key:
+        try:
+            return _gemini_response(message, user, api_key)
+        except Exception as e:
+            print(f"Gemini error: {e}")
+
+    # Try Groq fallback
+    groq_key = os.getenv('GROQ_API_KEY')
+    if groq_key:
+        try:
+            return _groq_response(message, user, groq_key)
+        except Exception as e:
+            print(f"Groq error: {e}")
+
+    # Final fallback
+    return _rule_based_response(message, user)
+
+
+# ─────────────────────────────────────────────
+# GEMINI AI RESPONSE
+# ─────────────────────────────────────────────
+
+def _build_student_context(user) -> str:
+    """Build a compact student profile string for the prompt."""
+    if not user:
+        return "Student is preparing for GATE CS exam."
+
+    topic_scores = user.topic_scores or {}
+    weak_topics  = [t for t, s in topic_scores.items() if s < 50]
+    strong_topics = [t for t, s in topic_scores.items() if s >= 70]
+
+    lines = [
+        f"Exam: {user.target_exam}",
+        f"Level: {user.level}",
+        f"Total questions attempted: {user.total_attempted}",
+        f"Overall accuracy: {user.get_accuracy()}%",
+    ]
+    if weak_topics:
+        lines.append(f"Weak topics (score < 50%): {', '.join(weak_topics[:5])}")
+    if strong_topics:
+        lines.append(f"Strong topics (score ≥ 70%): {', '.join(strong_topics[:5])}")
+
+    return '\n'.join(lines)
+
+
+def _gemini_response(message: str, user, api_key: str) -> str:
+    from google import genai
+
+    client    = genai.Client(api_key=api_key)
+    exam      = user.target_exam if user else 'GATE'
+    ctx       = _build_student_context(user)
+
+    system_prompt = f"""You are an expert AI mentor helping a student prepare for the {exam} competitive exam.
+
+Student Profile:
+{ctx}
+
+Guidelines:
+- Give concise, accurate answers focused on {exam} exam content
+- When explaining concepts, include time/space complexity, common exam traps, and tips
+- If asked about the student's weak topics, reference their actual weak topics above
+- For study advice, be specific and actionable
+- Use bullet points and **bold** for key terms
+- Keep responses under 300 words unless a deep explanation is needed
+- If the question is unrelated to exam prep, politely redirect
+"""
+
+    response = client.models.generate_content(
+        model="gemini-2.0-flash",
+        contents=[
+            {"role": "user", "parts": [{"text": system_prompt + "\n\nStudent asks: " + message}]}
+        ]
+    )
+
+    return response.text.strip()
+
+
+def _groq_response(message: str, user, api_key: str) -> str:
+    from groq import Groq
+    client = Groq(api_key=api_key)
+    ctx = _build_student_context(user)
+    
+    response = client.chat.completions.create(
+        model="llama-3.1-8b-instant",  # free model
+        messages=[
+            {"role": "system", "content": f"You are an expert AI mentor for {user.target_exam if user else 'GATE'} exam prep.\n{ctx}"},
+            {"role": "user", "content": message}
+        ],
+        max_tokens=400
+    )
+    return response.choices[0].message.content.strip()
+
+# ─────────────────────────────────────────────
+# RULE-BASED FALLBACK (original logic, preserved)
+# ─────────────────────────────────────────────
+
+# GATE_KNOWLEDGE = {
+#     'dijkstra': {
+#         'summary': "Dijkstra's algorithm finds the shortest path from a source vertex. Uses greedy approach with a min-priority queue.",
+#         'complexity': 'O((V+E) log V) with binary heap.',
+#         'limitation': 'Does NOT work with negative edge weights — use Bellman-Ford instead.',
+#         'tip': 'GATE frequently asks about negative edges and time complexity comparisons.'
+#     },
+#     'normalization': {
+#         'summary': "Reduces redundancy by organizing attributes into well-structured relations.",
+#         'forms': '1NF→2NF→3NF→BCNF. Know candidate keys and BCNF violation checks for GATE.',
+#     },
+#     'tcp': {
+#         'summary': "Reliable, ordered delivery. 3-way handshake: SYN → SYN-ACK → ACK.",
+#         'tip': 'GATE asks about TIME_WAIT state, slow start, congestion avoidance.'
+#     },
+#     'dynamic programming': {
+#         'summary': "Breaks problems into overlapping subproblems. Requires optimal substructure.",
+#         'key_problems': 'LCS, LIS, Matrix Chain, 0/1 Knapsack, Edit Distance, Coin Change.',
+#     },
+#     'deadlock': {
+#         'summary': "4 Coffman conditions: Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait.",
+#         'detection': 'RAG cycle in single-instance → deadlock. Banker\'s algorithm for avoidance.',
+#     },
+# }
+
+# CAT_KNOWLEDGE = {
+#     'rc strategy': {
+#         'summary': "Skim passage first, identify main idea and tone, then answer per question.",
+#         'tips': ['Eliminate extreme/absolute choices', 'For inference: must be supported by passage', 'Time: ~6-8 min per RC passage']
+#     },
+#     'probability': {
+#         'summary': "P(A∪B) = P(A)+P(B)-P(A∩B). For 'at least one': 1 - P(none).",
+#     },
+#     'arithmetic cat': {
+#         'summary': "Memorize fraction-% equivalents. TSD: Speed=Distance/Time.",
+#     },
+# }
+
+
+# def _rule_based_response(message: str, user=None) -> str:
+#     msg  = message.lower().strip()
+#     exam = user.target_exam if user else 'GATE'
+
+#     if any(w in msg for w in ['my level', 'my score', 'my progress', 'how am i doing']):
+#         if user:
+#             return (f"📊 Level: **{user.level}** | "
+#                     f"Attempted: {user.total_attempted} | "
+#                     f"Accuracy: {user.get_accuracy()}%\n\n"
+#                     f"Check Analytics for topic-wise breakdown and SHAP explanations!")
+#         return "Log in to see your personalized progress."
+
+#     if 'weak' in msg and user and user.topic_scores:
+#         weak = sorted([(t, s) for t, s in user.topic_scores.items() if s < 50], key=lambda x: x[1])
+#         if weak:
+#             ts = ', '.join([f"{t} ({round(s)}%)" for t, s in weak[:3]])
+#             return f"🎯 Weakest topics: **{ts}**. Focus here first in your study plan!"
+#         return "No critically weak topics — keep practicing consistently!"
+
+#     kb = GATE_KNOWLEDGE if exam == 'GATE' else {}
+#     kb.update(CAT_KNOWLEDGE)
+
+#     for key, info in kb.items():
+#         if key in msg:
+#             parts = [f"📚 **{key.title()}**\n"]
+#             for field, value in info.items():
+#                 if isinstance(value, list):
+#                     parts.append(f"**{field.title()}:**")
+#                     parts.extend([f"  • {v}" for v in value])
+#                 else:
+#                     parts.append(f"**{field.replace('_',' ').title()}:** {value}")
+#             return '\n'.join(parts)
+
+#     return (f"I can help with {exam} topics, weak areas, study plans, and strategy. "
+#             f"Try: *'Explain Dijkstra'*, *'What are my weak topics?'*, or *'How to prepare for {exam}?'*")

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}AI Chatbot{% endblock %}
+{% block content %}
+
+<div class="page-header ph-row">
+  <div>
+    <h1 style="background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">AI Mentor</h1>
+    <p>Ask anything about your exam preparation</p>
+  </div>
+  <button class="btn btn-ghost btn-sm" onclick="clearChat()">Clear chat</button>
+</div>
+
+<div class="card" style="padding:0;display:flex;flex-direction:column;height:calc(100vh - 160px);">
+  <div id="chat-msgs" class="chat-messages"></div>
+  <div class="chat-input-row">
+    <input type="text" id="chat-inp" class="chat-input"
+      placeholder="Ask about algorithms, DBMS, your weak topics..."
+      onkeydown="if(event.key==='Enter')sendMsg()">
+    <button class="btn btn-primary" onclick="sendMsg()">Send</button>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+async function loadHistory() {
+  const res = await API.get('/api/chatbot/history');
+  if (!res || !res.ok) return;
+  const msgs = res.data.messages || [];
+  if (!msgs.length) {
+    addBubble('bot', "Hi! I'm your AI mentor. Ask me anything about GATE/CAT — concepts, your weak topics, practice strategies, or anything else.");
+    return;
+  }
+  msgs.forEach(m => addBubble(m.role === 'user' ? 'user' : 'bot', m.content));
+  scrollBottom();
+}
+
+function addBubble(role, text) {
+  const div = document.createElement('div');
+  div.className = 'chat-bubble ' + role;
+  div.textContent = text;
+  document.getElementById('chat-msgs').appendChild(div);
+  scrollBottom();
+  return div;
+}
+
+function scrollBottom() {
+  const el = document.getElementById('chat-msgs');
+  el.scrollTop = el.scrollHeight;
+}
+
+async function sendMsg() {
+  const inp = document.getElementById('chat-inp');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  inp.value = '';
+
+  addBubble('user', msg);
+  const typing = addBubble('bot typing', '...');
+
+  const res = await API.post('/api/chatbot/message', { message: msg });
+  typing.remove();
+
+  if (res && res.ok) {
+    addBubble('bot', res.data.response);
+  } else {
+    addBubble('bot', 'Sorry, something went wrong. Please try again.');
+  }
+}
+
+function clearChat() {
+  document.getElementById('chat-msgs').innerHTML = '';
+  addBubble('bot', "Chat cleared. What would you like to know?");
+}
+
+loadHistory();
+</script>
+{% endblock %}

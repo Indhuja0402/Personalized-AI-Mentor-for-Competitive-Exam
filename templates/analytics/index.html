@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+
+<div class="page-header ph-row">
+  <div>
+    <h1 class="gradient-text">Analytics</h1>
+    <p>Your performance breakdown and AI insights</p>
+  </div>
+  <button class="btn btn-outline btn-sm" onclick="loadExplain(true)">
+    <span>↺</span> Refresh analysis
+  </button>
+</div>
+
+<div class="stats-grid mb-6">
+  <div class="stat-card">
+    <div class="stat-icon purple">◎</div>
+    <div class="stat-info">
+      <div class="label">Level</div>
+      <div class="value" id="a-level">—</div>
+      <div class="sub" id="a-cluster">—</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon blue">✎</div>
+    <div class="stat-info">
+      <div class="label">Attempted</div>
+      <div class="value" id="a-att">0</div>
+      <div class="sub">questions</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon green">✓</div>
+    <div class="stat-info">
+      <div class="label">Accuracy</div>
+      <div class="value" id="a-acc">—</div>
+      <div class="sub">overall</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon yellow">★</div>
+    <div class="stat-info">
+      <div class="label">Best topic</div>
+      <div class="value" style="font-size:16px;line-height:1.3;" id="a-best">—</div>
+      <div class="sub" id="a-best-score">—</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2 mb-6">
+  <!-- Topic scores -->
+  <div class="card">
+    <div class="card-header"><span class="card-title">Topic scores</span></div>
+    <div id="topic-bars">
+      <div class="empty-state" style="padding:24px;">
+        <p>Take the diagnostic test to see your topic scores.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress chart -->
+  <div class="card">
+    <div class="card-header"><span class="card-title">Accuracy trend</span></div>
+    <div id="no-chart" class="empty-state" style="padding:24px;">
+      <p>Attempt more sessions to see your progress over time.</p>
+    </div>
+    <canvas id="prog-chart" style="display:none;max-height:220px;"></canvas>
+  </div>
+</div>
+
+<!-- AI Explanation -->
+<div class="card mb-6" id="xai-card">
+  <div class="card-header">
+    <span class="card-title">AI Performance Analysis</span>
+    <span class="badge badge-purple">AI Insights</span>
+  </div>
+  <p>Analyzing your performance patterns...</p>
+
+  <div id="xai-loading" class="loading-wrap" style="padding:32px;">
+    <div class="spinner" style="width:28px;height:28px;"></div>
+    <p>Generating your personalised analysis...</p>
+  </div>
+
+  <div id="xai-content" class="hidden">
+    <div class="xai-section">
+      <div class="xai-headline" id="xai-headline"></div>
+      <div class="xai-summary" id="xai-summary"></div>
+    </div>
+
+    <div class="grid-2 mt-4">
+      <div>
+        <h4 style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:10px;">Areas to improve</h4>
+        <div id="xai-weaknesses"></div>
+      </div>
+      <div>
+        <h4 style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px;">Your strengths</h4>
+        <div id="xai-strengths"></div>
+        <div class="divider"></div>
+        <h4 style="font-size:13px;font-weight:700;color:var(--t1);margin-bottom:8px;">This week — focus on</h4>
+        <div id="xai-week" style="font-size:13px;color:var(--t2);line-height:1.7;"></div>
+      </div>
+    </div>
+
+    <div class="card" style="background:var(--surface2);margin-top:14px;border-left:3px solid var(--blue);">
+      <div style="font-size:13px;color:var(--t2);" id="xai-motivation"></div>
+    </div>
+  </div>
+
+  <div id="xai-empty" class="empty-state hidden">
+    <div class="empty-icon">📊</div>
+    <h3>No analysis yet</h3>
+    <p>Complete the diagnostic test to get your AI-powered performance breakdown.</p>
+    <a href="/diagnostic" class="btn btn-primary">Take diagnostic test</a>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+async function loadAnalytics() {
+  const res = await API.get('/api/analytics/');
+  if (!res || !res.ok) return;
+  const d = res.data;
+
+  document.getElementById('a-level').textContent   = d.level;
+  document.getElementById('a-cluster').textContent = d.cluster_label || '—';
+  document.getElementById('a-att').textContent     = d.total_attempted;
+  document.getElementById('a-acc').textContent     = d.accuracy + '%';
+
+  if (d.strong_topics && d.strong_topics.length) {
+    document.getElementById('a-best').textContent       = d.strong_topics[0].topic;
+    document.getElementById('a-best-score').textContent = d.strong_topics[0].score + '%';
+  }
+
+  // Topic bars
+  const ts = d.topic_scores || {};
+  const tb = document.getElementById('topic-bars');
+  if (Object.keys(ts).length) {
+    tb.innerHTML = Object.entries(ts)
+      .sort((a,b)=>b[1]-a[1])
+      .map(([t,s]) => {
+        const c = s<50?'var(--red)':s<70?'var(--yellow)':'var(--green)';
+       return `<div class="topic-bar-row fade-in">
+          <span class="topic-bar-label" title="${t}">${t}</span>
+          <div class="topic-bar-wrap">
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" style="width:${s}%;background:${c};transition:width 0.6s ease;"></div>
+            </div>
+          </div>
+          <span class="topic-bar-pct" style="color:${c};">${s}%</span>
+        </div>`;
+      }).join('');
+  }
+
+  // Chart
+  const history = d.progress_history || [];
+  if (history.length >= 2) {
+    document.getElementById('no-chart').style.display = 'none';
+    const canvas = document.getElementById('prog-chart');
+    canvas.style.display = 'block';
+    new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: history.map((_,i) => 'S'+(i+1)),
+        datasets: [{
+  data: history.map(p => p.accuracy),
+  borderColor: '#6366f1',
+  backgroundColor: 'rgba(99,102,241,0.1)',
+  tension: 0.4,
+  fill: true,
+  pointRadius: 4,
+  pointBackgroundColor: '#6366f1',
+  pointHoverRadius: 6,
+}]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color:'#94a3b8' }, grid: { color:'rgba(255,255,255,0.05)' } },
+y: { ticks: { color:'#94a3b8' }, grid: { color:'rgba(255,255,255,0.05)' }, min:0, max:100 }
+        }
+      }
+    });
+  }
+}
+document.querySelectorAll('.progress-bar-fill').forEach(el => {
+  el.style.width = '0%';
+  setTimeout(() => {
+    el.style.width = el.getAttribute('style').match(/width:(\d+%)/)[1];
+  }, 100);
+});
+
+async function loadExplain(refresh = false) {
+  document.getElementById('xai-loading').classList.remove('hidden');
+  document.getElementById('xai-content').classList.add('hidden');
+  document.getElementById('xai-empty').classList.add('hidden');
+
+  const url = '/api/analytics/explain' + (refresh ? '?refresh=true' : '');
+  const res = await API.get(url);
+
+  document.getElementById('xai-loading').classList.add('hidden');
+
+  if (!res || !res.ok || !res.data.ready) {
+    document.getElementById('xai-empty').classList.remove('hidden');
+    return;
+  }
+
+  const d = res.data;
+  document.getElementById('xai-headline').textContent = d.headline || '';
+  document.getElementById('xai-summary').textContent  = d.summary  || '';
+  document.getElementById('xai-week').textContent     = d.this_week_focus || '';
+  document.getElementById('xai-motivation').textContent = d.motivational_note || '';
+
+  // Weaknesses
+  const wEl = document.getElementById('xai-weaknesses');
+  wEl.innerHTML = (d.weaknesses || []).map(w =>
+    `<div class="weakness-card">
+      <div class="w-topic">${w.topic} <span style="font-size:11px;color:var(--t2);font-weight:400;">${w.score}%</span></div>
+      <div class="w-row"><strong>ML impact:</strong> ${w.ml_impact}</div>
+      <div class="w-row"><strong>Root cause:</strong> ${w.root_cause}</div>
+      <div class="w-action">${w.specific_action}</div>
+    </div>`
+  ).join('');
+
+  // Strengths
+  const sEl = document.getElementById('xai-strengths');
+  sEl.innerHTML = (d.strengths || []).length
+    ? (d.strengths || []).map(s =>
+        `<div class="strength-card">
+          <div style="font-size:13px;font-weight:600;color:var(--t1);">${s.topic}</div>
+          <div style="font-size:12px;color:var(--t2);margin-top:3px;">${s.reason}</div>
+        </div>`
+      ).join('')
+    : '<p class="text-muted text-sm">Keep practising to build strong topics.</p>';
+
+  document.getElementById('xai-content').classList.remove('hidden');
+}
+
+loadAnalytics();
+loadExplain();
+</script>
+{% endblock %}

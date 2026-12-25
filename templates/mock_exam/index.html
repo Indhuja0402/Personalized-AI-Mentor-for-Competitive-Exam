@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Mock Exam Simulator{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1 style="background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Mock Exam Simulator</h1>
+  <p>Full-length interactive test mimicking the actual TCS iON interface.</p>
+</div>
+
+<div class="card" style="max-width: 680px; margin: 0 auto; padding: 32px;">
+  <div style="text-align: center; margin-bottom: 24px;">
+    <h2 style="font-size: 22px;">General Instructions</h2>
+    <p style="color: var(--t2); font-size: 14px; margin-top: 8px;">Please read the following instructions carefully.</p>
+  </div>
+  
+  <div style="background: var(--surface2); padding: 20px; border-radius: var(--r); border: 1px solid var(--border); margin-bottom: 24px;">
+    <ul style="color: var(--t1); font-size: 14px; line-height: 1.8; list-style-type: none; padding-left: 0;">
+      <li style="margin-bottom: 12px;">⏱ The total duration of the examination is <strong>180 minutes</strong> (3 hours).</li>
+      <li style="margin-bottom: 12px;">📊 You will be presented with a full set of <strong>65 questions</strong> combining General Aptitude and Core Technical sections.</li>
+      <li style="margin-bottom: 12px;">🚫 The clock will be set globally. The countdown timer in the top right will display remaining time. Standard submission triggers automatically when time runs out.</li>
+      <li style="margin-bottom: 12px;">🎨 The Question Palette on the right side will track status using the actual exam colors:
+        <ul style="margin-top: 8px; font-size: 13px; color: var(--t2);">
+          <li><span style="display:inline-block; width:12px; height:12px; background:#e0e0e0; margin-right:4px;"></span> Not Visited</li>
+          <li><span style="display:inline-block; width:12px; height:12px; background:#ef4444; margin-right:4px;"></span> Not Answered</li>
+          <li><span style="display:inline-block; width:12px; height:12px; background:#22c55e; margin-right:4px;"></span> Answered</li>
+          <li><span style="display:inline-block; width:12px; height:12px; background:#8b5cf6; border-radius:50%; margin-right:4px;"></span> Marked for Review</li>
+        </ul>
+      </li>
+      <li>🔒 Clicking "Start" will plunge you into a <strong>locked-down fullscreen environment</strong>.</li>
+    </ul>
+  </div>
+
+  <div style="text-align: center;">
+    <p style="font-size: 13px; color: var(--t2); margin-bottom: 12px;">Ensure you have a stable connection and are ready to sit for the duration.</p>
+    <a href="/mock-exam/test" class="btn btn-primary btn-lg" style="width: 100%; padding: 14px;">I am ready to begin</a>
+  </div>
+</div>
+
+{% endblock %}

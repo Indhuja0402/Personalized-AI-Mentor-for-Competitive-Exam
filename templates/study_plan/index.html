@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+{% block title %}Study Plan{% endblock %}
+{% block content %}
+
+<div class="page-header ph-row">
+  <div>
+    <h1 style="background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Study Plan</h1>
+    <p id="plan-sub">Personalised weekly schedule · updates automatically after every mock exam</p>
+  </div>
+  <button class="btn btn-outline" onclick="loadPlan()">↺ Refresh</button>
+</div>
+
+<!-- LOADING -->
+<div id="s-loading" class="card loading-wrap">
+  <div class="spinner" style="width:32px;height:32px;"></div>
+  <p>Building your study plan...</p>
+</div>
+
+<!-- EMPTY -->
+<div id="s-empty" class="card hidden">
+  <div class="empty-state">
+    <div class="empty-icon">📅</div>
+    <h3>No study plan yet</h3>
+    <p>Complete the diagnostic test first to get a personalised plan.</p>
+    <a href="/diagnostic" class="btn btn-primary">Take diagnostic test</a>
+  </div>
+</div>
+
+<!-- PLAN -->
+<div id="s-plan" class="hidden">
+
+  <!-- Summary bar -->
+  <div class="card mb-4" style="padding:16px 20px;">
+    <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+      <div><span class="text-xs text-muted">Level</span><br><span class="badge badge-blue" id="ps-level">—</span></div>
+      <div><span class="text-xs text-muted">Daily hours</span><br><strong id="ps-hours">—</strong></div>
+      <div><span class="text-xs text-muted">Weak topics</span><br><strong id="ps-weak">—</strong></div>
+      <div><span class="text-xs text-muted">Overall avg</span><br><strong id="ps-avg">—</strong></div>
+      <div style="flex:1;"></div>
+      <div style="font-size:12px;color:var(--t2);max-width:340px;text-align:right;" id="ps-note"></div>
+    </div>
+  </div>
+
+  <!-- Week cards -->
+  <div id="weeks-container"></div>
+
+</div>
+
+<style>
+  .week-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .week-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 20px; cursor: pointer; user-select: none;
+    transition: background 0.15s;
+  }
+  .week-header:hover { background: var(--surface2); }
+  .week-num {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: #fff; font-size: 14px; flex-shrink: 0;
+  }
+  .week-title { font-size: 15px; font-weight: 600; }
+  .week-meta  { font-size: 12px; color: var(--t2); margin-top: 2px; }
+  .week-chevron { margin-left: auto; font-size: 12px; color: var(--t3); transition: transform 0.2s; }
+  .week-card.open .week-chevron { transform: rotate(180deg); }
+  .week-body { display: none; border-top: 1px solid var(--border); }
+  .week-card.open .week-body { display: block; }
+
+  .day-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer; transition: background 0.15s;
+  }
+  .day-row:hover { background: var(--surface2); }
+  .day-row:last-of-type { border-bottom: none; }
+  .day-label { width: 110px; font-size: 13px; font-weight: 600; flex-shrink: 0; }
+  .day-hours-badge { font-size: 13px; font-weight: 700; color: var(--blue); width: 48px; flex-shrink: 0; }
+  .day-topics-preview { flex: 1; display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .topic-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .day-chevron { font-size: 11px; color: var(--t3); transition: transform 0.2s; flex-shrink: 0; }
+  .day-row.open .day-chevron { transform: rotate(180deg); }
+
+  .day-detail {
+    display: none;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px 16px;
+  }
+  .day-detail.open { display: block; }
+
+  .topic-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .topic-block:last-child { margin-bottom: 0; }
+  .topic-block-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .topic-block-name   { font-size: 14px; font-weight: 700; flex: 1; }
+  .topic-block-hours  { font-size: 14px; font-weight: 700; }
+  .topic-block-status { font-size: 11px; padding: 2px 8px; border-radius: 20px; }
+  .topic-block-meta   { font-size: 12px; color: var(--t2); margin-bottom: 4px; }
+  .topic-block-focus  { font-size: 12px; color: var(--t3); font-style: italic; margin-bottom: 10px; }
+
+  .resources-label { font-size: 11px; font-weight: 600; color: var(--t2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .resource-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 4px 10px;
+    font-size: 11px; color: var(--t1); text-decoration: none;
+    margin: 0 4px 4px 0; transition: all 0.15s;
+  }
+  .resource-chip:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .res-book    { color: #f59e0b; }
+  .res-video   { color: #ef4444; }
+  .res-article { color: #10b981; }
+  .res-website { color: #6366f1; }
+  .res-tool    { color: #8b5cf6; }
+</style>
+
+{% endblock %}
+{% block scripts %}
+<script>
+let planData  = null;
+let topicRes  = {};   // {topic: [resources]}
+
+const S_COLOR = { weak: 'var(--red)', moderate: 'var(--yellow)', strong: 'var(--green)' };
+const T_ICON  = { book: '📖', video: '▶', article: '📄', website: '🌐', tool: '🔧' };
+const T_CLS   = { book: 'res-book', video: 'res-video', article: 'res-article', website: 'res-website', tool: 'res-tool' };
+
+async function loadPlan() {
+  document.getElementById('s-loading').classList.remove('hidden');
+  document.getElementById('s-empty').classList.add('hidden');
+  document.getElementById('s-plan').classList.add('hidden');
+
+  const [planRes, resRes] = await Promise.all([
+    API.get('/api/study-plan/'),
+    API.get('/api/study-plan/resources')
+  ]);
+
+  document.getElementById('s-loading').classList.add('hidden');
+
+  if (!planRes || !planRes.ok || !planRes.data.weeks || !planRes.data.weeks.length) {
+    document.getElementById('s-empty').classList.remove('hidden');
+    return;
+  }
+
+  planData = planRes.data;
+
+  // Build topic → resources lookup
+  if (resRes && resRes.ok && resRes.data.all_by_topic) {
+    Object.entries(resRes.data.all_by_topic).forEach(([topic, data]) => {
+      topicRes[topic] = data.resources || [];
+    });
+  }
+
+  renderPlan();
+}
+
+function renderPlan() {
+  const d = planData;
+  // Summary bar — use total_weak from backend (computed with same threshold as status)
+  document.getElementById('ps-level').textContent = d.level       || '—';
+  document.getElementById('ps-hours').textContent = (d.daily_hours || 4) + ' hrs/day';
+  const liveWeak = (d.topic_allocations || []).filter(t => t.score < 40).length;
+  document.getElementById('ps-weak').textContent  = liveWeak + ' topics below 60%';
+  document.getElementById('ps-avg').textContent   = (d.overall_avg || 0) + '%';
+  document.getElementById('ps-note').textContent  = d.summary || '';
+  document.getElementById('plan-sub').textContent =
+    `${d.exam_type} prep · ${d.daily_hours || 4}h/day · auto-updates after every mock exam`;
+
+  const container = document.getElementById('weeks-container');
+  container.innerHTML = '';
+
+  d.weeks.forEach((week, wi) => {
+    // Week card weak/strong count — derived from live topic_allocations scores
+    // so it always reflects the latest mock result, not stale topic_summary flags.
+    const weekTopicNames = new Set(
+      (week.days || []).flatMap(day => (day.topics || []).map(t => t.topic))
+    );
+    const liveAllocs = (d.topic_allocations || []).filter(t => weekTopicNames.has(t.topic));
+    const weakCnt   = liveAllocs.length > 0
+      ? liveAllocs.filter(t => t.score < 40).length
+      : (week.topic_summary || []).filter(t => t.status === 'weak').length;
+    const strongCnt = liveAllocs.length > 0
+      ? liveAllocs.filter(t => t.score >= 70).length
+      : (week.topic_summary || []).filter(t => t.status === 'strong').length;
+
+    const card = document.createElement('div');
+    card.className = 'week-card';
+    card.id = 'week-' + wi;
+    card.innerHTML = `
+      <div class="week-header" onclick="toggleWeek(${wi})">
+        <div class="week-num">${week.week}</div>
+        <div style="flex:1;">
+          <div class="week-title">Week ${week.week}</div>
+          <div class="week-meta">
+            ${d.daily_hours}h/day &nbsp;·&nbsp;
+            <span style="color:var(--red);">${weakCnt} weak topic${weakCnt !== 1 ? 's' : ''}</span>
+            &nbsp;·&nbsp;
+            <span style="color:var(--green);">${strongCnt} strong</span>
+          </div>
+        </div>
+        <span class="week-chevron">▾</span>
+      </div>
+      <div class="week-body" id="week-body-${wi}">
+        ${buildDaysHTML(week, wi)}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+  document.getElementById('s-plan').classList.remove('hidden'); 
+  // Auto-open week 1, day 1 (Monday)
+  toggleWeek(0);
+  toggleDay(0, 0);
+}
+
+function buildDaysHTML(week, wi) {
+  return (week.days || []).map((day, di) => {
+    const topics    = day.topics || [];
+    const isWeekend = day.is_weekend;
+    const dots      = topics.map(t =>
+      `<div class="topic-dot" style="background:${S_COLOR[t.status] || 'var(--blue)'};" title="${t.topic} — ${t.hours}h"></div>`
+    ).join('');
+
+    return `
+      <div>
+        <div class="day-row" id="day-row-${wi}-${di}" onclick="toggleDay(${wi},${di})">
+          <div class="day-label">
+            ${day.label}
+            ${isWeekend ? '<span style="font-size:10px;color:var(--t3);"> ·light</span>' : ''}
+          </div>
+          <div class="day-hours-badge">${day.total_hours}h</div>
+          <div class="day-topics-preview">${dots}</div>
+          <span class="day-chevron">▾</span>
+        </div>
+        <div class="day-detail" id="day-detail-${wi}-${di}">
+          ${buildTopicsHTML(topics)}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function buildTopicsHTML(topics) {
+  return topics.map(t => {
+    const c   = S_COLOR[t.status] || 'var(--blue)';
+    const res = topicRes[t.topic] || [];
+
+    const resHTML = res.length
+      ? res.map(r => {
+          const icon = T_ICON[r.type] || '🔗';
+          const cls  = T_CLS[r.type]  || '';
+          const lbl  = r.title.length > 35 ? r.title.slice(0, 35) + '…' : r.title;
+          return `<a href="${r.url}" target="_blank" class="resource-chip" title="${r.title}">
+            <span class="${cls}">${icon}</span>${lbl}
+          </a>`;
+        }).join('')
+      : '<span style="font-size:12px;color:var(--t3);">No resources linked</span>';
+
+    return `
+      <div class="topic-block">
+        <div class="topic-block-header">
+          <div class="topic-dot" style="background:${c};width:10px;height:10px;"></div>
+          <div class="topic-block-name">${t.topic}</div>
+          <div class="topic-block-hours" style="color:${c};">${t.hours}h</div>
+          <span class="topic-block-status" style="background:${c}20;color:${c};">${t.status} · ${t.score}%</span>
+        </div>
+        <div class="topic-block-meta">📌 ${t.activity}</div>
+        <div class="topic-block-focus">🎯 Focus: ${t.focus}</div>
+        <div class="resources-label">Recommended resources</div>
+        <div>${resHTML}</div>
+        <div style="margin-top:10px;">
+          <a href="/practice?topic=${encodeURIComponent(t.topic)}"
+             class="btn btn-sm btn-primary" style="font-size:11px;padding:5px 12px;">
+            Practice ${t.topic} →
+          </a>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function toggleWeek(wi) {
+  const card = document.getElementById('week-' + wi);
+  if (card) card.classList.toggle('open');
+}
+
+function toggleDay(wi, di) {
+  const row    = document.getElementById('day-row-'    + wi + '-' + di);
+  const detail = document.getElementById('day-detail-' + wi + '-' + di);
+  if (row)    row.classList.toggle('open');
+  if (detail) detail.classList.toggle('open');
+}
+
+loadPlan();
+</script>
+{% endblock %}

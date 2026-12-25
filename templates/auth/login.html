@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — ExamEdge</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">
+  <img src="/static/images/logo.png" alt="ExamEdge Logo">
+</div>
+      <h1 style="background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">ExamEdge</h1>
+      <p>Sign in to continue your preparation</p>
+    </div>
+
+    <div id="err" class="alert alert-error hidden"></div>
+
+    <div class="form-group">
+      <label class="form-label">Email address</label>
+      <input type="email" id="email" class="form-input" placeholder="you@example.com" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" autofocus>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" id="password" class="form-input" placeholder="••••••••" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')">
+    </div>
+
+    <button class="btn btn-primary btn-full btn-lg" id="btn" onclick="doLogin()">Sign in</button>
+
+    <div class="auth-footer">
+      Don't have an account? <a href="/auth/register">Create one</a>
+    </div>
+  </div>
+</div>
+<script>
+  // Clear any saved session
+  localStorage.clear();
+  sessionStorage.clear();
+  // Browsers autofill AFTER DOMContentLoaded, so we clear with a delay to beat it
+  function clearFields() {
+    document.getElementById('email').value = '';
+    document.getElementById('password').value = '';
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    clearFields();
+    setTimeout(clearFields, 100);
+    setTimeout(clearFields, 300);
+    setTimeout(clearFields, 600);
+  });
+
+  async function doLogin() {
+    const email    = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const btn      = document.getElementById('btn');
+    const err      = document.getElementById('err');
+
+    err.classList.add('hidden');
+    if (!email || !password) { err.textContent = 'Please fill in all fields.'; err.classList.remove('hidden'); return; }
+
+    btn.textContent = 'Signing in...'; btn.disabled = true;
+
+    const res  = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+
+    if (res.ok) {
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('user', JSON.stringify(data.user));
+      window.location.href = '/dashboard';
+    } else {
+      err.textContent = data.error || 'Login failed';
+      err.classList.remove('hidden');
+      btn.textContent = 'Sign in'; btn.disabled = false;
+    }
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+</script>
+</body>
+</html>

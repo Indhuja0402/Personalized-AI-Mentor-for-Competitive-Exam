@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Exam Edge - Your AI Mentor</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-secondary-fixed-variant": "#523883","surface-container": "#f3ebf9","surface-container-lowest": "#ffffff",
+          "on-secondary-fixed": "#250356","on-tertiary-fixed": "#321300","on-secondary": "#ffffff","surface-tint": "#7331df",
+          "on-tertiary-container": "#ffc19e","surface-container-low": "#f9f1ff","on-primary-container": "#dac5ff",
+          "on-surface": "#1d1a24","on-primary": "#ffffff","error-container": "#ffdad6","inverse-on-surface": "#f6eefc",
+          "inverse-primary": "#d3bbff","surface-variant": "#e8e0ee","tertiary": "#6b3000","on-error": "#ffffff",
+          "error": "#ba1a1a","outline": "#7b7486","on-tertiary": "#ffffff","on-primary-fixed": "#250059",
+          "surface-container-highest": "#e8e0ee","on-secondary-container": "#543a86","surface-container-high": "#ede5f3",
+          "surface": "#fef7ff","surface-dim": "#dfd7e5","surface-bright": "#fef7ff","secondary": "#6a509d",
+          "background": "#fef7ff","tertiary-container": "#8f4200","tertiary-fixed": "#ffdbc8","secondary-container": "#c7aaff",
+          "outline-variant": "#ccc3d7","on-primary-fixed-variant": "#5b00c5","secondary-fixed": "#ebddff",
+          "secondary-fixed-dim": "#d3bbff","primary-container": "#6d28d9","primary-fixed-dim": "#d3bbff",
+          "primary-fixed": "#ebddff","tertiary-fixed-dim": "#ffb68b","on-background": "#1d1a24",
+          "inverse-surface": "#332f39","primary": "#5300b7","on-tertiary-fixed-variant": "#743400",
+          "on-surface-variant": "#4a4455","on-error-container": "#93000a"
+        },
+        "borderRadius": {"DEFAULT": "0.25rem","lg": "1rem","xl": "1.25rem","full": "9999px"},
+        "fontFamily": {"headline": ["Manrope"],"body": ["Inter"],"label": ["Inter"]}
+      },
+    },
+  }
+</script>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  body { font-family: 'Inter', sans-serif; }
+  h1, h2, h3, .brand-font { font-family: 'Manrope', sans-serif; }
+  .glass-mentor { background: rgba(249, 241, 255, 0.7); backdrop-filter: blur(24px); }
+  body { min-height: max(884px, 100dvh); }
+</style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- Navbar -->
+<nav class="fixed top-0 w-full z-50 bg-[#fef7ff]/80 backdrop-blur-xl transition-all duration-300">
+  <div class="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto">
+    <div class="flex items-center gap-2 group">
+      <span class="material-symbols-outlined text-[#5300b7] text-3xl transition-transform duration-300 group-hover:rotate-12">auto_awesome</span>
+      <span class="text-2xl font-extrabold tracking-tighter text-[#5300b7] antialiased">Exam Edge</span>
+    </div>
+    <div class="flex items-center gap-2 sm:gap-4">
+      <a href="/auth/login">
+        <button class="px-3 sm:px-5 py-2 text-[#4a4455] font-semibold hover:scale-105 hover:text-[#5300b7] transition-all duration-300 text-sm sm:text-base">Login</button>
+      </a>
+      <a href="/auth/register">
+        <button class="px-4 sm:px-6 py-2 sm:py-2.5 bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold rounded-lg hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg shadow-primary/20 text-sm sm:text-base">Signup</button>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main class="pt-16 sm:pt-24">
+  <!-- Hero Section -->
+  <section class="relative px-6 py-12 md:py-24 lg:py-32 overflow-hidden">
+    <div class="absolute top-0 right-0 -z-10 opacity-20 blur-3xl">
+      <div class="w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-primary rounded-full"></div>
+    </div>
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12">
+      <div class="w-full lg:w-1/2 space-y-6 sm:space-y-8 text-center lg:text-left">
+        <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-semibold text-sm tracking-wide mx-auto lg:mx-0">
+          <span class="material-symbols-outlined text-sm mr-2">rocket_launch</span>
+          Elevate Your Potential
+        </div>
+        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-on-surface leading-[1.1] tracking-tight">
+          Your Personalized <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-container">AI Mentor</span> for Competitive Exams.
+        </h1>
+        <p class="text-lg sm:text-xl md:text-2xl text-on-surface-variant max-w-xl font-medium leading-relaxed mx-auto lg:mx-0">
+          Master your exams with intelligent guidance, completely free. Stop searching, start succeeding.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 pt-4 justify-center lg:justify-start">
+          <a href="/auth/register">
+            <button class="px-8 py-4 bg-primary text-on-primary font-bold rounded-xl text-lg flex items-center justify-center gap-2 hover:scale-105 transition-all shadow-xl shadow-primary/25 group">
+              Start Learning
+              <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </button>
+          </a>
+        </div>
+      </div>
+      <div class="w-full lg:w-1/2 relative mt-8 lg:mt-0">
+        <div class="aspect-square sm:aspect-[4/3] lg:aspect-square rounded-[2rem] sm:rounded-[3rem] overflow-hidden shadow-2xl relative">
+          <img alt="hero-mentor" class="w-full h-full object-cover" src="https://www.amle.org/wp-content/uploads/2024/02/iStock-1609551428-1-1024x655.jpg"/>
+          <div class="glass-mentor absolute bottom-4 sm:bottom-8 left-4 sm:left-8 right-4 sm:right-8 p-4 sm:p-6 rounded-2xl shadow-xl border border-white/20">
+            <div class="flex items-start gap-4">
+              <div class="p-3 bg-primary/10 rounded-full shrink-0">
+                <span class="material-symbols-outlined text-primary">tips_and_updates</span>
+              </div>
+              <div>
+                <p class="text-on-surface text-sm sm:text-base font-medium italic">"Smarter prep. Sharper results. Your AI mentor, always on."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Bento Grid -->
+  <section id="features" class="px-6 py-16 sm:py-20 lg:py-28 bg-surface-container-low">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-12 sm:mb-16 space-y-4">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">Intelligence at every step.</h2>
+        <p class="text-on-surface-variant text-base sm:text-lg">Designed for the next generation of top performers.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <!-- Feature 1 -->
+        <div class="md:col-span-12 lg:col-span-8 bg-surface-container-lowest p-8 sm:p-10 rounded-[2rem] flex flex-col justify-between group hover:shadow-2xl hover:shadow-primary/5 transition-all">
+          <div class="space-y-4">
+            <div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
+              <span class="material-symbols-outlined text-primary text-3xl">route</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-bold">Personalized Learning Paths</h3>
+            <p class="text-on-surface-variant text-base sm:text-lg max-w-md">Our AI analyzes your strengths and weaknesses to build a dynamic roadmap tailored to your exam schedule.</p>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-2">
+            <span class="px-4 py-1 rounded-full bg-surface-container-high text-[10px] sm:text-xs font-bold text-on-surface-variant">ADAPTIVE STUDY</span>
+            <span class="px-4 py-1 rounded-full bg-surface-container-high text-[10px] sm:text-xs font-bold text-on-surface-variant">DYNAMIC SCHEDULING</span>
+          </div>
+        </div>
+        <!-- Feature 2 -->
+        <div class="md:col-span-6 lg:col-span-4 bg-gradient-to-br from-primary to-primary-container p-8 sm:p-10 rounded-[2rem] text-on-primary flex flex-col justify-center text-center">
+          <span class="material-symbols-outlined text-5xl sm:text-6xl mb-6">volunteer_activism</span>
+          <h3 class="text-2xl sm:text-3xl font-bold mb-4">Free Forever</h3>
+          <p class="opacity-90 font-medium text-sm sm:text-base">No paywalls. No hidden costs. Education should be accessible to everyone who dares to dream big.</p>
+        </div>
+        <!-- Feature 3 -->
+        <div class="md:col-span-6 lg:col-span-4 bg-tertiary-fixed p-8 sm:p-10 rounded-[2rem] flex flex-col">
+          <h3 class="text-xl sm:text-2xl font-bold text-on-tertiary-fixed mb-4">Real-time AI Tutoring</h3>
+          <p class="text-on-tertiary-fixed-variant font-medium flex-grow text-sm sm:text-base">Stuck on a problem at 2 AM? Our mentor is awake 24/7 to guide you through the toughest concepts.</p>
+          <div class="mt-8 h-24 sm:h-32 rounded-xl bg-white/30 overflow-hidden relative border border-on-tertiary-fixed/10">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="material-symbols-outlined text-4xl text-on-tertiary-fixed/40">forum</span>
+            </div>
+          </div>
+        </div>
+        <!-- Feature 4 -->
+        <div class="md:col-span-12 lg:col-span-8 bg-surface-container-highest p-8 sm:p-10 rounded-[2rem] flex flex-col md:flex-row gap-8 items-center">
+          <div class="w-full md:w-1/2">
+            <h3 class="text-xl sm:text-2xl font-bold mb-4">Granular Performance Analytics</h3>
+            <p class="text-on-surface-variant font-medium text-sm sm:text-base">Visualize your progress with heatmaps and predictive scoring that estimates your real exam rank.</p>
+          </div>
+          <div class="w-full md:w-1/2 flex items-center justify-center p-4">
+            <div class="w-full h-20 sm:h-24 bg-surface-container rounded-lg flex items-end gap-1 px-4 pb-2">
+              <div class="w-full bg-primary/20 h-[40%] rounded-t-sm"></div>
+              <div class="w-full bg-primary/40 h-[60%] rounded-t-sm"></div>
+              <div class="w-full bg-primary/30 h-[50%] rounded-t-sm"></div>
+              <div class="w-full bg-primary/70 h-[85%] rounded-t-sm"></div>
+              <div class="w-full bg-primary h-full rounded-t-sm"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lockdown — Mock Exam Simulator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <style>
+    /* ── LOCKDOWN OVERLAY (enter fullscreen) ─────────────────── */
+    #lockdown-entry {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(ellipse at center, #0f0f1a 0%, #050508 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 28px;
+      font-family: var(--font);
+    }
+    #lockdown-entry .lock-icon {
+      font-size: 64px;
+      animation: lockPulse 2s ease-in-out infinite;
+    }
+    @keyframes lockPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 12px rgba(99,102,241,0.4)); }
+      50%       { transform: scale(1.08); filter: drop-shadow(0 0 28px rgba(168,85,247,0.7)); }
+    }
+    #lockdown-entry h1 {
+      font-size: 28px; font-weight: 800; color: #f8fafc;
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-align: center;
+    }
+    #lockdown-entry p {
+      font-size: 14px; color: #94a3b8; text-align: center;
+      max-width: 440px; line-height: 1.7;
+    }
+    #lockdown-entry .entry-warnings {
+      background: rgba(99,102,241,0.08);
+      border: 1px solid rgba(99,102,241,0.2);
+      border-radius: 12px; padding: 18px 28px;
+      display: flex; flex-direction: column; gap: 10px;
+      max-width: 440px; width: 100%;
+    }
+    #lockdown-entry .entry-warnings li {
+      font-size: 13px; color: #94a3b8; list-style: none;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    #lockdown-entry .entry-warnings li span.icon { flex-shrink: 0; }
+    #start-btn {
+      padding: 16px 48px; font-size: 16px; font-weight: 700;
+      font-family: var(--font);
+      background: linear-gradient(135deg, #6366f1, #a855f7);
+      color: #fff; border: none; border-radius: 10px;
+      cursor: pointer; letter-spacing: 0.3px;
+      transition: all 0.2s; box-shadow: 0 4px 24px rgba(99,102,241,0.4);
+    }
+    #start-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(99,102,241,0.6); }
+    #start-btn:active { transform: translateY(0); }
+
+    /* ── EXAM TERMINATED SCREEN ───────────────────────────────── */
+    #terminated-screen {
+      position: fixed; inset: 0; z-index: 10000;
+      background: #050508;
+      display: none; flex-direction: column;
+      align-items: center; justify-content: center; gap: 24px;
+      font-family: var(--font);
+    }
+    #terminated-screen.visible { display: flex; }
+    #terminated-screen .term-icon {
+      font-size: 72px;
+      animation: shakeIcon 0.5s ease;
+    }
+    @keyframes shakeIcon {
+      0%,100% { transform: rotate(0deg); }
+      20%      { transform: rotate(-10deg); }
+      40%      { transform: rotate(10deg); }
+      60%      { transform: rotate(-8deg); }
+      80%      { transform: rotate(8deg); }
+    }
+    #terminated-screen h2 {
+      font-size: 32px; font-weight: 900;
+      color: #ef4444; letter-spacing: -0.5px;
+    }
+    #terminated-screen .term-reason {
+      font-size: 15px; color: #94a3b8;
+      text-align: center; max-width: 480px; line-height: 1.8;
+    }
+    #terminated-screen .term-box {
+      background: rgba(239,68,68,0.08);
+      border: 1px solid rgba(239,68,68,0.25);
+      border-radius: 12px; padding: 16px 32px;
+      font-size: 13px; color: #fca5a5;
+      text-align: center; line-height: 1.7;
+    }
+    #terminated-screen .term-countdown {
+      font-size: 13px; color: #475569;
+      margin-top: 8px;
+    }
+    #term-redirect-btn {
+      padding: 11px 32px; font-size: 14px; font-weight: 700;
+      font-family: var(--font);
+      background: transparent;
+      border: 1px solid rgba(239,68,68,0.4);
+      color: #ef4444; border-radius: 8px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    #term-redirect-  </style>
+</head>
+<body style="background: var(--bg); margin: 0; padding: 0; user-select: none;">
+
+<!-- ═══ LOCKDOWN ENTRY SCREEN ════════════════════════════════════ -->
+<div id="lockdown-entry">
+  <div class="lock-icon">🔒</div>
+  <h1>Secure Exam Environment</h1>
+  <p>This is a proctored mock exam. Clicking "Enter Lockdown" will switch your browser to fullscreen mode and begin the timer.</p>
+  <div class="entry-warnings">
+    <ul>
+      <li><span class="icon">⏱</span> Timer starts the moment you enter — it cannot be paused.</li>
+      <li><span class="icon">❌</span> <strong style="color:#ef4444;">Exiting fullscreen will immediately cancel your exam.</strong></li>
+      <li><span class="icon">❌</span> <strong style="color:#ef4444;">Switching tabs will immediately cancel your exam.</strong></li>
+      <li><span class="icon">⌨️</span> Right-click, F12, and Ctrl+Shift keys are disabled.</li>
+    </ul>
+  </div>
+  <button id="start-btn" onclick="enterLockdown()">🔒 Enter Lockdown &amp; Start Exam</button>
+</div>
+
+<!-- ═══ CUSTOM MODALS ══════════════════════════════════════════ -->
+<div id="custom-modal-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:10005; align-items:center; justify-content:center; backdrop-filter:blur(4px);">
+  <div style="background:#1e1e2d; border:1px solid rgba(99,102,241,0.3); padding:32px; border-radius:12px; text-align:center; max-width:420px; box-shadow:0 20px 40px rgba(0,0,0,0.8); font-family:var(--font);">
+    <div id="modal-icon" style="font-size:48px; margin-bottom:16px;"></div>
+    <h3 id="modal-title" style="color:#f8fafc; margin-top:0; margin-bottom:12px; font-size:20px;"></h3>
+    <p id="modal-desc" style="color:#94a3b8; font-size:15px; line-height:1.6; margin-bottom:24px; white-space:pre-wrap;"></p>
+    <div style="display:flex; justify-content:center; gap:16px;">
+      <button id="modal-btn-cancel" style="display:none; padding:12px 24px; background:transparent; border:1px solid rgba(255,255,255,0.2); color:#e2e8f0; border-radius:8px; cursor:pointer; font-weight:600; font-family:var(--font);">Cancel</button>
+      <button id="modal-btn-ok" style="padding:12px 32px; background:linear-gradient(135deg, #6366f1, #a855f7); color:#fff; border:none; border-radius:8px; cursor:pointer; font-weight:700; font-family:var(--font); box-shadow:0 4px 12px rgba(99,102,241,0.4);">Acknowledge</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ EXAM TERMINATED SCREEN ═════════════════════════════════ -->
+
+<!-- ═══ EXAM TERMINATED SCREEN ═════════════════════════════════ -->
+<div id="terminated-screen">
+  <div class="term-icon">🚫</div>
+  <h2>Exam Terminated</h2>
+  <p class="term-reason" id="term-reason">You exited fullscreen mode during the exam. This action is not permitted in a secure examination environment.</p>
+  <div class="term-box">
+    Your attempt has been cancelled and will <strong>not</strong> be submitted.<br>
+    Any answers recorded have been discarded.
+  </div>
+  <div class="term-countdown" id="term-countdown">Redirecting in 5 seconds...</div>
+  <button id="term-redirect-btn" onclick="window.location.href='/mock-exam'">← Back to Mock Exam Home</button>
+</div>
+
+<!-- ═══ LOADING SCREEN ═══════════════════════════════════════════ -->
+<div id="mock-loading" class="hidden" style="height: 100vh; flex-direction: column; align-items: center; justify-content: center;">
+  <div class="spinner" style="width: 48px; height: 48px; margin-bottom: 16px;"></div>
+  <h2 style="color: var(--t1);">Initializing Lockdown Simulator...</h2>
+  <p style="color: var(--t2);">Fetching your exam paper — please wait.</p>
+</div>
+
+<!-- ═══ MAIN EXAM UI ══════════════════════════════════════════════ -->
+<div id="mock-exam-ui" class="mock-layout hidden">
+
+  <header class="mock-header">
+    <div style="display:flex; align-items:center; gap:16px;">
+      <h2 style="margin:0; font-size:20px; color:var(--blue);">GATE Mock Examination</h2>
+      <span class="badge badge-purple" style="font-size:12px; text-transform:uppercase;">ExamEdge</span>
+
+    </div>
+    <div style="display:flex; align-items:center; gap:24px;">
+      <div>
+        <span style="font-size:12px; color:var(--t2); margin-right:8px;">Time Left:</span>
+        <span class="mock-timer" id="mock-timer">180:00</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="mock-body">
+    <!-- LEFT PANE: Question Area -->
+    <div class="mock-main">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:20px;">
+        <h3 style="margin:0; font-size:18px;" id="q-header">Question 1</h3>
+        <div>
+          <span class="badge" id="q-diff" style="margin-right:8px;"></span>
+          <span class="badge badge-purple" id="q-topic"></span>
+        </div>
+      </div>
+
+      <div class="question-card" style="box-shadow: none; border: none; padding: 0; background: transparent;">
+        <p class="q-text" id="q-text" style="font-size:16px; line-height:1.8; margin-bottom:24px;"></p>
+        <div class="options-list" id="q-options"></div>
+      </div>
+
+      <div style="flex:1;"></div>
+
+      <div class="mock-actions">
+        <div style="display:flex; gap:12px;">
+          <button class="mock-bottom-btn btn-mark-next" onclick="markAndNext()">Mark for Review &amp; Next</button>
+          <button class="mock-bottom-btn btn-clear" onclick="clearResponse()">Clear Response</button>
+        </div>
+        <div style="display:flex; gap:12px;">
+          <button class="mock-bottom-btn" style="background:var(--surface2); border:1px solid var(--border); color:var(--t1);" onclick="navQuestion(-1)">◀ Previous</button>
+          <button class="mock-bottom-btn btn-save-next" onclick="saveAndNext()">Save &amp; Next ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANE: Palette -->
+    <div class="mock-sidebar">
+      <div class="mock-profile">
+        <div class="mock-avatar" id="mock-av">S</div>
+        <div>
+          <div style="font-weight:600; font-size:14px; color:var(--t1);" id="mock-name">Candidate Name</div>
+          <div style="font-size:11px; color:var(--t2);">AI Mentor Student</div>
+        </div>
+      </div>
+
+      <div class="mock-legend">
+        <div class="legend-item"><span class="q-box not-visited"  style="width:18px;height:18px;">0</span> Not Visited</div>
+        <div class="legend-item"><span class="q-box not-answered" style="width:18px;height:18px;">0</span> Not Answered</div>
+        <div class="legend-item"><span class="q-box answered"     style="width:18px;height:18px;">0</span> Answered</div>
+        <div class="legend-item"><span class="q-box marked"       style="width:18px;height:18px;">0</span> Marked for Review</div>
+        <div class="legend-item" style="grid-column: span 2;"><span class="q-box answered-marked" style="width:18px;height:18px;">0</span> Answered &amp; Marked</div>
+      </div>
+
+      <div style="padding:16px 16px 0; font-weight:600; font-size:14px; color:var(--t1);">Question Palette:</div>
+      <div class="mock-palette-wrap">
+        <div class="mock-palette" id="mock-palette"></div>
+      </div>
+
+      <div style="padding:16px; border-top:1px solid var(--border); text-align:center;">
+        <button class="btn btn-primary" style="width:100%; border-radius:4px;" onclick="confirmSubmit()">Submit Exam</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   CUSTOM MODALS
+══════════════════════════════════════════════════════════════ */
+function showModal(icon, title, desc, onOk, showCancel = false) {
+  document.getElementById('modal-icon').textContent = icon;
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-desc').textContent = desc;
+  
+  const okBtn = document.getElementById('modal-btn-ok');
+  const cancelBtn = document.getElementById('modal-btn-cancel');
+  const overlay = document.getElementById('custom-modal-overlay');
+
+  okBtn.onclick = () => {
+    overlay.style.display = 'none';
+    if (onOk) onOk();
+  };
+  
+  if (showCancel) {
+    cancelBtn.style.display = 'block';
+    cancelBtn.onclick = () => { overlay.style.display = 'none'; };
+  } else {
+    cancelBtn.style.display = 'none';
+  }
+
+  overlay.style.display = 'flex';
+}
+
+function showCalcModal() {
+  showModal('🖩', 'Virtual Calculator', 'The virtual calculator normally opens here.\n\nPlease use an external scientific calculator for the mock exam.', null, false);
+}
+
+
+
+/* ══════════════════════════════════════════════════════════════
+   STATE
+══════════════════════════════════════════════════════════════ */
+let questions   = [];
+let answers     = {};
+let states      = {}; // 0=not visited, 1=not answered, 2=answered, 3=marked, 4=answered+marked
+let timeTaken   = {};
+let startTimes  = {};
+let currentIdx  = 0;
+let timerInterval;
+let violations  = 0;
+let examStarted = false;
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+/* ══════════════════════════════════════════════════════════════
+   LOCKDOWN ENTRY
+══════════════════════════════════════════════════════════════ */
+function enterLockdown() {
+  // ⚠ MUST be synchronous — browsers revoke the user-gesture
+  //   context the moment we enter a Promise/microtask.
+  const el = document.documentElement;
+  try {
+    if      (el.requestFullscreen)       el.requestFullscreen();
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    else if (el.mozRequestFullScreen)    el.mozRequestFullScreen();
+    else if (el.msRequestFullscreen)     el.msRequestFullscreen();
+  } catch (e) { /* fullscreen denied — continue anyway */ }
+
+  // Immediately update UI (no waiting for FS promise)
+  document.getElementById('lockdown-entry').style.display = 'none';
+  const loader = document.getElementById('mock-loading');
+  loader.classList.remove('hidden');
+  loader.style.display = 'flex';
+  examStarted = true;
+  fetchMockExam();
+}
+
+/* ══════════════════════════════════════════════════════════════
+   TERMINATION
+══════════════════════════════════════════════════════════════ */
+function terminateExam(reason) {
+  if (!examStarted) return;
+  examStarted = false;
+  clearInterval(timerInterval);
+
+  // Exit fullscreen cleanly
+  if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+
+  // Hide exam UI
+  document.getElementById('mock-exam-ui').classList.add('hidden');
+
+  // Show termination screen
+  const screen = document.getElementById('terminated-screen');
+  document.getElementById('term-reason').textContent = reason;
+  screen.classList.add('visible');
+
+  // Countdown redirect
+  let secs = 5;
+  const countEl = document.getElementById('term-countdown');
+  const cd = setInterval(() => {
+    secs--;
+    countEl.textContent = `Redirecting in ${secs} second${secs !== 1 ? 's' : ''}...`;
+    if (secs <= 0) {
+      clearInterval(cd);
+      window.location.href = '/mock-exam';
+    }
+  }, 1000);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   FULLSCREEN ENFORCEMENT
+══════════════════════════════════════════════════════════════ */
+function isFullscreen() {
+  return !!(document.fullscreenElement
+    || document.webkitFullscreenElement
+    || document.mozFullScreenElement
+    || document.msFullscreenElement);
+}
+
+// Listen for FS change events
+['fullscreenchange','webkitfullscreenchange','mozfullscreenchange','MSFullscreenChange'].forEach(ev => {
+  document.addEventListener(ev, () => {
+    if (!examStarted) return;
+    if (!isFullscreen()) {
+      terminateExam('You exited fullscreen mode during the exam. Fullscreen is mandatory throughout the test.');
+    }
+  });
+});
+
+/* ══════════════════════════════════════════════════════════════
+   TAB SWITCH DETECTION
+══════════════════════════════════════════════════════════════ */
+document.addEventListener('visibilitychange', () => {
+  if (!examStarted) return;
+  if (document.visibilityState === 'hidden') {
+    terminateExam('You switched tabs or minimized the window during the exam. This is not permitted in a secure examination.');
+  }
+});
+
+/* ══════════════════════════════════════════════════════════════
+   KEY BLOCKING
+══════════════════════════════════════════════════════════════ */
+document.addEventListener('keydown', e => {
+  // Block F12 (DevTools), F11 (browser FS toggle), Ctrl+Shift+*, Alt+Tab ish combos
+  if (e.key === 'F12') { e.preventDefault(); return; }
+  if (e.key === 'F11') { e.preventDefault(); return; }
+  if (e.ctrlKey && e.shiftKey) { e.preventDefault(); return; }
+  if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) { e.preventDefault(); return; } // view source
+  if (e.ctrlKey && (e.key === 's' || e.key === 'S')) { e.preventDefault(); return; } // save
+  if (e.ctrlKey && (e.key === 'p' || e.key === 'P')) { e.preventDefault(); return; } // print
+});
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+/* ══════════════════════════════════════════════════════════════
+   BEFORE UNLOAD GUARD
+══════════════════════════════════════════════════════════════ */
+window.addEventListener('beforeunload', e => {
+  if (!examStarted) return;
+  e.preventDefault();
+  e.returnValue = 'Your exam is in progress. Are you sure you want to leave?';
+});
+
+/* ══════════════════════════════════════════════════════════════
+   USER INFO INIT
+══════════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  if (user && user.name) {
+    document.getElementById('mock-name').textContent = user.name;
+    document.getElementById('mock-av').textContent = user.name.charAt(0).toUpperCase();
+  }
+});
+
+/* ══════════════════════════════════════════════════════════════
+   FETCH QUESTIONS
+══════════════════════════════════════════════════════════════ */
+async function fetchMockExam() {
+  const res = await API.get('/api/practice/mock/questions');
+  if (!res || !res.ok) {
+    examStarted = false;
+    showModal('⚠', 'Connection Error', 'Failed to fetch mock exam questions.\nReturning to instructions.', () => {
+      window.location.href = '/mock-exam';
+    }, false);
+    return;
+  }
+  questions = res.data.questions;
+  questions.forEach((_, i) => { states[i] = 0; });
+
+  document.getElementById('mock-loading').classList.add('hidden');
+  document.getElementById('mock-exam-ui').classList.remove('hidden');
+
+  buildPalette();
+  renderQuestion(0);
+  startTimer(180 * 60); // 180 minutes
+}
+
+/* ══════════════════════════════════════════════════════════════
+   TIMER
+══════════════════════════════════════════════════════════════ */
+function startTimer(seconds) {
+  let remaining = seconds;
+  const el = document.getElementById('mock-timer');
+
+  timerInterval = setInterval(() => {
+    remaining--;
+    const h = Math.floor(remaining / 3600);
+    const m = String(Math.floor((remaining % 3600) / 60)).padStart(2, '0');
+    const s = String(remaining % 60).padStart(2, '0');
+    el.textContent = h > 0 ? `${h}:${m}:${s}` : `${m}:${s}`;
+
+    if (remaining <= 300) el.classList.add('warning');
+    if (remaining <= 0) { clearInterval(timerInterval); finalSubmit(); }
+  }, 1000);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   PALETTE
+══════════════════════════════════════════════════════════════ */
+function buildPalette() {
+  const pal = document.getElementById('mock-palette');
+  pal.innerHTML = questions.map((_, i) =>
+    `<div class="q-box not-visited" id="pbox-${i}" onclick="jumpTo(${i})">${i + 1}</div>`
+  ).join('');
+  updateLegend();
+}
+
+function updatePaletteState(idx) {
+  const box = document.getElementById('pbox-' + idx);
+  box.className = 'q-box';
+  if (idx === currentIdx) box.classList.add('active');
+  const st = states[idx];
+  if      (st === 0) box.classList.add('not-visited');
+  else if (st === 1) box.classList.add('not-answered');
+  else if (st === 2) box.classList.add('answered');
+  else if (st === 3) box.classList.add('marked');
+  else if (st === 4) box.classList.add('answered-marked');
+  updateLegend();
+}
+
+function updateLegend() {
+  const counts = {0:0, 1:0, 2:0, 3:0, 4:0};
+  Object.values(states).forEach(v => counts[v]++);
+  const items = document.querySelectorAll('.mock-legend .q-box');
+  if (items.length >= 5) {
+    items[0].textContent = counts[0];
+    items[1].textContent = counts[1];
+    items[2].textContent = counts[2];
+    items[3].textContent = counts[3];
+    items[4].textContent = counts[4];
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RENDER QUESTION
+══════════════════════════════════════════════════════════════ */
+function renderQuestion(idx) {
+  if (currentIdx !== idx && states[currentIdx] === 0) {
+    states[currentIdx] = 1;
+    updatePaletteState(currentIdx);
+  }
+  currentIdx = idx;
+  const q = questions[idx];
+  startTimes[idx] = Date.now();
+
+  document.getElementById('q-header').textContent = `Question ${idx + 1} of ${questions.length}`;
+  document.getElementById('q-topic').textContent = q.topic;
+
+  const diffEl = document.getElementById('q-diff');
+  diffEl.className = 'badge ' + (q.difficulty === 'easy' ? 'badge-green' : q.difficulty === 'hard' ? 'badge-red' : 'badge-blue');
+  diffEl.textContent = q.difficulty.toUpperCase();
+
+  document.getElementById('q-text').textContent = q.question;
+  renderOptions(q);
+  updatePaletteState(idx);
+
+  // Scroll palette box into view
+  const box = document.getElementById('pbox-' + idx);
+  if (box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function renderOptions(q) {
+  const optDiv = document.getElementById('q-options');
+
+  optDiv.innerHTML = q.options.map((opt, i) => {
+    const sel = answers[q.id] === opt;
+
+    return `
+      <div class="option-item ${sel ? 'selected' : ''}" onclick="selectOption(${i})">
+        <div class="option-letter">${LETTERS[i]}</div>
+        <div style="flex:1;">${opt}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   INTERACTIONS
+══════════════════════════════════════════════════════════════ */
+function selectOption(index) {
+  const q = questions[currentIdx];
+  const selectedValue = q.options[index];
+
+  answers[q.id] = selectedValue;
+
+  // update state immediately (important UX fix)
+  states[currentIdx] = 2;
+
+  renderOptions(q);
+  updatePaletteState(currentIdx);
+}
+
+function recordTime() {
+  if (startTimes[currentIdx] !== undefined) {
+    const elapsed = Math.round((Date.now() - startTimes[currentIdx]) / 1000);
+    const qid = questions[currentIdx].id;
+    timeTaken[qid] = (timeTaken[qid] || 0) + elapsed;
+  }
+}
+
+function clearResponse() {
+  delete answers[questions[currentIdx].id];
+  states[currentIdx] = 1;
+
+  renderOptions(questions[currentIdx]);
+  updatePaletteState(currentIdx);
+}
+
+function saveAndNext() {
+  recordTime();
+  const qid = questions[currentIdx].id;
+  states[currentIdx] = answers[qid] ? 2 : 1;
+  updatePaletteState(currentIdx);
+  navQuestion(1);
+}
+
+function markAndNext() {
+  recordTime();
+  const qid = questions[currentIdx].id;
+  states[currentIdx] = answers[qid] ? 4 : 3;
+  updatePaletteState(currentIdx);
+  navQuestion(1);
+}
+
+function navQuestion(dir) {
+  recordTime();
+  let next = currentIdx + dir;
+  if (next < 0) next = 0;
+  if (next >= questions.length) next = questions.length - 1;
+  renderQuestion(next);
+}
+
+function jumpTo(idx) {
+  recordTime();
+  renderQuestion(idx);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SUBMIT
+══════════════════════════════════════════════════════════════ */
+function confirmSubmit() {
+  const answered = Object.keys(answers).length;
+  const total = questions.length;
+
+  showModal(
+    '📝',
+    'Submit Exam',
+    `You have answered ${answered} out of ${total} questions.\n\nAre you sure you want to submit?`,
+    finalSubmit,
+    true
+  );
+}
+
+async function finalSubmit() {
+  recordTime();
+
+  try {
+    const response = await fetch('/api/practice/submit', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + (localStorage.getItem('token') || '')
+  },
+    body: JSON.stringify({
+      source: 'mock_exam',
+      answers: answers,
+      time_taken: timeTaken,
+      mock_questions: questions
+    })
+  });
+
+    const data = await response.json();
+// After: const data = await response.json();
+
+if (!response.ok) {
+  throw new Error(data.message || data.error || "Submit failed");
+}
+
+clearInterval(timerInterval);
+examStarted = false;
+if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+document.getElementById('mock-exam-ui').classList.add('hidden');
+
+// Build per-question review HTML
+const detail = data.answers_detail || {};
+const reviewHTML = questions.map((q, i) => {
+  const d = detail[String(q.id)] || {};
+  const correct = d.is_correct;
+  const icon  = correct ? '✅' : '❌';
+  const color = correct ? 'var(--green)' : 'var(--red)';
+  return `<div style="padding:12px 0;border-bottom:1px solid var(--border);">
+    <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+      <span style="font-size:13px;font-weight:500;">${i+1}. ${q.topic}</span>
+      <span>${icon}</span>
+    </div>
+    <div style="font-size:12px;color:var(--t2);margin-bottom:4px;">${q.question}</div>
+    <div style="font-size:12px;">
+      Your answer: <span style="color:${correct?'var(--green)':'var(--red)'};">${d.your_answer || '—'}</span>
+      &nbsp;·&nbsp; Correct: <span style="color:var(--green);">${d.correct_answer || '—'}</span>
+    </div>
+    ${!correct && d.explanation ? `<div style="font-size:12px;color:var(--t3);margin-top:4px;">💡 ${d.explanation}</div>` : ''}
+  </div>`;
+}).join('');
+
+// Show results screen
+document.getElementById('mock-loading').classList.add('hidden');
+document.getElementById('mock-results').innerHTML = `
+  <div style="max-width:760px;margin:40px auto;padding:24px;">
+    <h2 style="color:var(--blue);margin-bottom:8px;">Mock Exam Results</h2>
+    <div style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:24px;">
+      <div class="card" style="flex:1;min-width:140px;text-align:center;padding:20px;">
+        <div style="font-size:32px;font-weight:700;color:${data.accuracy>=70?'var(--green)':data.accuracy>=40?'var(--blue)':'var(--red)'};">${data.accuracy}%</div>
+        <div style="color:var(--t2);font-size:13px;">Accuracy</div>
+      </div>
+      <div class="card" style="flex:1;min-width:140px;text-align:center;padding:20px;">
+        <div style="font-size:32px;font-weight:700;color:var(--t1);">${data.correct_answers}/${data.total_questions}</div>
+        <div style="color:var(--t2);font-size:13px;">Score</div>
+      </div>
+      <div class="card" style="flex:1;min-width:140px;text-align:center;padding:20px;">
+        <div style="font-size:24px;font-weight:700;color:var(--blue);">${data.new_level}</div>
+        <div style="color:var(--t2);font-size:13px;">Level</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:24px;padding:20px;">
+      <h3 style="margin-bottom:12px;">Per-Question Review</h3>
+      ${reviewHTML}
+    </div>
+    <div style='display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;'><button class='btn btn-primary' onclick="window.location.href='/study-plan'">View Updated Study Plan →</button><button class='btn btn-outline' onclick="window.location.href='/analytics'">Analytics</button><button class='btn btn-outline' onclick="window.location.href='/mock-exam'">Retake Mock</button></div>
+  </div>
+`;
+document.getElementById('mock-results').classList.remove('hidden');
+
+  } catch (err) {
+    showModal(
+      '⚠️',
+      'Submission Error',
+      err.message,
+      null,
+      false
+    );
+  }
+}
+</script>
+<div id="mock-results" class="hidden"></div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Web Framework
+flask
+flask-mongoengine
+
+# Database
+mongoengine
+
+# Authentication & Security
+bcrypt
+PyJWT
+
+# AI / LLM
+groq
+
+# Machine Learning
+scikit-learn
+numpy
+shap
+joblib
+
+# PDF Processing
+pypdf
+
+# Utilities
+python-dotenv
+werkzeug

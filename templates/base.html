@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ExamEdge{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<nav class="sidebar">
+  <div class="sb-brand" style="justify-content: center; padding: 24px 16px;">
+    <div style="text-align: center;">
+      <div class="auth-logo-icon" style="margin-bottom: 8px;">📚</div>
+      <div class="sb-brand-name" style="font-size: 22px; background: linear-gradient(135deg, var(--blue), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">ExamEdge</div>
+      <div class="sb-brand-tag" style="margin-top: 4px;">AI-Powered Prep</div>
+    </div>
+  </div>
+
+  <div class="sb-user">
+    <div class="sb-avatar" id="sb-avatar">?</div>
+    <div>
+      <div class="sb-user-name" id="sb-name">Loading...</div>
+      <div class="sb-user-exam" id="sb-exam">—</div>
+    </div>
+  </div>
+
+  <nav class="sb-nav">
+    <a href="/dashboard"  class="sb-link" data-page="dashboard">
+      <span class="sb-link-icon">⊞</span> Dashboard
+    </a>
+
+    <!-- Change 4: Diagnostic hidden after first completion, shown only if not done -->
+    <a href="/diagnostic" class="sb-link" data-page="diagnostic" id="diagnostic-link">
+      <span class="sb-link-icon">◎</span> Diagnostic Test
+    </a>
+
+    <a href="/practice"   class="sb-link" data-page="practice">
+      <span class="sb-link-icon">✎</span> Practice
+    </a>
+    <a href="/mock-exam"  class="sb-link" data-page="mock-exam">
+      <span class="sb-link-icon">⏱</span> Mock Exam
+    </a>
+    <a href="/study-plan" class="sb-link" data-page="study-plan">
+      <span class="sb-link-icon">⊟</span> Study Plan
+    </a>
+    <a href="/analytics"  class="sb-link" data-page="analytics">
+      <span class="sb-link-icon">◈</span> Analytics
+    </a>
+
+    <div class="sb-section-label">Tools</div>
+    <a href="/chatbot"    class="sb-link" data-page="chatbot">
+      <span class="sb-link-icon">◉</span> AI Chatbot
+    </a>
+    <a href="/profile"    class="sb-link" data-page="profile">
+      <span class="sb-link-icon">◯</span> Profile
+    </a>
+  </nav>
+
+  <div class="sb-bottom">
+    <button class="logout-btn" onclick="logout()">→ Sign out</button>
+  </div>
+</nav>
+
+<main class="main-content">
+  {% block content %}{% endblock %}
+</main>
+
+<script>
+const API = {
+  token: () => localStorage.getItem('token'),
+  headers: () => ({
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer ' + (localStorage.getItem('token') || '')
+  }),
+  async call(method, url, body = null) {
+    const opts = { method, headers: API.headers() };
+    if (body) opts.body = JSON.stringify(body);
+    try {
+      const res  = await fetch(url, opts);
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401) { logout(); return null; }
+      return { ok: res.ok, status: res.status, data };
+    } catch(e) {
+      return null;
+    }
+  },
+  get:  (url)       => API.call('GET', url),
+  post: (url, body) => API.call('POST', url, body),
+  put:  (url, body) => API.call('PUT', url, body),
+};
+
+function logout() {
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
+  window.location.href = '/auth/login';
+}
+
+function getCurrentUser() {
+  try { return JSON.parse(localStorage.getItem('user') || '{}'); }
+  catch { return {}; }
+}
+
+function showToast(msg, type = 'info', duration = 3000) {
+  const el = document.createElement('div');
+  el.className  = `toast toast-${type}`;
+  el.textContent = msg;
+  document.getElementById('toast-container').appendChild(el);
+  setTimeout(() => el.remove(), duration);
+}
+
+// Auth guard + sidebar init
+(async function init() {
+  const token = localStorage.getItem('token');
+  const pub   = ['/auth/login', '/auth/register'];
+  if (!token && !pub.includes(location.pathname)) {
+    return window.location.href = '/auth/login';
+  }
+  if (!token) return;
+
+  const res = await API.get('/api/auth/me');
+  if (!res || !res.ok) return;
+  const user = res.data.user;
+  localStorage.setItem('user', JSON.stringify(user));
+
+  // Sidebar user info
+  const nameEl = document.getElementById('sb-name');
+  const examEl = document.getElementById('sb-exam');
+  const avEl   = document.getElementById('sb-avatar');
+  if (nameEl) nameEl.textContent = user.name;
+  if (examEl) examEl.textContent = (user.target_exam || '') + ' Prep';
+  if (avEl && user.name) avEl.textContent = user.name.charAt(0).toUpperCase();
+
+  // ── Change 4: Diagnostic link visibility ──────────────────────────────────
+  const diagLink = document.getElementById('diagnostic-link');
+  if (diagLink) {
+    if (user.diagnostic_done) {
+      // Hide from sidebar once diagnostic is completed
+      diagLink.style.display = 'none';
+    } else {
+      // Not done yet — redirect to diagnostic unless already there
+      if (!location.pathname.startsWith('/diagnostic')) {
+        window.location.href = '/diagnostic';
+        return;
+      }
+    }
+  }
+
+  // Active nav link
+  document.querySelectorAll('.sb-link').forEach(el => {
+    const pg = el.getAttribute('data-page');
+    if (location.pathname.startsWith('/' + pg)) el.classList.add('active');
+  });
+})();
+</script>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>
